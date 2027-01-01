@@ -1622,37 +1622,124 @@ void gfx_thumbnail_match_sort_begin(gfx_thumbnail_match_sort_t *s,
    s->moved = 0;
 }
 
-/* Each pass merges runs of width from src into dst, then the two swap.
- * Once one run is left, a last pass copies it home if it is not. */
+#define GTM_INSERT_SIZE 64
+
+/* Move the next entry left through the sorted prefix, one bounded
+ * rotation per step. Equal entries stay ahead of it. */
+static void gtm_insert_next(gfx_thumbnail_match_sort_t *s)
+{
+   char entry[GTM_INSERT_SIZE];
+   size_t size = s->size;
+   size_t lo = s->i < GFX_THUMBNAIL_MATCH_SORT_STEP
+         ? 0 : s->i - (GFX_THUMBNAIL_MATCH_SORT_STEP - 1);
+   size_t hi = s->i;
+   size_t start = lo;
+   char *last = s->base + hi * size;
+   while (lo < hi)
+   {
+      size_t mid = lo + (hi - lo) / 2;
+      if (s->cmp(s->base + mid * size, last) <= 0)
+         lo = mid + 1;
+      else
+         hi = mid;
+   }
+   if (lo < s->i)
+   {
+      char *dst = s->base + lo * size;
+      memcpy(entry, last, size);
+      memmove(dst + size, dst, (s->i - lo) * size);
+      memcpy(dst, entry, size);
+      s->moved += s->i - lo + 1;
+      s->i = lo;
+   }
+   if (!lo || lo > start)
+      s->i = ++s->width;
+}
+
+/* Each merge pass swaps the source and destination arrays. */
 bool gfx_thumbnail_match_sort_step(gfx_thumbnail_match_sort_t *s)
 {
    size_t left = GFX_THUMBNAIL_MATCH_SORT_STEP;
    size_t size = s->size;
+   size_t k;
    if (s->width >= s->count && s->src == s->base)
       return false;
    /* Width zero checks for an already ordered array without moving it.
     * Charge each comparison to the same budget as a merge operation. */
-   while (!s->width)
+   if (!s->width)
    {
-      if (!left)
-         return true;
-      left--;
-      if (s->cmp(s->src + s->i * size, s->src + (s->i + 1) * size) > 0)
+      size_t i = s->i;
+      size_t n = s->count - 1 - i;
+      const char *p = s->src + i * size;
+      const char *end = p + (n < left ? n : left) * size;
+      while (p < end && s->cmp(p, p + size) <= 0)
+         p += size;
+      if (p == end)
       {
-         s->width = 1;
-         if (!s->dst)
-            return true;
+         if (n <= left)
+            s->width = s->count;
+         else
+            s->i += left;
+         return true;
       }
-      else if (++s->i == s->count - 1)
+      i = (size_t)(p - s->src) / size;
+      left -= i - s->i;
+      s->i = i;
+      /* Each insertion can shift the whole prefix. Limit the suffix
+       * to at most the number of full merge passes it replaces. */
+      if (size <= GTM_INSERT_SIZE
+            && s->count - (i + 1) <= (s->count >= 256 ? 8u : 1u))
       {
-         s->width = s->count;
+         s->width = i + 1;
+         s->i = s->width;
          return true;
+      }
+      left--;
+      s->width = 1;
+      if (!s->dst)
+         return true;
+   }
+   if (!s->hi && s->width > 1)
+   {
+      gtm_insert_next(s);
+      return true;
+   }
+   /* The bit length of count - 1 is the number of merge passes.
+    * For an odd pass count, sort pairs in place to finish in base. */
+   if (!s->hi && s->count >= 16)
+   {
+      size_t bits = s->count - 1;
+      while (bits >= 4)
+         bits >>= 2;
+      if (bits == 1)
+      {
+         /* Skip complete pairs in the ordered prefix. */
+         if (!s->k)
+            s->k = (s->i + 1) & ~(size_t)1;
+         while (s->k + 1 < s->count)
+         {
+            char *p = s->base + s->k * size;
+            if (left < 2)
+               return true;
+            if (s->cmp(p, p + size) > 0)
+            {
+               memcpy(s->dst, p, size);
+               memmove(p, p + size, size);
+               memcpy(p + size, s->dst, size);
+               s->moved += 2;
+            }
+            s->k += 2;
+            left -= 2;
+         }
+         s->k = 0;
+         s->width = 2;
       }
    }
+   k = s->k;
    for (;;)
    {
       size_t n;
-      if (s->k == s->hi)
+      if (k == s->hi)
       {
          if (s->hi == s->count)
          {
@@ -1662,22 +1749,57 @@ bool gfx_thumbnail_match_sort_step(gfx_thumbnail_match_sort_t *s)
             if (s->width < s->count)
                s->width *= 2;
             if (s->width >= s->count && s->src == s->base)
-               return true;
-            s->k    = 0;
+               break;
+            k = 0;
          }
-         s->i   = s->k;
+         s->i   = k;
          s->mid = (s->count - s->i > s->width) ? s->i + s->width : s->count;
          s->j   = s->mid;
          s->hi  = (s->count - s->j > s->width) ? s->j + s->width : s->count;
+         /* Probe larger runs for a block copy. Only a strictly smaller
+          * right run may cross the left one without breaking stability. */
+         if (s->width >= 16 && s->mid < s->hi && left >= 2)
+         {
+            left -= 2;
+            if (s->cmp(s->src + (s->mid - 1) * size,
+                     s->src + s->mid * size) <= 0)
+               s->j = s->mid = s->hi;
+            else if (s->hi - s->j <= left
+                  && s->cmp(s->src + (s->hi - 1) * size,
+                     s->src + s->i * size) < 0)
+            {
+               n = s->hi - s->j;
+               memcpy(s->dst + k * size, s->src + s->j * size, n * size);
+               s->j = s->hi;
+               k += n;
+               s->moved += n;
+               left -= n;
+            }
+         }
          continue;
       }
       if (!left)
-         return true;
+         break;
       if (s->i < s->mid && s->j < s->hi)
       {
-         size_t from = (s->cmp(s->src + s->i * size,
-               s->src + s->j * size) <= 0) ? s->i++ : s->j++;
-         memcpy(s->dst + s->k * size, s->src + from * size, size);
+         const char *src = s->src + s->i * size;
+         const char *right = s->src + s->j * size;
+         char *dst = s->dst + k * size;
+         if (s->cmp(src, right) <= 0)
+            s->i++;
+         else
+         {
+            src = right;
+            s->j++;
+         }
+         if (size == sizeof(struct gtm_rec))
+            memcpy(dst, src, sizeof(struct gtm_rec));
+         else if (size == sizeof(struct gtm_rec*))
+            memcpy(dst, src, sizeof(struct gtm_rec*));
+         else if (size == 2 * sizeof(void*))
+            memcpy(dst, src, 2 * sizeof(void*));
+         else
+            memcpy(dst, src, size);
          n = 1;
       }
       else
@@ -1686,13 +1808,15 @@ bool gfx_thumbnail_match_sort_step(gfx_thumbnail_match_sort_t *s)
          size_t *from = (s->i < s->mid) ? &s->i : &s->j;
          size_t end   = (s->i < s->mid) ? s->mid : s->hi;
          n            = (end - *from < left) ? end - *from : left;
-         memcpy(s->dst + s->k * size, s->src + *from * size, n * size);
+         memcpy(s->dst + k * size, s->src + *from * size, n * size);
          *from       += n;
       }
-      s->k     += n;
+      k        += n;
       s->moved += n;
       left     -= n;
    }
+   s->k = k;
+   return true;
 }
 
 static void gtm_finalize_single(gfx_thumbnail_match_index_t *idx)
@@ -1815,9 +1939,20 @@ bool gfx_thumbnail_match_index_finalize_step(gfx_thumbnail_match_index_t *idx)
          idx->by_loose[i] = &idx->recs[i];
       idx->order.filled = end;
       if (end == idx->count)
+      {
+         /* An ordered title pass may leave room for both pointer arrays
+          * in the unused records. Borrow the second until the merge ends. */
+         if (!idx->scratch && idx->count <= (idx->cap - idx->count)
+               * sizeof(*idx->recs) / (2 * sizeof(*idx->by_loose)))
+         {
+            idx->scratch = (char*)(idx->recs + idx->count)
+                  + idx->count * sizeof(*idx->by_loose);
+            idx->borrowed_scratch = true;
+         }
          gfx_thumbnail_match_sort_begin(&idx->work.sort, (void*)idx->by_loose,
                idx->scratch, idx->count, sizeof(*idx->by_loose),
                gtm_cmp_loose);
+      }
       return true;
    }
    /* Different folds can still have the same ordering. The ordered
@@ -1875,20 +2010,27 @@ void gfx_thumbnail_match_index_free(gfx_thumbnail_match_index_t *idx)
    free(idx);
 }
 
+/* Both searches return count for a miss, even within the sorted range. */
 static size_t gtm_first_title(const gfx_thumbnail_match_index_t *idx,
       const char *t, size_t n)
 {
    size_t lo = 0;
    size_t hi = idx->count;
+   size_t found = hi;
    while (lo < hi)
    {
       size_t mid = lo + (hi - lo) / 2;
-      if (gtm_cmp_span(idx->recs[mid].key, idx->recs[mid].tlen, t, n) < 0)
+      int cmp = gtm_cmp_span(idx->recs[mid].key, idx->recs[mid].tlen, t, n);
+      if (cmp < 0)
          lo = mid + 1;
       else
+      {
+         if (!cmp)
+            found = mid;
          hi = mid;
+      }
    }
-   return lo;
+   return found;
 }
 
 static size_t gtm_first_loose(const gfx_thumbnail_match_index_t *idx,
@@ -1896,28 +2038,33 @@ static size_t gtm_first_loose(const gfx_thumbnail_match_index_t *idx,
 {
    size_t lo = 0;
    size_t hi = idx->count;
+   size_t found = hi;
    while (lo < hi)
    {
       size_t mid = lo + (hi - lo) / 2;
       const struct gtm_rec *r = idx->by_loose ? idx->by_loose[mid] : &idx->recs[mid];
-      if (gtm_cmp_span(GTM_LOOSE(r), r->ltlen, t, n) < 0)
+      int cmp = gtm_cmp_span(GTM_LOOSE(r), r->ltlen, t, n);
+      if (cmp < 0)
          lo = mid + 1;
       else
+      {
+         if (!cmp)
+            found = mid;
          hi = mid;
+      }
    }
-   return lo;
+   return found;
 }
 
 /* T0 (the scrubbed query is a stem) and T2 (same T2 key, non-empty title). */
 static const struct gtm_rec *gtm_find_exact(
       const gfx_thumbnail_match_index_t *idx, const struct gtm_parse *q,
       size_t len, unsigned types, const struct gtm_rec *skip,
-      unsigned *tier)
+      unsigned *tier, size_t i)
 {
    const struct gtm_rec *key_hit  = NULL;
    const struct gtm_rec *case_hit = NULL;
-   size_t i;
-   for (i = gtm_first_title(idx, q->key, q->tlen); i < idx->count; i++)
+   for (; i < idx->count; i++)
    {
       const struct gtm_rec *r = &idx->recs[i];
       if (gtm_cmp_span(r->key, r->tlen, q->key, q->tlen))
@@ -1944,13 +2091,12 @@ static const struct gtm_rec *gtm_find_exact(
 /* T2b: same loose key; refused when the hits are different T2 titles. */
 static enum gfx_thumbnail_match_status gtm_find_loose(
       const gfx_thumbnail_match_index_t *idx, const struct gtm_parse *q,
-      unsigned types, const struct gtm_rec *skip, const struct gtm_rec **hit)
+      unsigned types, const struct gtm_rec *skip, const struct gtm_rec **hit, size_t i)
 {
-   size_t i;
    *hit = NULL;
    if (!q->ltlen)
       return GFX_THUMBNAIL_MATCH_NONE;
-   for (i = gtm_first_loose(idx, q->loose, q->ltlen); i < idx->count; i++)
+   for (; i < idx->count; i++)
    {
       const struct gtm_rec *r = idx->by_loose ? idx->by_loose[i] : &idx->recs[i];
       if (gtm_cmp_span(GTM_LOOSE(r), r->ltlen, q->loose, q->ltlen))
@@ -2145,13 +2291,12 @@ static bool gtm_region_ok(const struct gtm_rec *r, const struct gtm_want *w)
 static const struct gtm_rec *gtm_find_tagged(
       const gfx_thumbnail_match_index_t *idx, const struct gtm_parse *q,
       const struct gtm_want *want, const struct gtm_want *rank,
-      unsigned types, const struct gtm_rec *skip)
+      unsigned types, const struct gtm_rec *skip, size_t i)
 {
    const struct gtm_rec *best = NULL;
-   size_t i;
    if (!q->tlen)
       return NULL;
-   for (i = gtm_first_title(idx, q->key, q->tlen); i < idx->count; i++)
+   for (; i < idx->count; i++)
    {
       const struct gtm_rec *r = &idx->recs[i];
       if (gtm_cmp_span(r->key, r->tlen, q->key, q->tlen))
@@ -2169,14 +2314,13 @@ static const struct gtm_rec *gtm_find_tagged(
 static enum gfx_thumbnail_match_status gtm_find_tagged_loose(
       const gfx_thumbnail_match_index_t *idx, const struct gtm_parse *q,
       const struct gtm_want *want, const struct gtm_want *rank,
-      unsigned types, const struct gtm_rec *skip, const struct gtm_rec **hit)
+      unsigned types, const struct gtm_rec *skip, const struct gtm_rec **hit, size_t i)
 {
    const struct gtm_rec *first = NULL;
-   size_t i;
    *hit = NULL;
    if (!q->ltlen)
       return GFX_THUMBNAIL_MATCH_NONE;
-   for (i = gtm_first_loose(idx, q->loose, q->ltlen); i < idx->count; i++)
+   for (; i < idx->count; i++)
    {
       const struct gtm_rec *r = idx->by_loose ? idx->by_loose[i] : &idx->recs[i];
       if (gtm_cmp_span(GTM_LOOSE(r), r->ltlen, q->loose, q->ltlen))
@@ -2196,6 +2340,13 @@ static enum gfx_thumbnail_match_status gtm_find_tagged_loose(
    return *hit ? GFX_THUMBNAIL_MATCH_FOUND : GFX_THUMBNAIL_MATCH_NONE;
 }
 
+/* Lower bounds depend only on the parsed query and index. */
+struct gtm_positions
+{
+   size_t title;
+   size_t loose;
+};
+
 /* q: @query (len bytes) parsed. types: the folders searched.
  * want: the region T3 and T3b keep to, NULL for any; a query without a
  * region of its own ranks by it.
@@ -2204,7 +2355,8 @@ static enum gfx_thumbnail_match_status gtm_find_parsed(
       const gfx_thumbnail_match_index_t *idx, const struct gtm_parse *q,
       const char *query, size_t len, unsigned types,
       const struct gtm_want *want, const struct gtm_rec **hit,
-      unsigned *tier, const struct gtm_rec *skip)
+      unsigned *tier, const struct gtm_rec *skip,
+      struct gtm_positions *pos)
 {
    struct gtm_want own;
    const struct gtm_want *rank;
@@ -2215,19 +2367,23 @@ static enum gfx_thumbnail_match_status gtm_find_parsed(
    own.region = q->region;
    own.flags  = q->flags;
    rank       = (want && !(q->flags & (GTM_WEST | GTM_EAST))) ? want : &own;
-   if (!(*hit = gtm_find_exact(idx, q, len, types, skip, &t)))
+   if (pos->title == GTM_NONE)
+      pos->title = gtm_first_title(idx, q->key, q->tlen);
+   if (!(*hit = gtm_find_exact(idx, q, len, types, skip, &t, pos->title)))
    {
       t  = GTM_T2B;
-      st = gtm_find_loose(idx, q, types, skip, hit);
+      if (pos->loose == GTM_NONE && q->ltlen)
+         pos->loose = gtm_first_loose(idx, q->loose, q->ltlen);
+      st = gtm_find_loose(idx, q, types, skip, hit, pos->loose);
    }
    if (     !*hit && st != GFX_THUMBNAIL_MATCH_REFUSED
          && !(q->flags & GTM_NOTAGS))
    {
       t = GTM_T3;
-      if (!(*hit = gtm_find_tagged(idx, q, want, rank, types, skip)))
+      if (!(*hit = gtm_find_tagged(idx, q, want, rank, types, skip, pos->title)))
       {
          t  = GTM_T3B;
-         st = gtm_find_tagged_loose(idx, q, want, rank, types, skip, hit);
+         st = gtm_find_tagged_loose(idx, q, want, rank, types, skip, hit, pos->loose);
       }
    }
    if (*hit)
@@ -2244,6 +2400,7 @@ static enum gfx_thumbnail_match_status gtm_find(
 {
    struct gtm_parse *q;
    enum gfx_thumbnail_match_status st = GFX_THUMBNAIL_MATCH_NONE;
+   struct gtm_positions pos = { GTM_NONE, GTM_NONE };
    size_t len, prefix, extra;
    *hit = NULL;
    if (tier)
@@ -2260,7 +2417,7 @@ static enum gfx_thumbnail_match_status gtm_find(
       return st;
    gtm_parse_query_into(q, (char*)(q + 1), query, len, prefix);
    st = gtm_find_parsed(idx, q, query, len, GFX_THUMBNAIL_MATCH_ALL_TYPES,
-         want, hit, tier, skip);
+         want, hit, tier, skip, &pos);
    free(q);
    return st;
 }
@@ -2481,8 +2638,11 @@ enum gfx_thumbnail_match_status gfx_thumbnail_match_query_find(
       }
       st = GFX_THUMBNAIL_MATCH_NONE;
       if ((p = gtm_query_parse(q, i)))
+      {
+         struct gtm_positions pos = { GTM_NONE, GTM_NONE };
          st = gtm_find_parsed(idx, p, q->queries[i], q->lens[i], types, w,
-               &hit, NULL, NULL);
+               &hit, NULL, NULL, &pos);
+      }
       q->last[i] = (uint8_t)st;
       if (st == GFX_THUMBNAIL_MATCH_FOUND)
          break;
@@ -2490,6 +2650,43 @@ enum gfx_thumbnail_match_status gfx_thumbnail_match_query_find(
    if (out && hit)
       *out = hit->name;
    return st;
+}
+
+void gfx_thumbnail_match_query_find_types(
+      const gfx_thumbnail_match_index_t *idx, gfx_thumbnail_match_query_t *q,
+      const char **out)
+{
+   const struct gtm_want *w;
+   unsigned type, pending;
+   size_t i;
+   for (type = 0; type < GFX_THUMBNAIL_MATCH_TYPES; type++)
+      out[type] = NULL;
+   if (!q || !idx || !idx->finalized || !idx->count || !idx->types)
+      return;
+   pending = idx->types;
+   w = gtm_query_want(q);
+   for (i = 0; pending && i < q->count; i++)
+   {
+      const struct gtm_parse *p;
+      struct gtm_positions pos = { GTM_NONE, GTM_NONE };
+      if (!q->queries[i] || q->same[i] != i || !(p = gtm_query_parse(q, i)))
+         continue;
+      /* Each folder keeps its first hit even if others need a fallback. */
+      for (type = 0; type < GFX_THUMBNAIL_MATCH_TYPES; type++)
+      {
+         const struct gtm_rec *hit = NULL;
+         unsigned bit = 1u << type;
+         if ((pending & bit) && gtm_find_parsed(idx, p, q->queries[i],
+                  q->lens[i], bit, w, &hit, NULL, NULL, &pos)
+               == GFX_THUMBNAIL_MATCH_FOUND)
+         {
+            out[type] = hit->name;
+            pending &= ~bit;
+         }
+         if (pos.title == idx->count && pos.loose == idx->count)
+            break;
+      }
+   }
 }
 
 enum gfx_thumbnail_match_status gfx_thumbnail_match_find_first(

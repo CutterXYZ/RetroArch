@@ -81,6 +81,7 @@ static const struct
    char s_70c7c198[334];
    char s_bed75ef8[175];
    char s_a4d0f03f[307];
+   char s_1aa5e88e[423];
    char s_5d67fad5[294];
    char s_4081ac3b[9];
    char s_1d921fac[22];
@@ -455,6 +456,8 @@ static const struct
    char s_96114701[12];
    char s_05dabad8[9];
    char s_6c74f3ea[16];
+   char s_3e7f7697[28];
+   char s_2d829d58[35];
    char s_1a1260db[18];
    char s_1b34e389[21];
    char s_18996eed[21];
@@ -510,6 +513,8 @@ static const struct
    char s_97242f99[25];
    char s_8cefb843[15];
    char s_177845b3[24];
+   char s_fc25aac0[13];
+   char s_9d3d0d09[8];
    char s_8fe1a777[17];
    char s_f70695f9[31];
 #ifdef HAVE_GAME_AI
@@ -569,6 +574,7 @@ static const struct
    char s_1d9a045d[55];
    char s_9ada0438[37];
    char s_eb66d46b[26];
+   char s_6e57672a[38];
    char s_145f5880[15];
    char s_b1b9fd35[38];
    char s_0cc72b4d[28];
@@ -830,6 +836,7 @@ static const struct
    char s_f9ee4a82[3];
    char s_7beff2c4[4];
    char s_df1031f3[30];
+   char s_e2cbd9d7[35];
    char s_0c841ecc[26];
    char s_b5083690[29];
    char s_9d0bdbfa[18];
@@ -900,6 +907,7 @@ static const struct
    char s_ea15eb78[14];
    char s_73bb2346[13];
    char s_97eb860c[18];
+   char s_98961f33[27];
    char s_7c68a1ee[15];
    char s_7febe11e[37];
    char s_da2acf5c[15];
@@ -958,6 +966,7 @@ static const struct
    char s_1540e1a2[30];
    char s_7bbc8e49[32];
    char s_75408168[20];
+   char s_c1392a8a[11];
    char s_8c477d6f[24];
    char s_44b4bf9f[24];
    char s_6f4cf03a[31];
@@ -983,6 +992,7 @@ static const struct
    char s_267cef24[34];
    char s_727b11f4[36];
    char s_b6670eec[21];
+   char s_f5e0096e[30];
    char s_21ec213c[27];
    char s_030a629f[22];
    char s_8bc5b398[21];
@@ -1015,12 +1025,17 @@ static const struct
    char s_7785c81e[30];
    char s_2b64b4ba[27];
    char s_2c3e5e41[10];
+   char s_294b5a53[34];
    char s_4c280c7b[24];
    char s_48da9f69[16];
    char s_f6722142[26];
    char s_38cf005e[35];
    char s_7e9108fa[6];
    char s_f455cf63[4];
+   char s_f867144d[23];
+   char s_40f96f67[27];
+   char s_a37c695a[20];
+   char s_f6b260dc[35];
    char s_ce89e465[23];
    char s_88226df7[29];
    char s_4c92f60e[28];
@@ -1151,6 +1166,8 @@ static const struct
    char s_69694866[27];
    char s_8a9a3ae4[9];
    char s_c42c1d33[30];
+   char s_596e73ea[24];
+   char s_3e854425[24];
    char s_fad5d518[39];
    char s_31db9df6[7];
    char s_5c160fe2[25];
@@ -1194,7 +1211,9 @@ static const struct
    char s_010f65ec[24];
    char s_17144ee2[21];
    char s_0152194a[25];
+   char s_b9df22ce[16];
    char s_0a01c40d[61];
+   char s_24d7cb59[29];
    char s_4f02f70d[50];
    char s_f03bfa6d[43];
    char s_e371b6a9[25];
@@ -1245,6 +1264,7 @@ static const struct
    char s_17615fcf[7];
    char s_fc4c0eae[27];
    char s_86c32708[32];
+   char s_caae62c0[27];
    char s_3a0a3fef[13];
    char s_fa9b3e46[14];
    char s_1f93fd5a[35];
@@ -1258,6 +1278,7 @@ static const struct
    char s_6735ad12[20];
    char s_0d2d8eef[11];
    char s_400523e5[22];
+   char s_7ed21898[31];
    char s_989836e4[34];
    char s_03ce40b4[24];
    char s_ba248c4b[36];
@@ -1266,11 +1287,10 @@ static const struct
    char s_cab61793[9];
    char s_5722ab66[12];
    char s_6c43c85f[12];
+   char s_fe13b4b1[11];
    char s_17774924[16];
-   char s_34afa93a[34];
    char s_8e14f200[16];
    char s_f9806f7e[15];
-   char s_fccbc79c[16];
    char s_35c29e50[33];
    char s_6f947f94[41];
    char s_202067d4[23];
@@ -1473,6 +1493,9 @@ static const struct
 #ifdef _3DS
    char s_4b1915d7[34];
 #endif
+   char s_faf82ede[21];
+   char s_6380281a[17];
+   char s_e903620e[16];
 #ifdef HAVE_NFSCLIENT
    char s_2ab94c3e[22];
    char s_3225c36e[11];
@@ -1562,9 +1585,11 @@ static const struct
    char s_69bfecad[15];
    char s_69c06e41[6];
    char s_097e2527[9];
+   char s_3bea0690[22];
    char s_7895cc5b[22];
    char s_e46faa42[30];
    char s_d654f042[25];
+   char s_f90161fd[27];
    char s_568de57c[25];
    char s_220af7db[33];
    char s_4f4b99a5[33];
@@ -1580,10 +1605,21 @@ static const struct
    char s_babfc9e6[28];
    char s_a0c2e468[28];
    char s_662eb10a[24];
+   char s_fa91518d[21];
+   char s_b4df9d17[10];
+   char s_488d8a7e[10];
+   char s_f7a64c26[73];
+   char s_80ec6e56[12];
+   char s_f7a8f908[14];
+   char s_80b70183[9];
    char s_d6198fde[18];
    char s_9e5d0200[13];
    char s_9fd6f744[11];
    char s_20f9b0a6[15];
+   char s_27c4a268[24];
+   char s_1b96a579[23];
+   char s_25e157ca[65];
+   char s_25e17120[20];
    char s_bcdb0c89[9];
    char s_857c70d0[15];
    char s_8b46649c[43];
@@ -1595,16 +1631,33 @@ static const struct
    char s_3b80240f[35];
    char s_00a1f0c0[8];
    char s_ab6bb0e4[17];
+   char s_c4e7f778[13];
+   char s_b9cb7538[15];
+   char s_51fe9330[19];
+   char s_bca28e3a[13];
+   char s_59b7b85c[9];
+   char s_fa32b91f[11];
    char s_972ad723[11];
    char s_853efa07[9];
    char s_609cb392[5];
    char s_1225f32b[18];
    char s_89034b68[9];
+   char s_ab547fb8[16];
+   char s_dbc61fb0[6];
+   char s_e4ab7003[7];
+   char s_e898dadd[9];
    char s_25fdba71[9];
+   char s_833fe918[6];
+   char s_c37a3528[16];
+   char s_b650b9db[120];
    char s_9fcdb5e7[17];
    char s_1c6c753d[27];
    char s_1d9d181f[32];
    char s_6799135b[46];
+   char s_4452d554[7];
+   char s_5f9232d3[17];
+   char s_6a37c0d3[11];
+   char s_0a9697a5[10];
    char s_1cdff4ac[17];
    char s_9c6cf201[56];
    char s_a747cdc9[48];
@@ -1615,7 +1668,19 @@ static const struct
    char s_12b25a4b[47];
    char s_97379d00[18];
    char s_0f1d488a[10];
+   char s_7847230b[17];
+   char s_3b476ba5[28];
+   char s_449e3c30[37];
+   char s_85c3ae19[15];
+   char s_41b5a900[14];
+   char s_5284bd84[25];
+   char s_41b74ddc[18];
+   char s_09bfc3ca[9];
+   char s_0a2a03cc[34];
+   char s_5e9394ec[16];
    char s_05fbfcd4[7];
+   char s_794e66a2[17];
+   char s_b213b49d[15];
    char s_5aae2248[5];
    char s_5ae4e307[14];
    char s_a2dff20d[10];
@@ -1686,6 +1751,12 @@ static const struct
    char s_f80f9c54[36];
    char s_20d15d46[44];
    char s_7a24b32c[36];
+   char s_1a26f0ff[13];
+   char s_5e131469[18];
+   char s_22332027[13];
+   char s_6605fba0[12];
+   char s_c13b8d6b[24];
+   char s_40efb1a8[18];
    char s_2b81e243[7];
    char s_64dd7209[30];
    char s_77155e0f[12];
@@ -1886,6 +1957,7 @@ static const struct
 #endif
    char s_6e4aca84[18];
    char s_ab4776a4[23];
+   char s_e9ea5557[24];
    char s_ae4fb605[25];
    char s_a81b969f[36];
    char s_f0ba9657[13];
@@ -1895,6 +1967,7 @@ static const struct
    char s_9a4eff21[36];
    char s_3b5c8db2[42];
    char s_bbfba1e6[32];
+   char s_1d3f113e[36];
    char s_5df4f448[34];
    char s_cb2c6b22[15];
    char s_4931fd42[25];
@@ -1972,6 +2045,8 @@ static const struct
    char s_4f9b9b72[33];
    char s_4f9d90c3[25];
    char s_23a549c0[35];
+   char s_89b4d0e1[20];
+   char s_eb827f95[9];
    char s_9033d924[49];
    char s_ac55f414[38];
    char s_ac57e965[36];
@@ -2232,6 +2307,7 @@ static const struct
    char s_09902e71[16];
 #endif
    char s_ea80654d[38];
+   char s_cf0680b0[26];
 #ifdef HAVE_LAKKA
 #ifdef HAVE_LAKKA_SWITCH
    char s_37eb8e31[16];
@@ -2406,6 +2482,8 @@ static const struct
    char s_020e2bc5[16];
    char s_59f183c8[21];
    char s_59f183c9[21];
+   char s_8b79a495[36];
+   char s_d7ee7f36[34];
    char s_0187751a[13];
    char s_6b395e21[11];
    char s_00ab7f5e[42];
@@ -2438,7 +2516,11 @@ static const struct
    char s_782f95e3[33];
    char s_5081d7d8[32];
    char s_5741c1d0[14];
+   char s_22f27777[25];
    char s_d3193803[12];
+   char s_0fbda63c[13];
+   char s_49af2f2a[25];
+   char s_4f8eda7b[6];
    char s_09ca2cf3[9];
    char s_a1a7717d[19];
    char s_e6ca3876[32];
@@ -2537,6 +2619,7 @@ static const struct
    char s_e6127d83[25];
    char s_22e9f400[6];
    char s_808a8fdc[5];
+   char s_46bab535[10];
    char s_5f628024[14];
    char s_9b8340cb[34];
    char s_f387bafb[13];
@@ -2549,11 +2632,20 @@ static const struct
    char s_7706edf0[14];
    char s_0356de68[11];
    char s_0356de69[11];
+   char s_e103febc[16];
    char s_7f065006[7];
    char s_044d28f4[25];
    char s_3c9642f8[18];
    char s_4ad006ed[17];
    char s_1e1813f8[26];
+   char s_94ad2b2a[21];
+   char s_2e073b96[5];
+   char s_2e1aeba2[6];
+   char s_6542a308[17];
+   char s_5e038ac6[18];
+   char s_49ca95bb[19];
+   char s_baa24259[19];
+   char s_078ebed0[20];
    char s_85a13a6b[27];
    char s_03660a67[26];
    char s_9fd32b8d[29];
@@ -2607,7 +2699,7 @@ static const struct
    char s_dfb2b7fa[16];
    char s_7a23be94[12];
    char s_07483307[20];
-   char s_166f5c6e[14];
+   char s_166f5c6e[17];
    char s_33da1d6d[20];
    char s_33dae115[21];
    char s_b2b1563a[20];
@@ -2690,6 +2782,15 @@ static const struct
    char s_95a59dc0[11];
    char s_24244577[14];
    char s_39143931[13];
+   char s_bf49eeec[27];
+   char s_b16c015f[22];
+   char s_81f62dc6[24];
+   char s_ec0b26ea[22];
+   char s_6dcd8533[23];
+   char s_28ea4f3b[15];
+   char s_880e4817[27];
+   char s_643ea91d[22];
+   char s_658df768[20];
    char s_7f2380a0[13];
    char s_e0609921[15];
    char s_b3c7fa93[21];
@@ -2722,6 +2823,7 @@ static const struct
    char s_b8a131f0[19];
    char s_d338a2a2[17];
    char s_0701b5b6[29];
+   char s_ecc04047[32];
    char s_f9dd6e61[9];
    char s_aa8576cb[12];
    char s_f4b6d13e[38];
@@ -2844,12 +2946,12 @@ static const struct
    char s_a49df80f[64];
    char s_986d445e[75];
    char s_680226fd[39];
-   char s_6ecd34ee[146];
+   char s_6ecd34ee[135];
    char s_6fb18a2a[48];
    char s_d912d227[136];
    char s_e26409ef[39];
    char s_91852041[58];
-   char s_01555620[130];
+   char s_01555620[139];
    char s_2ae9d7ef[60];
    char s_16a53432[59];
    char s_d774fd60[30];
@@ -2913,6 +3015,8 @@ static const struct
    char s_7ad46c0d[62];
    char s_00f712c9[169];
    char s_555cd658[36];
+   char s_dfbe9145[51];
+   char s_f6a50dc6[60];
    char s_29c35489[134];
    char s_2ae5d737[197];
    char s_2860949b[60];
@@ -2991,6 +3095,7 @@ static const struct
    char s_165e564b[317];
    char s_c3968f26[82];
    char s_a2b65159[63];
+   char s_7426d098[139];
    char s_9831f77b[170];
    char s_dd6f37e4[60];
    char s_79b8ce4a[81];
@@ -3099,6 +3204,7 @@ static const struct
    char s_e85b309d[79];
    char s_cd94bb16[222];
    char s_a17a67e1[56];
+   char s_e89b4345[85];
    char s_1c4b447a[92];
    char s_df4225b9[80];
    char s_a5b7b768[70];
@@ -3132,6 +3238,7 @@ static const struct
    char s_f07df655[292];
 #endif
    char s_bb6fb70d[370];
+   char s_a84712e1[98];
    char s_85147d5c[72];
    char s_0b56ad4c[58];
    char s_c312b1ca[43];
@@ -3144,6 +3251,7 @@ static const struct
    char s_79381041[145];
    char s_5d310fd4[113];
    char s_5d325d72[115];
+   char s_23b87da5[261];
    char s_80d9d1fb[121];
    char s_1dc7d995[43];
    char s_24c62bf5[42];
@@ -3183,6 +3291,7 @@ static const struct
    char s_a088b615[75];
    char s_d9153542[61];
    char s_8e48ec69[47];
+   char s_86700126[65];
    char s_cd43c108[56];
    char s_cd46e260[342];
    char s_cd482ffe[365];
@@ -3193,6 +3302,7 @@ static const struct
    char s_b67ffc50[60];
    char s_692d0c77[58];
    char s_3e62f1d6[80];
+   char s_c70893f8[45];
    char s_79b7fb9d[31];
    char s_503d814d[99];
    char s_7ad5b1e8[54];
@@ -3209,6 +3319,7 @@ static const struct
    char s_13ed6d52[104];
    char s_ad9b9762[114];
    char s_6db68bda[244];
+   char s_3feb07dc[73];
    char s_623a09ea[118];
    char s_ba59df8d[130];
    char s_4b824ac6[182];
@@ -3242,6 +3353,7 @@ static const struct
    char s_f426bf8c[52];
    char s_cca3cf68[158];
    char s_8a9a6eda[58];
+   char s_e09ad741[65];
    char s_a1003f83[65];
    char s_91465929[118];
    char s_ba14f8e9[14];
@@ -3251,7 +3363,11 @@ static const struct
    char s_84959c2c[42];
    char s_e0a0379c[16];
    char s_f88b978c[180];
+   char s_db77833b[66];
    char s_15883ea0[124];
+   char s_8617bc15[79];
+   char s_b32d5d08[48];
+   char s_ae01ddca[98];
    char s_47df0525[61];
    char s_03e272fc[52];
    char s_5c2cc60f[80];
@@ -3332,7 +3448,7 @@ static const struct
    char s_bbfb5541[55];
    char s_c6e1f92b[40];
    char s_2f5a9518[93];
-   char s_1bc265b6[64];
+   char s_1bc265b6[55];
 #ifdef HAVE_LAKKA
    char s_e3a841d8[39];
 #endif
@@ -3358,6 +3474,8 @@ static const struct
    char s_95424910[47];
    char s_f4d41494[214];
    char s_cfb4dee1[115];
+   char s_5f3ddd58[154];
+   char s_dfc45ed3[112];
    char s_2b208bc6[205];
    char s_37ab0764[43];
    char s_fb474310[113];
@@ -3373,7 +3491,9 @@ static const struct
    char s_55248110[27];
    char s_f9fce5ac[127];
    char s_072182b8[136];
+   char s_8301933c[125];
    char s_a58207fb[222];
+   char s_dc274847[68];
    char s_54d2607b[123];
    char s_a78b775b[214];
    char s_9ac13397[86];
@@ -3388,6 +3508,7 @@ static const struct
    char s_b1305e15[68];
    char s_2b2a7762[68];
    char s_b252f8c1[266];
+   char s_091ac904[116];
 #ifdef _3DS
    char s_02c2854f[57];
 #endif
@@ -3400,14 +3521,17 @@ static const struct
    char s_ff7d19fe[175];
    char s_2508999c[152];
    char s_03641e76[153];
+   char s_d637246e[148];
    char s_db495a9d[42];
    char s_0a4c31f4[183];
    char s_9c34f4c8[101];
+   char s_59525099[170];
    char s_0a4dbbe7[146];
    char s_ddc672a7[48];
    char s_6fe18880[299];
    char s_ccea261d[139];
    char s_f754a0d3[81];
+   char s_84b648c6[274];
    char s_4fe7b3d2[105];
    char s_137f3462[113];
    char s_bff3f5b9[99];
@@ -3416,12 +3540,11 @@ static const struct
    char s_8d204d81[39];
    char s_66d39f14[58];
    char s_721331cd[58];
+   char s_e124239f[124];
    char s_38a0cc30[44];
    char s_cec6c612[102];
-   char s_3a7f12a8[50];
    char s_93e45b6e[75];
    char s_bbeaa56c[48];
-   char s_bf35fd8a[153];
    char s_3b9207be[128];
    char s_823a7f9e[163];
    char s_ad131006[165];
@@ -3554,6 +3677,7 @@ static const struct
    char s_7ef3d15a[212];
    char s_a166bef0[40];
    char s_20212574[50];
+   char s_2021b340[257];
    char s_a8acf2d7[289];
    char s_48f7693a[96];
    char s_91a3e1a5[110];
@@ -3584,6 +3708,9 @@ static const struct
 #ifdef _3DS
    char s_0d834bc5[57];
 #endif
+   char s_e3e0114c[88];
+   char s_1ab67588[60];
+   char s_cc13d0fc[51];
 #ifdef HAVE_NFSCLIENT
    char s_0dc9bb2c[59];
    char s_1536325c[253];
@@ -3636,9 +3763,12 @@ static const struct
    char s_cd6693b5[219];
    char s_80174fae[195];
    char s_4c1871ec[35];
+   char s_4bb12c3e[87];
    char s_2fe54949[68];
    char s_f4209df0[141];
    char s_df00cbb0[64];
+   char s_3e1faeab[97];
+   char s_66550b2a[91];
    char s_27da6149[111];
    char s_5efc8d53[111];
    char s_c863f25f[176];
@@ -3654,6 +3784,7 @@ static const struct
    char s_632d1a56[59];
    char s_6eda8c78[63];
    char s_e5ca838c[47];
+   char s_6ce2ef16[168];
    char s_dac68b37[69];
    char s_a3a3b9fe[135];
    char s_96cf264a[112];
@@ -3665,6 +3796,7 @@ static const struct
    char s_d70067fd[58];
    char s_7a3b4611[93];
    char s_21d6e6d9[58];
+   char s_d32b28d6[85];
    char s_79553ba5[27];
    char s_a5b1e615[43];
    char s_d3bbf22b[88];
@@ -3741,6 +3873,7 @@ static const struct
    char s_5bbb48b2[38];
    char s_08cb2bec[33];
    char s_b116e012[37];
+   char s_faaa3a85[49];
    char s_be00a9b3[62];
    char s_b96a264d[76];
    char s_6d5b8dc5[48];
@@ -3750,6 +3883,7 @@ static const struct
    char s_e459fd8f[78];
    char s_85678c20[84];
    char s_389c9954[57];
+   char s_4d89c7ec[78];
    char s_e95fc076[74];
    char s_d0fbd490[29];
    char s_c5d2f4b0[39];
@@ -3999,6 +4133,7 @@ static const struct
    char s_4eae7b1f[25];
 #endif
    char s_8bbf7ffb[112];
+   char s_b216ef9e[137];
 #ifdef HAVE_LAKKA
 #ifdef HAVE_LAKKA_SWITCH
    char s_5612d75f[39];
@@ -4108,6 +4243,8 @@ static const struct
    char s_0d96ed73[44];
    char s_9f0fd076[136];
    char s_9f0fd077[135];
+   char s_42c92183[71];
+   char s_ddbde8a4[137];
    char s_caa9e588[87];
    char s_c315b54c[426];
    char s_7a2050af[38];
@@ -4135,6 +4272,12 @@ static const struct
    char s_87e08991[123];
    char s_56660806[122];
    char s_66f2b57e[38];
+   char s_c4319225[77];
+   char s_5ea66abc[150];
+   char s_7bc54880[82];
+   char s_fa9f9a4e[56];
+   char s_404bd9af[81];
+   char s_eaee49d8[62];
    char s_a776daeb[88];
    char s_0c7641d6[90];
    char s_b3e8e1a6[113];
@@ -4196,13 +4339,20 @@ static const struct
    char s_c94003ba[248];
    char s_e5fb73af[194];
    char s_cefa5ff1[361];
+   char s_64e1fe63[43];
    char s_a16770f9[328];
    char s_dc6f9d69[55];
+   char s_9c979d7c[67];
+   char s_379329fb[48];
    char s_72964ee4[168];
+   char s_26224b6a[63];
    char s_417085f4[44];
    char s_552c6b9c[70];
    char s_ed350b62[215];
    char s_012882e6[125];
+   char s_5dcf9b98[48];
+   char s_0d5e283e[79];
+   char s_0128bb46[70];
    char s_7311b899[133];
    char s_0eeecc15[60];
    char s_4112463b[82];
@@ -4263,8 +4413,7 @@ static const struct
    char s_d62ed5dc[451];
    char s_2e69508b[331];
    char s_7e96b5ce[48];
-   MSG_HASH_CHUNK(s_1c796a6e_0, 500);
-   char s_1c796a6e_1[106];
+   char s_1c796a6e[469];
    MSG_HASH_CHUNK(s_5233fa60_0, 500);
    char s_5233fa60_1[29];
    char s_ec60d5b6[437];
@@ -4328,6 +4477,15 @@ static const struct
    char s_75325963[51];
    char s_119c6503[116];
    char s_6ac06624[143];
+   char s_acba6d1a[47];
+   char s_b750318d[47];
+   char s_6f66abf4[70];
+   char s_31297398[55];
+   char s_56b567a1[57];
+   char s_2ece7f69[65];
+   char s_97bf3bc5[67];
+   char s_474f180b[56];
+   char s_753eeb16[72];
    char s_f765b650[48];
    char s_7059a595[56];
    MSG_HASH_CHUNK(s_c7d672df_0, 500);
@@ -4340,11 +4498,13 @@ static const struct
    char s_840f4569[29];
    char s_4059cb1a[46];
    char s_d9bcee6b[64];
+   char s_29cea8de[108];
    char s_ed04ac36[80];
    char s_9bb1a0de[189];
    char s_1856ef50[57];
    char s_d0242624[68];
    char s_9a2d3f1b[102];
+   char s_da30be75[173];
    char s_57dccf4f[41];
    char s_b3315239[45];
    char s_fa863aac[85];
@@ -4362,7 +4522,7 @@ static const struct
    char s_63a238b1[20];
    char s_fef5e730[24];
    char s_06fb676c[58];
-   char s_7ba0622b[66];
+   char s_7ba0622b[63];
    char s_dd290e03[9];
    char s_4bc02672[58];
    char s_25f63cc5[48];
@@ -4412,13 +4572,13 @@ static const struct
    char s_9dd9fdee[50];
    char s_187dc6d2[21];
    char s_5e0b473a[14];
-   char s_44ce4afe[49];
+   char s_44ce4afe[46];
    char s_fa1942bb[30];
    char s_c95a9db6[23];
-   char s_5aeda955[46];
+   char s_5aeda955[43];
    char s_839395b2[26];
    char s_3267601f[55];
-   char s_35b0efd4[32];
+   char s_35b0efd4[29];
    char s_321ebfd1[29];
    char s_80d9fc3b[20];
    char s_6a708aa4[20];
@@ -4458,6 +4618,7 @@ static const struct
    char s_12a68ed0[71];
    char s_d7065ee8[42];
    char s_d917ee0b[52];
+   char s_e393fc5f[75];
    char s_89aa2160[14];
    char s_76c4c7ce[28];
    char s_79eac1d9[19];
@@ -4501,6 +4662,7 @@ static const struct
    char s_42e027a9[31];
    char s_6d1e6304[51];
    char s_581bc3a1[49];
+   char s_6335ff9d[116];
    char s_04cf17ef[36];
    char s_628fcf0d[53];
    char s_b3f00b45[33];
@@ -4564,8 +4726,8 @@ static const struct
    char s_76086c40[23];
    char s_4b6a946a[41];
    char s_2603520a[37];
-   char s_88727270[59];
-   char s_42cf10ff[58];
+   char s_88727270[56];
+   char s_42cf10ff[55];
    char s_db16e78f[30];
    char s_d28086c9[31];
    char s_8206cbcf[42];
@@ -4574,6 +4736,17 @@ static const struct
    char s_c8991447[25];
    char s_38e7fc6d[9];
    char s_a3030e21[21];
+   char s_c25be5dd[25];
+   char s_3c7a2813[35];
+   char s_08a702c3[25];
+   char s_e0b8678c[30];
+   char s_4544d87a[33];
+   char s_9cd498d1[30];
+   char s_7aba5302[19];
+   char s_30ba95d7[39];
+   char s_0baac05f[32];
+   char s_bdbcd39f[39];
+   char s_59a00e0b[24];
    char s_e3834478[19];
    char s_faafda68[66];
    char s_b69a6428[76];
@@ -4596,46 +4769,47 @@ static const struct
    char s_29ffdb0d[64];
    char s_135957cd[39];
    char s_96b546df[56];
-   char s_731e9836[34];
-   char s_ffb4111b[42];
-   char s_a363d07a[41];
+   char s_731e9836[31];
+   char s_ffb4111b[39];
+   char s_a363d07a[38];
    char s_9e5bd759[38];
    char s_59c24c04[38];
    char s_b880bab5[52];
-   char s_8d7296ed[39];
+   char s_8d7296ed[36];
    char s_21580d7c[36];
    char s_fc5e1d2c[63];
-   char s_51b22327[48];
+   char s_51b22327[45];
    char s_2f6a6e51[28];
    char s_dd3e560b[41];
    char s_805b6635[47];
    char s_2891880f[36];
-   char s_88a97252[42];
+   char s_88a97252[39];
    char s_bcf709c3[32];
-   char s_5bd95c11[47];
-   char s_ac935d4d[44];
-   char s_1cf93e21[45];
+   char s_5bd95c11[44];
+   char s_ac935d4d[41];
+   char s_1cf93e21[42];
    char s_7530ae6d[50];
-   char s_2814f14c[49];
+   char s_2814f14c[46];
    char s_e4a3fbd9[38];
    char s_c06e36e9[52];
    char s_112c5cc3[59];
    char s_c7f2d70f[52];
    char s_8451049b[49];
-   char s_f7a5b540[44];
+   char s_f7a5b540[41];
+   char s_2f6e0c20[17];
    char s_53a0a0f2[29];
    char s_1ea66462[39];
    char s_cb85bda0[34];
    char s_21c31f5a[42];
-   char s_55479240[50];
-   char s_db6ac45f[49];
-   char s_d7c90346[51];
+   char s_55479240[47];
+   char s_db6ac45f[46];
+   char s_d7c90346[48];
    char s_4312c647[29];
-   char s_e4f79c50[54];
-   char s_8d677b5b[66];
-   char s_e68913bc[44];
-   char s_f878311b[40];
-   char s_0c40dc73[36];
+   char s_e4f79c50[51];
+   char s_8d677b5b[63];
+   char s_e68913bc[41];
+   char s_f878311b[37];
+   char s_0c40dc73[33];
    char s_08e69926[48];
    char s_74c31635[43];
    char s_94ba5ea0[41];
@@ -4644,8 +4818,9 @@ static const struct
    char s_27bf01b6[22];
    char s_e9eb2822[45];
    char s_ed159cd6[16];
+   char s_517585eb[107];
    char s_fa458d88[36];
-   char s_f2f8ca3f[216];
+   char s_f2f8ca3f[147];
    char s_7ccec78e[41];
    char s_308c47e4[40];
    char s_525bf430[20];
@@ -4657,6 +4832,10 @@ static const struct
    char s_f18caa49[10];
    char s_076faabe[19];
    char s_ba683b80[17];
+   char s_3451fe06[32];
+   char s_49a4fbc6[42];
+   char s_f6b52587[43];
+   char s_f3a20007[40];
    char s_6406a780[34];
    char s_c01ceb8c[41];
    char s_45130077[28];
@@ -4701,6 +4880,7 @@ static const struct
    char s_51df877a[39];
    char s_0f44783d[21];
    char s_ae6be748[130];
+   char s_8891b9be[19];
    char s_136098cd[31];
    char s_f482576f[34];
    char s_d2b9475b[100];
@@ -4765,8 +4945,41 @@ static const struct
    char s_3c214e5f[31];
    char s_2ada2134[26];
    char s_d3bcc29d[78];
+   char s_a1ef8ed2[19];
+   char s_1beabf05[9];
+   char s_5b3f2670[13];
+   char s_c3247438[34];
    char s_27b8fa24[6];
+   char s_8cf54301[11];
+   char s_3c944bbb[14];
+   char s_78762317[12];
+   char s_c325d505[31];
+   char s_c1247302[7];
+   char s_c32626ed[16];
+   char s_7ea5111b[17];
+   char s_89c98afd[10];
+   char s_2c5cfae0[6];
+   char s_24308e12[6];
+   char s_ab57e300[9];
+   char s_2439533d[14];
+   char s_2a91251d[17];
+   char s_f398d0cf[18];
+   char s_c32c501d[14];
    char s_402cde1f[5];
+   char s_28cd6c6c[14];
+   char s_43b2e675[10];
+   char s_8a0a3593[20];
+   char s_c32dd7ef[9];
+   char s_d41667a3[8];
+   char s_c32de608[11];
+   char s_4650da29[10];
+   char s_28ec9ce0[7];
+   char s_77798c80[18];
+   char s_c32e190d[13];
+   char s_c32e7656[9];
+   char s_29336687[6];
+   char s_3bde540d[10];
+   char s_b5402fde[16];
    char s_00fc26e4[6];
    char s_d66d432f[26];
    char s_15c0f14a[35];
@@ -4792,7 +5005,7 @@ static const struct
    char s_0c53fe6c[60];
    char s_5b678bc4[30];
    char s_a6abc697[30];
-   char s_e3bb7f4c[40];
+   char s_e3bb7f4c[37];
    char s_d15060ee[35];
    char s_a068841f[33];
    char s_be840037[27];
@@ -4800,6 +5013,8 @@ static const struct
    char s_4d7ee7e2[22];
    char s_9d7c6772[32];
    char s_4bc518be[33];
+   char s_e0e0234d[33];
+   char s_710c5b36[36];
    char s_c8812645[57];
    char s_dd3ee761[133];
    char s_f9aa7e70[84];
@@ -4818,6 +5033,7 @@ static const struct
    char s_6933100b[32];
    char s_3f47f1dd[44];
    char s_12552dca[22];
+   char s_2fab4d03[23];
    char s_7d819a1a[61];
    char s_3589d4e0[38];
    char s_2dc9eea7[37];
@@ -4844,6 +5060,169 @@ static const struct
    char s_fdc097e9[103];
    char s_5fe664ca[77];
    char s_80528b14[43];
+   char s_64b47183[29];
+   char s_c5d2881a[17];
+   char s_eee99b36[16];
+   char s_f864603a[20];
+   char s_ba2b66f2[8];
+   char s_bdedb102[22];
+   char s_bdedb110[19];
+   char s_ba2f36e3[19];
+   char s_00212085[14];
+   char s_fde2698e[15];
+   char s_c185717a[19];
+   char s_c0a6de61[22];
+   char s_d5f17214[20];
+   char s_1621a86b[14];
+   char s_00bdc78e[11];
+   char s_8499785c[22];
+   char s_2bb79b53[26];
+   char s_1586ed75[14];
+   char s_f881d60e[18];
+   char s_f260e0dd[15];
+   char s_7ea24229[20];
+   char s_1f778ed1[19];
+   char s_80240b22[16];
+   char s_572c8cac[19];
+   char s_a7482b03[30];
+   char s_1caaff7f[20];
+   char s_58ffd1fb[17];
+   char s_793b13cf[20];
+   char s_b22ea9b2[9];
+   char s_8024d4cc[8];
+   char s_9f09c868[21];
+   char s_8083d7dc[13];
+   char s_b255d08e[13];
+   char s_1e4f5235[16];
+   char s_64866bbb[14];
+   char s_f17ad2cb[24];
+   char s_e5237bc8[18];
+   char s_e5237c17[24];
+   char s_af6075ae[16];
+   char s_84e28640[48];
+   char s_84e54bfb[47];
+   char s_80264ded[16];
+   char s_80265fd8[15];
+   char s_233eccd2[10];
+   char s_81e3d79e[35];
+   char s_ddd60d08[32];
+   char s_8a3e2600[25];
+   char s_84f7579a[23];
+   char s_0d41945e[10];
+   char s_850970fe[6];
+   char s_802712f0[8];
+   char s_220874ce[18];
+   char s_9d405ab5[29];
+   char s_9ab71c2c[15];
+   char s_b6472e26[10];
+   char s_83192bd4[101];
+   char s_30b31e8f[23];
+   char s_c5d2b706[12];
+   char s_ed2080c4[12];
+   char s_5486063e[13];
+   char s_734211db[24];
+   char s_58f72141[11];
+   char s_6606a16f[37];
+   char s_7c807d01[19];
+   char s_8029c27a[14];
+   char s_43d08d80[36];
+   char s_7caa9553[16];
+   char s_7da36bb3[11];
+   char s_cb1c7264[20];
+   char s_b47dcb8a[12];
+   char s_c924cde5[22];
+   char s_32d5cc97[11];
+   char s_5c1dd66f[17];
+   char s_0222475f[20];
+   char s_802bb8ee[5];
+   char s_85a2d701[9];
+   char s_7f7a4724[81];
+   char s_729a15d8[12];
+   char s_85a30bee[11];
+   char s_28cb607e[16];
+   char s_85ade59a[12];
+   char s_802ce25b[19];
+   char s_3ef3dfdf[14];
+   char s_cc49b75b[16];
+   char s_a0606145[18];
+   char s_85c96c94[29];
+   char s_dc877b41[21];
+   char s_c5d2d1e9[21];
+   char s_802d6000[39];
+   char s_9a668ffa[25];
+   char s_41057b59[35];
+   char s_85dcdf02[5];
+   char s_4181f560[7];
+   char s_85df3102[26];
+   char s_41c8e323[7];
+   char s_41c8e324[6];
+   char s_41c8e325[7];
+   char s_802d94a3[19];
+   char s_508a4d51[11];
+   char s_42026ae2[21];
+   char s_8332d834[20];
+   char s_8332d835[18];
+   char s_aa18048e[13];
+   char s_0433d398[9];
+   char s_17fdb222[15];
+   char s_c67787af[14];
+   char s_de39713a[12];
+   char s_efb7fca1[14];
+   char s_70b1fd99[12];
+   char s_5f848921[15];
+   char s_61f4c67c[16];
+   char s_5b34d7ee[14];
+   char s_425b3489[12];
+   char s_44c652e8[12];
+   char s_85e3d922[12];
+   char s_425efdb5[10];
+   char s_802dfd11[15];
+   char s_7c3d1aae[11];
+   char s_05da1732[18];
+   char s_060d555e[15];
+   char s_85f30942[18];
+   char s_85f471a0[25];
+   char s_4482a5e4[34];
+   char s_bc779224[63];
+   char s_233b1a14[13];
+   char s_2e180cb0[12];
+   char s_6f2b2f7d[10];
+   char s_6ff231c5[11];
+   char s_70927b76[20];
+   char s_09604778[16];
+   char s_802eadc7[16];
+   char s_18f1f661[11];
+   char s_28e490be[17];
+   char s_4695a77d[18];
+   char s_8ea392a9[21];
+   char s_8ea392aa[18];
+   char s_f47a7bb3[19];
+   char s_40ab84c4[7];
+   char s_20fd7d89[17];
+   char s_5c5121d3[79];
+   char s_21001057[59];
+   char s_642da6e9[16];
+   char s_64413a03[18];
+   char s_ec9c77b5[46];
+   char s_81d3f9e4[43];
+   char s_bf0474fa[11];
+   char s_4f0da7cf[79];
+   char s_4190cc4b[14];
+   char s_7854a73f[99];
+   char s_21060e93[12];
+   char s_41ca9fa1[16];
+   char s_52b8a05d[17];
+   char s_9e52e46a[95];
+   char s_e5c4ff74[50];
+   char s_65220cdb[17];
+   char s_a2cf8130[15];
+   char s_fd502d2b[24];
+   char s_fdda6b69[20];
+   char s_27e6f4fc[36];
+   char s_fe47072f[19];
+   char s_c824ef2d[51];
+   char s_c97aed23[49];
+   char s_d82f04eb[23];
    char s_eae21890[39];
    char s_1451fe0d[42];
    char s_7b63412e[39];
@@ -4851,10 +5230,12 @@ static const struct
    char s_fa927f93[29];
    char s_e6ffd274[28];
    char s_07c4c4ad[30];
+   char s_1273517c[102];
    char s_2c2a3c94[7];
    char s_d62ff02e[11];
    char s_a78fe816[4];
    char s_68598fb4[15];
+   char s_443a8661[14];
    char s_6cd3c62f[19];
    char s_23414ec7[23];
    char s_44492985[32];
@@ -4999,6 +5380,7 @@ static const struct
    char s_9ef004fd[18];
    char s_366d98a3[28];
    char s_5a1c0c53[3];
+   char s_ce20dd7f[115];
    char s_bd039188[19];
    char s_9c7aa654[23];
    char s_e43d27b3[19];
@@ -5022,6 +5404,25 @@ static const struct
    char s_bc890b1b[31];
    char s_4db3e9db[33];
    char s_dd03b3c1[90];
+   char s_e2c8aabc[29];
+   char s_69057fe7[69];
+   char s_7a40820b[32];
+   char s_2837bcb2[37];
+   char s_2f46a487[95];
+   char s_2f572479[68];
+   char s_2839dea6[82];
+   char s_4656d7a4[78];
+   char s_21298e6c[34];
+   char s_b38a2429[34];
+   char s_cf24e2b1[34];
+   char s_6e6988b7[73];
+   char s_283cc7d0[12];
+   char s_d2ac8d12[32];
+   char s_283fd5e3[42];
+   char s_283fdce2[26];
+   char s_303e37d0[16];
+   char s_284124d3[27];
+   char s_284206f2[59];
    char s_6095bb1c[41];
    char s_263efdcf[35];
    char s_0a76933b[108];
@@ -5031,16 +5432,45 @@ static const struct
    char s_d6c12228[41];
    char s_af784f91[39];
    char s_002fd84a[92];
+   char s_3dc5e569[62];
    char s_f1337004[51];
    char s_ada3890a[15];
    char s_bc246801[26];
    char s_a4cc718b[28];
    char s_73cbad2c[35];
+   char s_fc4f0471[83];
    char s_b8465da9[52];
    char s_28d65904[70];
    char s_26f0c974[26];
    char s_b27c79a1[73];
    char s_1dd03015[25];
+   char s_bb2406d0[24];
+   char s_616d599d[40];
+   char s_e3ec0a7f[43];
+   char s_61a74440[50];
+   char s_1c7706dd[41];
+   char s_7dbd896d[29];
+   char s_aec2979e[31];
+   char s_9b565a11[29];
+   char s_3182c8cb[28];
+   char s_9dc70211[23];
+   char s_3b860631[73];
+   char s_aacc9988[17];
+   char s_31862d4c[49];
+   char s_31868e7f[15];
+   char s_318709ab[34];
+   char s_53946531[99];
+   char s_afb22e0b[17];
+   char s_3187455a[96];
+   char s_d9fe102d[25];
+   char s_b907b38b[20];
+   char s_daa0ca4b[56];
+   char s_3189ce8f[27];
+   char s_4a29b21e[49];
+   char s_27becd12[47];
+   char s_3189e5ab[15];
+   char s_318a65ca[31];
+   char s_62de48ac[99];
    char s_8edd50dc[17];
    char s_bfe46ab9[29];
    char s_636a9fed[33];
@@ -5088,6 +5518,10 @@ static const struct
    char s_a9201ac1[34];
    char s_cc502c99[37];
    char s_06066784[14];
+   char s_03966851[129];
+   char s_ff7fef2b[71];
+   char s_17290818[79];
+   char s_da9c12c4[54];
    char s_61df6113[15];
    char s_c49c2d33[18];
    char s_0425885c[14];
@@ -5104,6 +5538,10 @@ static const struct
    char s_ff0097ff[50];
    char s_a9177805[52];
    char s_efceecfb[18];
+   char s_4b6af851[16];
+   char s_c48b4dea[62];
+   char s_ef740599[29];
+   char s_bd606fc8[23];
    char s_60038fe5[23];
    char s_91ec0bdf[50];
    char s_7ae34c3b[45];
@@ -5117,6 +5555,7 @@ static const struct
    char s_11a3a251[17];
    char s_ed8f4225[47];
    char s_36049dee[64];
+   char s_a6c1a9ec[73];
    char s_6b25b86f[61];
    char s_a58c2845[74];
    char s_9d0ac080[107];
@@ -5140,8 +5579,43 @@ static const struct
    char s_914b3efd[29];
    char s_8f35069c[29];
    char s_6cc672f6[28];
+   char s_1a58075f[90];
    char s_1a5c7ca6[19];
+   char s_86e94695[39];
+   char s_d6f7ac5b[48];
    char s_7b23d9e6[16];
+   char s_b28f620b[27];
+   char s_027e51e1[21];
+   char s_a1d37f37[16];
+   char s_435ea1ea[28];
+   char s_19af96e5[12];
+   char s_19b4f1b2[17];
+   char s_cf4f89ae[17];
+   char s_f9b0da41[26];
+   char s_ee8e63cd[29];
+   char s_d8583c56[13];
+   char s_53bf7f9f[19];
+   char s_bd406d72[28];
+   char s_6e209c5e[13];
+   char s_736a200a[49];
+   char s_ecc58ee5[12];
+   char s_15a9c748[20];
+   char s_45c240e1[12];
+   char s_45c3fc5b[17];
+   char s_3706020c[75];
+   char s_2e5c8687[20];
+   char s_2e5e4201[18];
+   char s_2e61e154[20];
+   char s_aad6927e[31];
+   char s_ec142e8b[18];
+   char s_8d009622[43];
+   char s_cac44a7a[53];
+   char s_cac9c6f6[51];
+   char s_2402a609[32];
+   char s_b85084f4[13];
+   char s_2558fa95[17];
+   char s_04207ffa[24];
+   char s_958e6254[56];
    char s_77943569[104];
    char s_04305cd6[138];
    char s_c182bd2e[5];
@@ -5173,6 +5647,7 @@ static const struct
    char s_e0f3f7b7[138];
    char s_4f18c9d0[50];
    char s_4f3bb585[50];
+   char s_990d6439[33];
    char s_5876788a[64];
    char s_b7248c5d[62];
    char s_a3e7b13a[133];
@@ -5197,6 +5672,14 @@ static const struct
    char s_70024a05[27];
    char s_fea43dd2[97];
    char s_a7ae1b42[22];
+   char s_753c01cf[9];
+   char s_7511f82d[14];
+   char s_ced56901[15];
+   char s_9dcc6b54[11];
+   char s_5fab8de8[12];
+   char s_9b18a351[12];
+   char s_ba2ae1ae[11];
+   char s_1ad73078[26];
 #ifdef HAVE_LAKKA
    char s_ebacf443[25];
    char s_02938696[25];
@@ -5308,6 +5791,12 @@ static const struct
    "\244mnas inaktiverat, skulle valet av avst\303\244ngningsproceduren utl\303\266sa att RetroArch "
    "st\303\244ngs av.\nAtt aktivera det h\303\244r alternativet kommer att ladda en dummyk\303\244rn"
    "a ist\303\244llet s\303\245 att vi stannar kvar i menyn och RetroArch st\303\244ngs inte av.",
+   "Om den h\303\244r snabbtangenten \303\244r bunden till antingen tangentbord, joyknapp eller joya"
+   "xis, h\303\245ll den f\303\266r att anv\303\244nda snabbtangenter. Tryck h\303\266ger p\303\245 "
+   "en individuell snabbtangent f\303\266r att undanta den, eller V\303\244nster f\303\266r att ta b"
+   "ort undantaget. \n Detta \303\244r anv\303\244ndbart f\303\266r RETRO_KEYBOARD centrerade implem"
+   "entationer som fr\303\245gar en stor del av tangentbordet, d\303\244r det inte \303\244r \303"
+   "\266nskv\303\244rt att snabbtangenter kommer i v\303\244gen.",
    "Den maximala hastighet med vilken inneh\303\245llet k\303\266rs n\303\244r snabbspolning anv\303"
    "\244nds. (T.ex. 5.0 f\303\266r 60 bilder/s inneh\303\245ll => 300 bilder/s tak).\nRetroArch komm"
    "er att g\303\245 i vilol\303\244ge f\303\266r att s\303\244kerst\303\244lla att den maximala has"
@@ -5887,6 +6376,8 @@ static const struct
    "Automatiskt",
    "Manuellt",
    "Synkronisera nu",
+   "Synkronisering: Spara filer",
+   "Synkronisering: Sparade tillst\303\245nd",
    "Synk: Systemfiler",
    "Synk: Miniatyrbilder",
    "URL till molnlagring",
@@ -5942,6 +6433,8 @@ static const struct
    "S\303\244kerhetskopiera k\303\244rna",
    "Ta bort k\303\244rna",
    "Ta bort s\303\244kerhetskopia",
+   "Alla k\303\244rnor",
+   "\303\226vrigt",
    "Visa 'K\303\244rnnamn'",
    "Meddelanden om saknad firmware",
 #ifdef HAVE_GAME_AI
@@ -6001,6 +6494,7 @@ static const struct
    "Storlek f\303\266r s\303\244kerhetskopieringshistorik f\303\266r k\303\244rnor",
    "Packa automatiskt upp h\303\244mtade arkiv",
    "URL f\303\266r Buildbot-k\303\244rnor",
+   "Bl\303\244ddra bland k\303\244rnor efter kategori",
    "H\303\244mta k\303\244rnor",
    "Inst\303\244llningar f\303\266r k\303\244rnuppdateraren",
    "Visa experimentella k\303\244rnor",
@@ -6265,6 +6759,7 @@ static const struct
    "AV",
    "P\303\205",
    "F\303\245nga muspekaren automatiskt",
+   "Inmatningsbeteende och drivrutiner",
    "St\303\244ll in alla kontroller",
    "\303\205terst\303\244ll grund kontroller",
    "Intryckt vid bind",
@@ -6335,6 +6830,7 @@ static const struct
    "Pistol Select",
    "Pistol Start",
    "Pistol Avtryckare",
+   "Styrkors och omf\303\266rdelning",
    "Max anv\303\244ndare",
    "Visa/d\303\266lj meny (spelkontroll kombo)",
    "Menykontroller",
@@ -6393,6 +6889,7 @@ static const struct
    "N\303\244sta Spara tillst\303\245nd-plats",
    "Visa teknisk statistik (v\303\244xla)",
    "Str\303\266mning (v\303\244xla)",
+   "Byt sk\303\244rm",
    "Turboavfyrning (v\303\244xla)",
    "Skrivbordsmeny (v\303\244xla)",
    "Till\303\244mpa videofilter (v\303\244xla)",
@@ -6418,6 +6915,7 @@ static const struct
    "Auto-skala tangentbords\303\266verl\303\244gg",
    "\303\226verlappningsk\303\244nslighet f\303\266r ABXY",
    "ABXY-inmatningsmetod",
+   "Animerade \303\266verlagringsbilder",
    "Analog \303\245terst\303\244llningszon",
    "Autorotera \303\266verl\303\244gg",
    "Autoskala \303\266verl\303\244gg",
@@ -6450,12 +6948,17 @@ static const struct
    "Visa muspekare med \303\266verl\303\244gg",
    "\303\226verl\303\244gg p\303\245 peksk\303\244rmen",
    "Nedtryckt",
+   "Tangentbord, mus och pekinmatning",
    "L\303\244gg till handkontroll",
    "%s (spelare %u)",
    "%s (reglage f\303\266r port %u)",
    "Pollningsbeteende (omstart kr\303\244vs)",
    "Tidig",
    "Sen",
+   "Analoga inst\303\244llningar",
+   "Handkontrollinst\303\244llningar",
+   "Tangentbord och mus",
+   "Portinst\303\244llningar och tilldelning",
    "F\303\266redra fr\303\244mre tryck",
    "Avsluta (spelkontroll kombo)",
    "Ommappningar f\303\266r inmatning",
@@ -6587,6 +7090,8 @@ static const struct
    "Validera befintliga poster",
    "Mappning",
    "Autorotera navigationsf\303\244ltet",
+   "Anv\303\244nd egna PNG-ikoner",
+   "F\303\244rg f\303\266r Cutie- f\303\244rg",
    "Visa sekund\303\244r miniatyrbild i listvyer",
    "Ikoner",
    "Optimera landskapslayout",
@@ -6630,7 +7135,9 @@ static const struct
    "G\303\245 till n\303\244sta kapitel",
    "G\303\245 till n\303\244sta sida",
    "Kontinuerlig uppspelning",
+   "Kontrollstorlek",
    "F\303\266rdr\303\266jning innan kontroller d\303\266ljs automatiskt (sekunder)",
+   "Uppspelningskontroll \303\266verst",
    "Anv\303\244nd CRT SwitchRes vid uppspelning i helsk\303\244rm",
    "Anpassa bildsk\303\244rmens uppdateringsfrekvens",
    "S\303\266kningssteg (sekunder)",
@@ -6681,6 +7188,7 @@ static const struct
    "Aldrig",
    "F\303\266rhandsvisning av mappar",
    "Automatisk uppspelning i listvy",
+   "Fj\303\244rruppspelning av video",
    "Filhanterare",
    "Sortera efter",
    "Automatisk uppspelning i vyn Rutor",
@@ -6694,6 +7202,7 @@ static const struct
    "Menyns bildfrekvens",
    "Ljusstyrka",
    "Horisontell animering",
+   "Ikonresolution om f\303\266rfarandet",
    "V\303\244xla knappar f\303\266r OK och Avbryt",
    "V\303\244xla rullningsknappar",
    "\303\205teruppta inneh\303\245ll efter skivbyte",
@@ -6702,11 +7211,10 @@ static const struct
    "Bakgrund",
    "Startsk\303\244rm",
    "Knappikoner",
+   "Menylayout",
    "Mindre r\303\266relse",
-   "Uppmaningen p\303\245 sk\303\244rmen besvarad",
    "V\303\244lkomstsk\303\244rm",
    "Startanimation",
-   "Bredbildslayout",
    "Kom ih\303\245g val vid byte av flikar",
    "Endast f\303\266r Huvudmeny och Inst\303\244llningar",
    "Endast f\303\266r Spellistor",
@@ -6911,6 +7419,9 @@ static const struct
 #ifdef _3DS
    "Aktivera New3DS-klocka / L2-cache",
 #endif
+   "NFC H\303\245rdvarul\303\244sare",
+   "Etikett till NFC",
+   "NFC - etiketter",
 #ifdef HAVE_NFSCLIENT
    "Bl\303\244ddra i NFS-export",
    "NFS-export",
@@ -7000,9 +7511,11 @@ static const struct
    "Kontaktomr\303\245de",
    "B\303\245da",
    "Riktning",
+   "Redigera \303\266verlagring",
    "\303\226verl\303\244gg ljuspistol",
    "Musinmatning via \303\266verl\303\244gget",
    "Opacitet f\303\266r \303\266verl\303\244gg",
+   "Parametrar f\303\266r \303\266verl\303\244gg",
    "F\303\266rinst\303\244llt \303\266verl\303\244gg",
    "(Liggande) Skala f\303\266r \303\266verl\303\244gg",
    "(St\303\245ende) Skala f\303\266r \303\266verl\303\244gg",
@@ -7018,10 +7531,21 @@ static const struct
    "L\303\244s in \303\245sidos\303\244ttningsfil",
    "Spara \303\245sidos\303\244ttningar som",
    "L\303\244s ur \303\245sidos\303\244ttning",
+   "Avancerad redigering",
+   "Alla spel",
+   "Knappform",
+   "Tryck f\303\266r att visa eller d\303\266lja. Dra eller anv\303\244nd < > f\303\266r att flytta.",
+   "Ikonstorlek",
+   "Klassisk meny",
+   "Radh\303\266jd",
    "D\303\266lj sidof\303\244ltet",
    "Simpel svart",
    "Simpel vit",
    "Solarized Ljus",
+   "Anv\303\244nd egna ozonikoner",
+   "Redigera klassisk meny",
+   "Markera f\303\266r att visa eller d\303\266lja. Anv\303\244nd < > f\303\266r att flytta.",
+   "Redigera startsidan",
    "Typsnitt",
    "Typsnittsskala",
    "Faktor f\303\266r typsnittsskalning f\303\266r menyfot",
@@ -7033,16 +7557,34 @@ static const struct
    "Skalningsfaktor f\303\266r titeltypsnitt",
    "Globalt",
    "Separata v\303\244rden",
+   "Mest spelade",
+   "Nyligen spelat",
+   "Sidof\303\244ltets bredd",
+   "Skjutreglage",
+   "Avst\303\245nd",
+   "Rutstorlek",
    "Rubrikikon",
    "Dynamisk",
    "Fast",
    "Rubrikavgr\303\244nsare",
    "Maximalt",
+   "Miniatyrstorlek",
+   "Knapp",
+   "Sidfot",
+   "Sidhuvud",
    "Klassisk",
+   "Hemma",
+   "Huvudmenylayout",
+   "Tryck f\303\266r att v\303\244xla. Dra eller anv\303\244nd Y f\303\266r att flytta. V\303\244lj,"
+   " h\303\266gerklicka eller h\303\245ll ned f\303\266r att \303\244ndra formen.",
    "Utfyllnadsfaktor",
    "Omslagsbilder i spellistor",
    "Minska r\303\266relser i navigeringen",
    "Anv\303\244nd tickertext f\303\266r inneh\303\245llets metadata",
+   "Cirkel",
+   "Avrundad kvadrat",
+   "Kvadratisk",
+   "Visa fler",
    "Visa sidof\303\244ltet",
    "Sortera spellistor efter avkortat namn (omstart kr\303\244vs)",
    "Korta ner namn f\303\266r spellistor (omstart kr\303\244vs)",
@@ -7053,7 +7595,19 @@ static const struct
    "Pausa inneh\303\245ll vid fr\303\245nkoppling av styrenhet",
    "R\303\244kna k\303\266rningar",
    "Prestanda",
+   "Verkst\303\244ll f\303\244rg",
+   "Aviseringens bakgrundsf\303\244rg",
+   "Teckensnittsf\303\244rg p\303\245 nedre sk\303\244rmen",
+   "F\303\244rg kopierad",
+   "Kopiera f\303\244rg",
+   "Kunde inte kopiera f\303\244rg",
+   "Teckensnittsf\303\244rg",
+   "Hexf\303\244rg",
+   "Skriv in en hex-f\303\244rg som #30B0EF",
+   "Aviseringsf\303\244rg",
    "Palett",
+   "Klistra in f\303\244rg",
+   "Volymradsf\303\244rg",
    "Moln",
    "Kopparstaplar",
    "Diamanter",
@@ -7124,6 +7678,12 @@ static const struct
    "Miniatyrbilder fr\303\245n andra regioner",
    "Anv\303\244nd filnamn f\303\266r miniatyrbildsmatchning",
    "Spara spellistor med gamla formatet",
+   "Namn (A\342\200\223Z)",
+   "Inneh\303\245llskatalog",
+   "Namn (Z\342\200\223A)",
+   "Grupp Efter",
+   "Ingen inneh\303\245llskatalog",
+   "Spellista ordning",
    "Ok\303\244nd",
    "Uppdatera spellisteminiatyrer",
    "Touch-st\303\266d",
@@ -7331,6 +7891,7 @@ static const struct
 #endif
    "Visa spelsk\303\244rmar",
    "Visa 'K\303\244rnalternativ'",
+   "Visa \"Pyrowave-enheter\"",
    "Visa 'Repris-kontroller'",
    "Visa '\303\205terst\303\244ll k\303\244rnassociation'",
    "Visa 'Reset'",
@@ -7340,6 +7901,7 @@ static const struct
    "Visa 'Spara k\303\244rn\303\245sidos\303\244ttningar'",
    "Visa '\303\205sidos\303\244ttningar f\303\266r sparat spel'",
    "Visa 'Spara/L\303\244s in tillst\303\245nd'",
+   "Visa \"Starta session med inneh\303\245ll\"",
    "Visa 'St\303\244ll in k\303\244rnassociation'",
    "Visa 'Shaders'",
    "Visa 'Starta inspelning'",
@@ -7417,6 +7979,8 @@ static const struct
    "Spara ommappningsfil f\303\266r k\303\244rna",
    "Spara spelommappningsfil",
    "Spara ommappningsfiler vid Avsluta",
+   "Ladda ner till disk",
+   "Str\303\266mma",
    "Ta bort \303\245sidos\303\244ttningar f\303\266r inneh\303\245llskatalog",
    "Ta bort \303\245sidos\303\244ttningar f\303\266r k\303\244rna",
    "Ta bort \303\245sidos\303\244ttningar f\303\266r spel",
@@ -7677,6 +8241,7 @@ static const struct
    "\303\226verklocka CPU",
 #endif
    "Byt k\303\244rnor till Play-butiksversioner",
+   "USB-fil\303\266verf\303\266ring (MTP)",
 #ifdef HAVE_LAKKA
 #ifdef HAVE_LAKKA_SWITCH
    "\303\226verklocka CPU",
@@ -7853,6 +8418,8 @@ static const struct
    "Helsk\303\244rmsl\303\244ge",
    "Bredd f\303\266r helsk\303\244rm",
    "H\303\266jd f\303\266r helsk\303\244rm",
+   "Ta bort layout f\303\266r det h\303\244r spelet",
+   "Spara layout f\303\266r det h\303\244r spelet",
    "Spelsk\303\244rmar",
    "Videogamma",
    "Direkt st\303\266d f\303\266r SPIR-V (rekommendation)",
@@ -7885,7 +8452,11 @@ static const struct
    "H\303\266germarginal f\303\266r sk\303\244rmen (%)",
    "\303\226vermarginal f\303\266r sk\303\244rmen (%)",
    "Videolayouter",
+   "Anv\303\244nd standardlayouten",
    "Horisontell",
+   "Stora + sm\303\245",
+   "N\303\244sta layout inkluderar",
+   "Ensam",
    "Vertikal",
    "Max bildrutelatens",
    "Maximalt antal swapchain-bilder",
@@ -7984,6 +8555,7 @@ static const struct
    "Spelsk\303\244rm %u \342\200\223 filter",
    "Skarp",
    "Mjuk",
+   "Sk\303\244rmgap",
    "Standard (%s)",
    "Spelsk\303\244rm %u \342\200\223 heltalsskalning",
    "Sk\303\244rmlayout",
@@ -7996,11 +8568,20 @@ static const struct
    "F\303\266nsterbredd",
    "F\303\266nster X",
    "F\303\266nster Y",
+   "Stor sk\303\244rmkvot",
    "Sk\303\244rm",
    "Spelsk\303\244rm %u \342\200\223 shader",
    "%s (inte inl\303\244st)",
    "Samma som spelet",
    "Spelsk\303\244rm %u \342\200\223 storlek",
+   "Liten sk\303\244rmposition",
+   "Ovan",
+   "Nedan",
+   "V\303\244nster, botten",
+   "V\303\244nster, \303\266verst",
+   "Okej, l\303\244ngst ner.",
+   "H\303\266ger, h\303\266gst upp",
+   "Liten sk\303\244rmstorlek",
    "\303\205terst\303\244ll sk\303\244rmf\303\266nster",
    "Spelsk\303\244rm %u i helsk\303\244rm",
    "Spelsk\303\244rm %u, f\303\266nsterh\303\266jd",
@@ -8054,7 +8635,7 @@ static const struct
    "\303\226vre och nedre",
    "Stereol\303\244ge",
    "Anaglyf (r\303\266d/cyan)",
-   "Sammanfl\303\244tad",
+   "Radspr\303\245ngsvisad",
    "Sida vid sida (hel)",
    "Sida vid sida (halv)",
    "\303\226verst och nederst",
@@ -8137,6 +8718,15 @@ static const struct
    "Ljudlatens",
    "Klientbuffert",
    "Enhetsperiod",
+   "Huvudmeddelandets position",
+   "Ladda inneh\303\245llsl\303\244ge",
+   "Anm\303\244lan Stack Position",
+   "Volymradsf\303\244rg (bl\303\245)",
+   "Volymradsf\303\244rg (gr\303\266n)",
+   "Volymradsh\303\266jd",
+   "Plats f\303\266r volymdialogruta",
+   "Volymradsf\303\244rg (r\303\266d)",
+   "Volymradsavrundning",
    "Koppla fr\303\245n",
    "Aktivera Wi-Fi",
    "Anslut till n\303\244tverk",
@@ -8169,6 +8759,7 @@ static const struct
    "Shader-r\303\266rledning",
    "Bandets opacitet",
    "Glittereffekt i Ribbon-menyn",
+   "Visa undermenyn Bakgrundsikoner",
    "Ikontema",
    "Titelikoner",
    "Vertikal disposition f\303\266r minatyrbild",
@@ -8420,16 +9011,16 @@ static const struct
    "URL till katalog f\303\266r resursuppdaterare p\303\245 libretros buildbot.",
    "Arkiverat inneh\303\245ll kommer tillf\303\244lligt att extraheras till denna katalog.",
    "Till\303\245t k\303\244rnor att komma \303\245t kameran.",
-   "\303\205sidos\303\244tt kameraenheten som kameradrivrutinen anv\303\244nder som standard. Det h"
-   "\303\244r beror p\303\245 drivrutinen. L\303\244mna tomt f\303\266r att anv\303\244nda standarde"
-   "n.",
+   "Anv\303\244nd v\303\244nster/h\303\266ger f\303\266r att cykla tillg\303\244ngliga Windows-kamer"
+   "or eller OK f\303\266r att ange ett enhetsnamn. L\303\244mna tomt f\303\266r standard.",
    "Kameradrivrutin att anv\303\244nda. (Kr\303\244ver omstart)",
    "Visa kamerabilden i realtid i ett h\303\266rn av sk\303\244rmen medan inneh\303\245ll k\303\266r"
    "s. En aktiv k\303\244rnas kamera visas s\303\245 som k\303\244rnan anv\303\244nder den.",
    "Sk\303\244rmh\303\266rnet d\303\244r kamerabilden visas.",
    "Kamerabildens h\303\266jd i f\303\266rh\303\245llande till sk\303\244rmens h\303\266jd.",
-   "Visa kamerabilden i realtid n\303\244r det h\303\244r alternativet \303\244r markerat. En aktiv "
-   "k\303\244rnas kamera visas s\303\245 som k\303\244rnan anv\303\244nder den.",
+   "Markera f\303\266r att f\303\266rhandsgranska kameran. Tryck p\303\245 OK f\303\266r fullsk\303"
+   "\244rm och Tillbaka f\303\266r att \303\245terv\303\244nda. En k\303\266rk\303\244rna delar sin "
+   "kamera.",
    "\303\204ndra kamerainst\303\244llningarna och kontrollera kamerabilden.",
    "Adressbitmask n\303\244r minnesstorlek f\303\266r s\303\266kning < 8-bitars.",
    "L\303\244gg till ett fusk i listan.",
@@ -8523,6 +9114,8 @@ static const struct
    "ur. Manuellt: Synkronisering endast n\303\244r knappen \342\200\235Synkronisera nu\342\200\235 t"
    "rycks in manuellt.",
    "Starta molnsynkronisering manuellt.",
+   "Om aktiverad, synkroniseras sparfiler till molnet.",
+   "Om aktiverad, synkroniseras sparade tillst\303\245nd till molnet.",
    "N\303\244r aktiverad kommer systemfiler att synkas till molnet. Detta kan kraftigt \303\266ka ti"
    "den det tar att synka. Anv\303\244nd med f\303\266rsiktighet.",
    "N\303\244r aktiverad kommer miniatyrbilder att synkas till molnet. Rekommenderas inte alltid f"
@@ -8655,6 +9248,8 @@ static const struct
    "Efter h\303\244mtning s\303\245 packas automatiskt filer upp som finns i de h\303\244mtade arkiv"
    "en.",
    "URL till katalog f\303\266r k\303\244rnuppdaterare p\303\245 libretros buildbot.",
+   "Bl\303\244ddra efter k\303\244rnkategori och sedan efter system f\303\266r emulatorer. Anv\303"
+   "\244nd L eller R f\303\266r att v\303\244xla mellan kategorier och alla k\303\244rnor.",
    "Inkludera 'experimentella' k\303\244rnor i H\303\244mta ner k\303\244rnor-listan. Dessa \303\244"
    "r vanligen endast f\303\266r utveckling/test\303\244ndam\303\245l, och rekommenderas inte f\303"
    "\266r allm\303\244n anv\303\244ndning.",
@@ -8842,6 +9437,8 @@ static const struct
    "ptas. N\303\244r inst\303\244llt p\303\245 \"Identifiera\" kommer alternativet att aktiveras om "
    "k\303\244rnan implementerar frontendens funktioner f\303\266r tangentbords\303\245teranrop.",
    "Aktivera automatiskt greppad mus vid applikationsfokus.",
+   "V\303\244lj inmatningsdrivrutiner, avl\303\244sning, bakgrundsinmatning och bekr\303\244ftelsefr"
+   "\303\245gor.",
    "Tilldela alla riktningar och knappar, en efter en, i den ordning de visas i den h\303\244r menyn"
    ".",
    "Nollst\303\244ll bindningsinst\303\244llningar f\303\266r inmatningar till deras standardv\303"
@@ -8921,6 +9518,8 @@ static const struct
    "\244ljas n\303\244r inmatningsdrivrutinen kan skilja tangentbord \303\245t. Det koms ih\303\245g"
    " efter vad det \303\244r och \303\244r kopplat till porten n\303\244r tangentbord ansluts eller "
    "kopplas fr\303\245n. Snabbtangenter och menyn svarar alltid p\303\245 alla tangentbord.",
+   "Konfigurera styrkorsets rotation, motsatta riktningar (SOCD), omf\303\266rdelningar och knapseti"
+   "ketter.",
    "H\303\266gsta antal anv\303\244ndare som RetroArch har st\303\266d f\303\266r. (Omstart kr\303"
    "\244vs)",
    "Spelkontrolls knappkombination f\303\266r att visa/d\303\266lj menyn.",
@@ -8941,6 +9540,10 @@ static const struct
    "tning om den virtuella skivfacket \303\244r st\303\244ngt.",
    "Minskar det aktuella valda skivindexet och g\303\266r en f\303\266rdr\303\266jd ins\303\244ttnin"
    "g om den virtuella skivfacket \303\244r st\303\244ngt.",
+   "H\303\245ll den h\303\244r modifieringen f\303\266r att anv\303\244nda snabbtangenter. Tryck p"
+   "\303\245 H\303\266ger f\303\266r att till\303\245ta den utan att \303\244ndra [Always] eller V"
+   "\303\244nster f\303\266r att \303\245terst\303\244lla normalt beteende. En modifier tilldelad ti"
+   "ll bara en enhetstyp p\303\245verkar normalt bara den typen.",
    "Till\303\244mpar 'Snabbspola fram\303\245t' n\303\244r den h\303\245lls nedtryckt. Inneh\303\245"
    "ll \303\245terg\303\245r till normal hastighet n\303\244r knapp sl\303\244pps.",
    "V\303\244xlar mellan snabb och normal hastighet.",
@@ -8994,6 +9597,7 @@ static const struct
    "Verkst\303\244ller en kontrollpunkt till aktuellt uppspelade \303\245teruppspelningen.",
    "Sparar tillst\303\245ndet till den f\303\266r n\303\244rvarande valda platsen.",
    "Tar en sk\303\244rmdump av det aktuella inneh\303\245llet.",
+   "Byter till n\303\244sta layout som kryssas i N\303\244sta layout Inkluderar.",
    "H\303\245ller den valda shadern p\303\245/av vid nedtryckt tangent.",
    "L\303\244ser in och till\303\244mpar n\303\244sta shaderf\303\266rinst\303\244llning i mappen f"
    "\303\266r den aktuella f\303\266rinst\303\244llningen. Efter den sista flyttas du till n\303\244"
@@ -9015,6 +9619,7 @@ static const struct
    "\303\226kar index f\303\266r att v\303\244lja slot till att spara tillst\303\245nd.",
    "Sl\303\245r p\303\245/av visningen av teknisk statistik p\303\245 sk\303\244rmen.",
    "Startar/stoppar stream av den aktuella sessionen till en online videoplattform.",
+   "Byter plats f\303\266r spelets tv\303\245 huvudsk\303\244rmar.",
    "V\303\244xlar turboavfyrning p\303\245/av.",
    "\303\226ppnar det kompletterande WIMP (Windows, Icons, Menus, Pointer) skrivbordsanv\303\244ndar"
    "gr\303\244nssnittet.",
@@ -9040,6 +9645,7 @@ static const struct
    "\303\244rmast fingertoppens mitt. \342\200\235Kontaktyta\342\200\235: alla knappar som t\303\244"
    "cks av fingerkontakten, s\303\245 att en tumme mellan tv\303\245 knappar aktiverar b\303\245da. "
    "\342\200\235B\303\245da\342\200\235: endera metoden.",
+   "Spela animerade \303\266verl\303\244gg bilder. N\303\244r av, varje visar sin f\303\266rsta ram.",
    "Inmatningen f\303\266r den analoga spaken kommer att vara relativ till f\303\266rsta ber\303\266"
    "ringen om den trycks in inom denna zon.",
    "Om det st\303\266ds av aktuell \303\266verl\303\244ggning, rotera automatiskt layouten s\303\245"
@@ -9106,6 +9712,7 @@ static const struct
    "\303\244rmen p\303\245 3DS, d\303\244r det tar emot pekningar i st\303\244llet f\303\266r att vi"
    "sas ovanp\303\245 spelet.",
    "Tryck p\303\245 en knapp p\303\245 handkontrollen f\303\266r att hitta den.",
+   "Konfigurera inmatning med tangentbord, mus, peksk\303\244rm och penna.",
    "\303\226ver maximalt antal anv\303\244ndare: spelar automatiskt (spelare %u)",
    "V\303\244lj en ansluten handkontroll som ska anv\303\244ndas av spelare %u. Den flyttas hit fr"
    "\303\245n den spelare den anv\303\244nds av nu.",
@@ -9118,8 +9725,13 @@ static const struct
    "P\303\245verkar hur inmatningspollning g\303\266rs i RetroArch. Om du st\303\244ller in den p"
    "\303\245 \342\200\235Tidig\342\200\235 eller \342\200\235Sen\342\200\235 kan det resultera i min"
    "dre f\303\266rdr\303\266jning, beroende p\303\245 din konfiguration.",
+   "Justera styrspakar, avtryckare och analog-till-digital inmatning.",
    "L\303\244gg till en handkontroll f\303\266r den h\303\244r spelaren eller v\303\244lj vilken spe"
    "lare var och en av dess handkontroller anv\303\244nds av.",
+   "Konfigurera enhetsreservation, siktning med styrspak och pekplattans beteende.",
+   "V\303\244lj tangentbord och mus f\303\266r den h\303\244r porten.",
+   "Ange antal portar, automatisk tilldelning, beteende vid fr\303\245nkoppling och tider f\303\266r"
+   " tilldelning.",
    "Spelkontrollers knappkombination f\303\266r att avsluta RetroArch.",
    "Ommappningar f\303\266r inmatning lagras i denna katalog.",
    "\303\205sidos\303\244tt nuvarande med de ommappade bindningarna f\303\266r den nuvarande k\303"
@@ -9275,7 +9887,7 @@ static const struct
    "V\303\244lj vilket inneh\303\245ll som ska startas.",
    "L\303\244s in en fysisk medieskiva. V\303\244lj f\303\266rst k\303\244rnan (L\303\244s in k\303"
    "\244rna) att anv\303\244nda med skivan.",
-   "L\303\244s in ett sparat tillst\303\245nd fr\303\245n den aktuella valda platsen.",
+   "L\303\244s in ett sparat tillst\303\245nd fr\303\245n den valda platsen.",
 #ifdef HAVE_LAKKA
    "Aktivera/Inaktivera Wi-Fi accesspunkt.",
 #endif
@@ -9321,6 +9933,11 @@ static const struct
    "om saknas och/eller filer med ogiltiga till\303\244gg tas bort.",
    "Flytta automatiskt navigeringsf\303\244ltet till h\303\266ger sida av sk\303\244rmen n\303\244r "
    "du anv\303\244nder liggande visningsorientering.",
+   "Ladda ikoner fr\303\245n katalogen glui i tillg\303\245ngskatalogen. Saknade ikoner anv\303\244n"
+   "der inbyggda m\303\266nster. Starta om RetroArch f\303\266r att till\303\244mpa \303\244ndringar"
+   "na.",
+   "Ange # RRGGBB f\303\266r den valda raden i alla Cutie teman. Automatisk \303\245terst\303\244lle"
+   "r varje temas ursprungliga f\303\244rg.",
    "Visar en sekund\303\244r miniatyrbild n\303\244r du anv\303\244nder miniatyrvisningsl\303\244gen"
    " av typen 'Lista'. Den h\303\244r inst\303\244llningen g\303\244ller endast n\303\244r sk\303"
    "\244rmen har tillr\303\244cklig fysisk bredd f\303\266r att visa tv\303\245 miniatyrer.",
@@ -9351,10 +9968,13 @@ static const struct
    "sta g\303\245ngen; ange den i klientens konfiguration.",
    "Spela upp \303\245terst\303\245ende filmer i den aktuella mappen i naturlig filnamnsordning. Sto"
    "ppa vid slutet av mappen eller vid uppspelningsfel.",
+   "\303\204ndra storlek p\303\245 medieknappar, s\303\266kraden och deras pekm\303\245l. Tillg\303"
+   "\244ngligt sk\303\244rmutrymme begr\303\244nsar den maximala storleken.",
    "D\303\266lj vilande kontroller f\303\266r helsk\303\244rmsuppspelning efter denna f\303\266rdr"
    "\303\266jning. Noll inneb\303\244r att kontrollerna alltid visas. Kontrollerna f\303\266rblir sy"
    "nliga n\303\244r uppspelningen \303\244r pausad, vid s\303\266kning eller n\303\244r de anv\303"
    "\244nds.",
+   "Placera video uppspelning verktygsf\303\244ltet n\303\244ra toppen av sk\303\244rmen.",
    "Anv\303\244nd filmens storlek och uppm\303\244tta bildfrekvens med den konfigurerade CRT SwitchR"
    "es-motorn vid uppspelning i helsk\303\244rm.",
    "Anv\303\244nd en uppdateringsfrekvens som bildsk\303\244rmen st\303\266der och som matchar filme"
@@ -9383,6 +10003,8 @@ static const struct
    "lla skivan ut och den nya s\303\244tts i automatiskt. N\303\244r alternativet \303\244r avst\303"
    "\244ngt m\303\245ste du mata ut skivan innan du v\303\244ljer en annan. En skiva som v\303\244lj"
    "s n\303\244r facket \303\244r \303\266ppet s\303\244tts i manuellt.",
+   "Blur menyn bakom meddelandel\303\245dor, tangentbordet p\303\245 sk\303\244rmen och XMB alternat"
+   "ivpaneler, d\303\244r videodrivrutinen kan.",
 #ifdef _3DS
    "\303\204ndra inst\303\244llningar f\303\266r den nedre sk\303\244rmens utseende.",
 #endif
@@ -9404,12 +10026,17 @@ static const struct
    "pa genoms\303\266ka mappar och beh\303\245lla miniatyrbilder av enskilda filer.",
    "Spela upp den markerade videon eller den animerade bilden i f\303\266rhandsgranskningspanelen Pi"
    "x16. St\303\244ng av f\303\266r att visa en stillbild tills filen \303\266ppnas.",
+   "Ladda ner hela videon till disk innan uppspelning eller str\303\266mma den efter behov. Streamin"
+   "g kr\303\244ver en server som st\303\266der HTTP -intervall beg\303\244ran.",
    "\303\204ndra inst\303\244llningar f\303\266r filutforskare.",
    "Sortera filer efter namn, \303\244ndringsdatum, storlek eller fil\303\244ndelse. Mappar visas f"
    "\303\266rst. Anv\303\244nd sorteringsknappen eller luta h\303\266ger styrspak i filbl\303\244ddr"
    "are som st\303\266der funktionen.",
    "Animera synliga f\303\266rhandsvisningar i vyn Rutor. St\303\244ng av f\303\266r att bara animer"
    "a den markerade rutan.",
+   "Anpassar automatiskt kakelstorleken till sk\303\244rmorientering och pixelt\303\244thet. V\303"
+   "\244lj Compact f\303\266r att se fler filer eller Stor f\303\266r st\303\266rre f\303\266rhandsg"
+   "ranskningar och text.",
    "Visa filer som en lista eller som rutor med f\303\266rhandsvisningar. Visningsknappen och Start "
    "\303\244ndrar inst\303\244llningen i filbl\303\244ddrare som st\303\266der det.",
    "\303\204ndra f\303\266rinst\303\244llda menybakgrundens opacitet.",
@@ -9421,6 +10048,10 @@ static const struct
    "Ljusstyrka p\303\245 menyn i cd/m2 (nits) vid anv\303\244ndning av en HDR-sk\303\244rm. Endast s"
    "ynlig n\303\244r HDR \303\244r aktiverat i Inst\303\244llningar > Video > HDR.",
    "Aktivera horisontell animering f\303\266r menyn. Detta kommer att p\303\245verka prestandan.",
+   "Ange maximal texturstorlek f\303\266r genererade menyikoner. Anv\303\244nder automatiskt visning"
+   "sstorlek, menyskalning, DPI d\303\244r det st\303\266ds, och tillg\303\244ngligt minne. Halvera "
+   "uppl\303\266sningen anv\303\244nder en fj\303\244rdedel av texturminnet. Anpassade bilder beh"
+   "\303\245ller sin ursprungliga uppl\303\266sning.",
    "Byt plats p\303\245 OK/Avbryt-knappen. Inaktiv \303\244r det Japansk knapporientering, aktiv "
    "\303\244r det V\303\244sterl\303\244ndsk.",
    "Byt plats p\303\245 knapparna f\303\266r att scrolla. Inaktiv scrollas 10 objekt med L/R och i a"
@@ -9435,15 +10066,13 @@ static const struct
    "Animerat m\303\266nster bakom menyf\303\266nstren.",
    "Visa en BIOS-liknande startsk\303\244rm n\303\244r RetroArch startar.",
    "Stil p\303\245 handkontrollens knappar i guiderna p\303\245 sk\303\244rmen.",
+   "Auto v\303\244ljer 4:3 eller bredbild (16:9) f\303\266r att passa sk\303\244rmen. Spel med smalt"
+   " visningsomr\303\245de beh\303\245ller en pausmeny i 4:3.",
    "\303\226vergripande f\303\244rgschema f\303\266r pix16-menyn.",
    "St\303\244ng av animeringar f\303\266r glidning, f\303\266rstoring, rullning och spelstart. \303"
    "\226verg\303\245ngarna sker direkt.",
-   "Internt: fr\303\245gan p\303\245 startsk\303\244rmen har besvarats.",
    "Visa logotypen och uppmaningen TRYCK P\303\205 VALFRI KNAPP efter startsk\303\244rmen.",
    "Animation som spelas upp n\303\244r ett spel startar.",
-   "Visa menyn i 480x270 f\303\266r sk\303\244rmar med bildf\303\266rh\303\245llandet 16:9 i st\303"
-   "\244llet f\303\266r 320x240. Spelets pausmeny beh\303\245ller 4:3-layouten n\303\244r spelet vis"
-   "as i 4:3.",
    "Kom ih\303\245g f\303\266reg\303\245ende mark\303\266rposition i flikar. RGUI har inga flikar, m"
    "en Spellistor och Inst\303\244llningar beter sig som s\303\245dana.",
    "V\303\244lj bildformat f\303\266r meny. Bredbildsformat \303\266kar den horisontella uppl\303"
@@ -9665,6 +10294,10 @@ static const struct
    "\244vande, men ger en of\303\266ruts\303\244gbar inmatningsf\303\266rdr\303\266jning.",
    "Adressen f\303\266r v\303\244rden att ansluta till.",
    "Sparka ut en klient fr\303\245n ditt aktuella v\303\244rdrum.",
+   "Anslut spelarnas konsoler med en l\303\244nkkabel, f\303\266r k\303\244rnor som emulerar en. Var"
+   "je spelare k\303\266r spelet p\303\245 en egen konsol, med sina egna r\303\244ddningar, i st\303"
+   "\244llet f\303\266r att dela en. St\303\244ll in det p\303\245 varje spelares sida; det f\303"
+   "\245r effekt n\303\244r inneh\303\245llet laddas.",
    "K\303\266r varje bildruta endast n\303\244r varje spelares inmatning f\303\266r den har kommit, "
    "i st\303\244llet f\303\266r att f\303\266ruts\303\244ga i f\303\266rv\303\244g och spola tillbak"
    "a. Beh\303\245ller en sparad status i st\303\244llet f\303\266r en per bildruta. K\303\244rnor v"
@@ -9731,6 +10364,10 @@ static const struct
 #ifdef _3DS
    "Aktivera New3DS-klockhastighet p\303\245 804 MHz och L2-cache.",
 #endif
+   "L\303\244s och skriv taggen p\303\245 NFC l\303\244saren av denna enhet medan ingen taggfil \303"
+   "\244r placerad.",
+   "Taggfilen p\303\245 k\303\244rnans NFC -l\303\244sare. B\303\266rja ta bort taggen.",
+   "NFC tag filer bl\303\244ddras efter fr\303\245n denna katalog.",
 #ifdef HAVE_NFSCLIENT
    "Bl\303\244ddra i den konfigurerade NFS-exporten efter inneh\303\245ll.",
    "S\303\266kv\303\244g som servern exporterar, till exempel /export/roms. Katalogens s\303\266kv"
@@ -9815,10 +10452,16 @@ static const struct
    "s\303\244ttning har angetts f\303\266r f\303\266rinst\303\244llningen f\303\266r \303\266verl"
    "\303\244gg.",
    "\303\226verl\303\244gg lagras i denna katalog.",
+   "Flytta, \303\244ndra storlek, l\303\244gg till eller ta bort kontroller p\303\245 den visuella l"
+   "ayouten.",
    "Konfigurera ljuspistolens inmatning som skickas fr\303\245n \303\266verl\303\244gget.",
    "Konfigurera musinmatning som skickas fr\303\245n \303\266verl\303\244gget. Obs: 1-, 2- och 3-fin"
    "gertryckningar skickar v\303\244nster-, h\303\266ger- och mittknappsklick.",
    "Opacitet f\303\266r alla anv\303\244ndargr\303\244nssnittselement i \303\266verl\303\244gget.",
+   "V\303\244lj en sida och kontrollera, \303\244ndra indatabindningen och finjustera dess position "
+   "och storlek.",
+   "V\303\244lj en inbyggd procedur gamepad eller bl\303\244ddra efter anpassade och \303\244ldre bi"
+   "ld overlays.",
    "Skala f\303\266r alla anv\303\244ndargr\303\244nssnittselement i \303\266verl\303\244gget n\303"
    "\244r du anv\303\244nder liggande bildsk\303\244rmsorientering.",
    "Skala f\303\266r alla anv\303\244ndargr\303\244nssnittselement i \303\266verl\303\244gget n\303"
@@ -9860,6 +10503,9 @@ static const struct
    "Spara aktuell konfiguration som en ny \303\245sidos\303\244ttningsfil.",
    "Nollst\303\244ll alla alternativ till globala konfigurationsv\303\244rden.",
    "Har alltid det v\303\244nstra sidof\303\244ltet hopf\303\244llt.",
+   "Ladda sidomenyn och menyalternativet PNG fr\303\245n katalogen Ozone Assets. Saknade ikoner anv"
+   "\303\244nder inbyggda m\303\266nster. Starta om RetroArch f\303\266r att till\303\244mpa \303"
+   "\244ndringarna.",
    "V\303\244lj ett annat huvudsakligt teckensnitt som ska anv\303\244ndas av menyn.",
    "Ange om teckenstorleken i menyn ska ha egen skalning och om den ska skalas globalt eller med sep"
    "arata v\303\244rden f\303\266r varje del av menyn.",
@@ -9876,6 +10522,8 @@ static const struct
    "Rubrikikon kan vara dold, dynamisk beroende p\303\245 navigering eller fast till klassisk Invade"
    "r.",
    "Alternativ bredd f\303\266r avgr\303\244nsare f\303\266r rubrik och sidfot.",
+   "V\303\244lj Hem f\303\266r senaste spel och genv\303\244gar eller Classic f\303\266r sidof\303"
+   "\244ltet och listan.",
    "V\303\244lj ett annat f\303\244rgtema.",
    "Skala storleken p\303\245 horisontell utfyllnad.",
    "Visa omslagsbilder bredvid speltitlar i spellistor med den prim\303\244ra miniatyrbildstypen.",
@@ -10007,6 +10655,7 @@ static const struct
    "Visa alternativet \342\200\235Spelsk\303\244rmar\342\200\235.",
    "Visa alternativet 'Information'.",
    "Visa alternativet 'K\303\244rnalternativ'.",
+   "Visa alternativet Pyrowave-enheter i snabbmenyn.",
    "Visa alternativen f\303\266r inspelning/uppspelning av reprisfiler.",
    "Visa alternativet '\303\205terst\303\244ll k\303\244rnassociation' n\303\244r inneh\303\245ll in"
    "te k\303\266rs.",
@@ -10020,6 +10669,7 @@ static const struct
    "Visa alternativet '\303\205sidos\303\244ttningar f\303\266r sparat spel' i menyn '\303\205sidos"
    "\303\244ttningar'.",
    "Visa alternativen f\303\266r att spara/l\303\244s in ett tillst\303\245nd.",
+   "Visa \"Starta session med inneh\303\245ll\" innan inneh\303\245ll startas och i snabbmenyn.",
    "Visa alternativet 'St\303\244ll in k\303\244rnassociation' n\303\244r inneh\303\245ll inte k\303"
    "\266rs.",
    "Visa alternativet 'Shaders'.",
@@ -10373,6 +11023,8 @@ static const struct
 #endif
    "Ers\303\244tt alla \303\244ldre och manuellt installerade k\303\244rnor med de senaste versioner"
    "na fr\303\245n Play-butik, om m\303\266jligt.",
+   "Till\303\245t en ansluten dator att l\303\244sa och \303\244ndra filer i RetroArch-mappen och l"
+   "\303\244sa startloggen. Anslut endast till en dator du litar p\303\245.",
 #ifdef HAVE_LAKKA
 #ifdef HAVE_LAKKA_SWITCH
    "Aktivera CPU-\303\266verklockningsfrekvenser",
@@ -10588,6 +11240,9 @@ static const struct
    "St\303\244ll in anpassad h\303\266jdstorlek f\303\266r helsk\303\244rmsl\303\244ge utan f\303"
    "\266nster. Om du l\303\245ter den vara oinst\303\244lld anv\303\244nds skrivbordsuppl\303\266sni"
    "ngen.",
+   "Spelet har egna layouter. Ta bort dem f\303\266r att anv\303\244nda k\303\244rnans igen.",
+   "Ge spelet en egen kopia av dessa layouter, inklusive varje bildsk\303\244rms layout. \303\204ndr"
+   "ingar som sedan g\303\266rs i spelet stannar i dess kopia.",
    "Arrangera spelets sk\303\244rmar och v\303\244lj var de visas, eller dela en bild i tv\303\245 s"
    "k\303\244rmar.",
    "Skicka shaders till grafikdrivrutinen som SPIR-V i st\303\244llet f\303\266r att f\303\266rst ko"
@@ -10659,6 +11314,16 @@ static const struct
    "L\303\244mna utrymme vid \303\266verkanten av spelet och menyn, i procent av f\303\266nstret, p"
    "\303\245 iOS. 0 l\303\244gger inte till n\303\245gon marginal.",
    "Videolayouter lagras i denna katalog.",
+   "Ta bort bildsk\303\244rmens egen layout s\303\245 att den f\303\266ljer standardlayouten igen.",
+   "S\303\245 ordnas spelets sk\303\244rmar p\303\245 den h\303\244r bildsk\303\244rmen. Vid den f"
+   "\303\266rsta \303\244ndringen f\303\245r bildsk\303\244rmen en egen layout som utg\303\245r fr"
+   "\303\245n standardlayouten.",
+   "Standardlayouten anv\303\244nds n\303\244r ett headset eller lokalt flerspelarl\303\244ge anv"
+   "\303\244nds.",
+   "Visas n\303\244r den h\303\244r bildsk\303\244rmen har tv\303\245 spelsk\303\244rmar.",
+   "Sk\303\244rmlayout f\303\266r den h\303\244r bildsk\303\244rmen. Standard f\303\266ljer inst\303"
+   "\244llningarna ovan.",
+   "V\303\244lj layouter f\303\266r n\303\244sta sk\303\244rmlayout snabbtangenter genom.",
    "S\303\244ger till videodrivrutinen att uttryckligen anv\303\244nda ett specificerat buffringsl"
    "\303\244ge.",
    "Bildsk\303\244rmen som menyn visas p\303\245. Auto anv\303\244nder det automatiska valet f\303"
@@ -10814,15 +11479,20 @@ static const struct
    "rp beh\303\245ller deras kantighet. Det p\303\245verkar inte en sk\303\244rm inst\303\244lld p"
    "\303\245 Samma som spelet n\303\244r spelet anv\303\244nder en shader. Auto f\303\266ljer k\303"
    "\244rnan och d\303\244refter Bilinj\303\244r filtrering. Valet sparas f\303\266r k\303\244rnan.",
+   "Utrymme mellan sk\303\244rmar, i spelets pixlar.",
    "Skala bara spelsk\303\244rmen i hela multiplar av dess storlek. K\303\244rnans standardv\303\244"
    "rde anv\303\244nds bara n\303\244r sk\303\244rmen visas ensam eller ovanp\303\245 en annan: sk"
    "\303\244rmar som delar yta f\303\245r g\303\266ra det bara om var och en \303\244r aktiverad h"
    "\303\244r eller via Heltalsskalning. Auto f\303\266ljer k\303\244rnan och d\303\244refter Heltal"
    "sskalning. Valet sparas f\303\266r k\303\244rnan.",
    "Hur sk\303\244rmarna i system med flera sk\303\244rmar ska ordnas.",
+   "%s har en egen layout. Den h\303\244r g\303\244ller f\303\266r \303\266vriga bildsk\303\244rmar.",
+   "Visas n\303\244r en bildsk\303\244rm har tv\303\245 spelsk\303\244rmar.",
    "Hur ogenomskinligt spelsk\303\244rmen visas ovanp\303\245 den andra. Vissa videodrivrutiner visa"
    "r den alltid ogenomskinlig. Valet sparas f\303\266r k\303\244rnan om det g\303\266rs medan den k"
    "\303\266rs.",
+   "Hur m\303\245nga g\303\245nger st\303\266rre den stora sk\303\244rmen \303\244r \303\244n de sm"
+   "\303\245.",
    "V\303\244lj den flytande sk\303\244rm som ska justeras.",
    "Var den h\303\244r spelsk\303\244rmen visas samt f\303\266nstrets storlek och position.",
    "Samma som spelet visar spelsk\303\244rmen med spelets shader. Ingen visar den utan shader. F\303"
@@ -10830,6 +11500,10 @@ static const struct
    "jer kan en k\303\244rna st\303\244nga av shadern. Valet sparas f\303\266r k\303\244rnan.",
    "Spelsk\303\244rmens h\303\266jd i f\303\266rh\303\245llande till sk\303\244rmen den visas ovanp"
    "\303\245. Valet sparas f\303\266r k\303\244rnan om det g\303\266rs medan den k\303\266rs.",
+   "D\303\244r de sm\303\245 sk\303\244rmarna g\303\245r bredvid den stora.",
+   "Storleken p\303\245 varje sk\303\244rm efter den f\303\266rsta, som en del av sin fulla storlek.",
+   "Byt plats f\303\266r spelets tv\303\245 huvudsk\303\244rmar, \303\266ver bildsk\303\244rmar ocks"
+   "\303\245.",
    "\303\226ppna f\303\266nster f\303\266r sk\303\244rmar som har st\303\244ngts via titelraden igen"
    ", med deras sparade storlek och position, n\303\244r spelet \303\245terupptas.",
    "Fyll bildsk\303\244rmen med f\303\266nstret f\303\266r den h\303\244r spelsk\303\244rmen.",
@@ -10959,15 +11633,12 @@ static const struct
    "\244r du k\303\266r t.ex. 30 fps inneh\303\245ll p\303\245 en 60 Hz sk\303\244rm eller 60 fps in"
    "neh\303\245ll p\303\245 en 120 Hz sk\303\244rm.",
    "\303\204ndra inst\303\244llningar f\303\266r videosynkronisering.",
-   "Skala upp h\303\245rdvarurenderat inneh\303\245ll med temporal uppskalning i Vulkan- och Direct3"
-   "D 12-drivrutinerna, med hj\303\244lp av djup- och r\303\266relsevektorer som k\303\244rnan tillh"
-   "andah\303\245ller. K\303\244rnor som inte tillhandah\303\245ller n\303\245gra vektorer visas uta"
-   "n uppskalning. Varje metod anv\303\244nder tillverkarens bibliotek, som inte ing\303\245r: DLSS "
-   "kr\303\244ver DLSS-k\303\266rtidsmilj\303\266n i DLSS-katalogen och en NVIDIA-drivrutin; FSR kr"
-   "\303\244ver FidelityFX SDK-biblioteket i FSR-katalogen (FSR 4 p\303\245 grafikkort som st\303"
-   "\266der det, annars FSR 3.1); ",
-   "XeSS kr\303\244ver libxess i XeSS-katalogen och fungerar p\303\245 alla grafikkort. Se Systeminf"
-   "ormation f\303\266r status.",
+   "Skala upp h\303\245rdvarurenderat inneh\303\245ll p\303\245 Vulkan, Direct3D 12 eller Metal n"
+   "\303\244r k\303\244rnan tillhandah\303\245ller djup- och r\303\266relsevektorer. MetalFX kr\303"
+   "\244ver macOS 13 eller iOS 16. Andra uppskalare kr\303\244ver separata bibliotek. DLSS kr\303"
+   "\244ver en NVIDIA-drivrutin och DLSS-k\303\266rmilj\303\266n i DLSS-katalogen. L\303\244gg Fidel"
+   "ityFX SDK-biblioteket i FSR-katalogen (FSR 4 d\303\244r det st\303\266ds, annars FSR 3.1) eller "
+   "libxess i XeSS-katalogen (alla GPU:er). Kontrollera statusen under Systeminformation.",
    "DLSS-modellen som uppskalningen anv\303\244nder (endast DLSS, eller den uppskalningsmetod som Op"
    "tiScaler ers\303\244tter). Standard l\303\245ter k\303\266rtidsmilj\303\266n v\303\244lja. A til"
    "l G \303\244r CNN-modellerna i DLSS 2 och 3. K \303\244r transformatormodellen i DLSS 4 och ger "
@@ -11124,6 +11795,16 @@ static const struct
    "upscalers/xess\342\200\235 i RetroArch-katalogen.",
    "Ingen avvikelse fr\303\245n k\303\244rnans efterfr\303\245gade timing. Anv\303\244nd f\303\266r "
    "sk\303\244rmar med variabel uppdateringsfrekvens (G-sync, FreeSync, HDMI 2.1 VRR).",
+   "V\303\244lj var k\303\244rnmeddelanden visas p\303\245 sk\303\244rmen.",
+   "V\303\244lj var laddningsbannern visas p\303\245 sk\303\244rmen.",
+   "V\303\244lj var aviseringar och kompakta f\303\266rloppsrader visas p\303\245 sk\303\244rmen.",
+   "Justera den bl\303\245 komponenten i den normala volymraden.",
+   "Justera den gr\303\266na komponenten i den normala volymraden.",
+   "Justera volymst\303\245ngens tjocklek i procent av dess standardh\303\266jd.",
+   "V\303\244lj var volym- och ljudd\303\244mpande indikatorer visas p\303\245 sk\303\244rmen.",
+   "Justera den r\303\266da komponenten i den normala volymraden.",
+   "Runda av volymf\303\244ltets \303\244ndar. St\303\244ll in p\303\245 0 % f\303\266r fyrkantiga h"
+   "\303\266rn.",
    "Wi-Fi-drivrutin att anv\303\244nda. (Kr\303\244ver omstart)",
    "S\303\266k efter tr\303\245dl\303\266sa n\303\244tverk och etablera anslutning.",
    "V\303\244xlar till en kopia av det aktiva energischemat i Windows som h\303\245ller processorn p"
@@ -11151,6 +11832,8 @@ static const struct
    "Rita ikoner f\303\266r menyposter.",
    "V\303\244lj en annan layout f\303\266r XMB-gr\303\244nssnittet.",
    "Visa inst\303\244llningsfliken som inneh\303\245ller programinst\303\244llningar.",
+   "Applicera genomskinlig plastskuggning och h\303\266jdpunkter p\303\245 XMB-ikoner, text och samm"
+   "anhangsberoende menyer.",
    "L\303\244gg till ett mjukt sken i shadern f\303\266r bandmenyn. Detta p\303\245verkar prestandan"
    ".",
    "V\303\244lj en animerad bakgrundseffekt. Kan vara GPU-intensiv beroende p\303\245 effekten. Om p"
@@ -11160,6 +11843,9 @@ static const struct
    "Visa sv\303\244vande ljus och glittrande sken kring Ribbon-menyns shader.",
    "Rita skuggor f\303\266r ikoner, miniatyrbilder och bokst\303\244ver. Detta kommer att p\303\245v"
    "erka prestandan n\303\245got.",
+   "Visa dimmade ikoner f\303\266r \303\266verliggande lista bakom undermenyer i PS3- stil. Inaktive"
+   "ra f\303\266r att bara beh\303\245lla den aktiva kategorin, markerade \303\266verliggande och ba"
+   "kre pilen.",
    "V\303\244lj ett annat ikontema f\303\266r RetroArch.",
    "Visa ikoner f\303\266r titelns klocka och batteri.",
    "Visa den v\303\244nstra miniatyrbilden under den h\303\266gra, p\303\245 den h\303\266gra sidan "
@@ -11178,7 +11864,7 @@ static const struct
    "Tillagd i favoriter",
    "Lades till i spellistan",
    "Misslyckades med att l\303\244gga till favorit: spellistan full",
-   "Misslyckades med att l\303\244gga till i spellista: spellistan \303\244r full",
+   "Det gick inte att l\303\244gga till i spellista: spellistan \303\244r full",
    "stoppad.",
    "Alla k\303\244rnor som st\303\266ds ersatta till Play-butiksversioner",
    "Alla installerade k\303\244rnor \303\244r senaste versionen",
@@ -11233,13 +11919,13 @@ static const struct
    "Tryck h\303\266ger 5 g\303\245nger f\303\266r att radera alla fusk.",
    "Alla fusk borttagna.",
    "Fusk raderat.",
-   "Misslyckades med att starta s\303\266kning efter fusk.",
+   "Det gick inte att starta s\303\266kning efter fusk.",
    "Startade s\303\266kning efter fusk.",
    "Alla fusk laddades om.",
-   "Misslyckades med att l\303\244gga till matchningar.",
+   "Det gick inte att l\303\244gga till matchningar.",
    "Lade till %u matchningar.",
    "Slut p\303\245 plats. Maximalt antal samtidiga fusk \303\244r 100.",
-   "Misslyckades med att skapa kod.",
+   "Det gick inte att skapa kod.",
    "Skapade kod fr\303\245n matchning.",
    "Tog bort matchning.",
    "Nya matchantal = %u",
@@ -11289,6 +11975,8 @@ static const struct
    "Konfigurationskatalog inte inst\303\244lld. Kan inte spara ny konfiguration.",
    "\303\205sidos\303\244ttning av konfiguration inl\303\244st.",
    "Bekr\303\244fta att du vill ta bort det valda sparl\303\244get.",
+   "\303\205terst\303\244ll alla tilldelningar f\303\266r den h\303\244r porten till standardv\303"
+   "\244rdena?",
    "Ansluten till",
    "Ansluter till Netplay-v\303\244rd",
    "Ansluter till port",
@@ -11350,6 +12038,8 @@ static const struct
    "K\303\244rnalternativ sparades till:",
    "Misslyckades med att spara k\303\244rnalternativen till:",
    "Alla k\303\244rnalternativ nollst\303\244llda till standard.",
+   "Det gick inte att l\303\244sa k\303\244rnalternativen eftersom deras delade lagring inte svarar."
+   " \303\204ndringar av dem sparas inte.",
    "Ommappningsfil f\303\266r k\303\244rna inl\303\244st.",
    "Vald s\303\244kerhetskopia f\303\266r k\303\244rna redan installerad: ",
    "K\303\244rn\303\245terst\303\244llningen f\303\244rdig: ",
@@ -11435,8 +12125,8 @@ static const struct
    "Kopplar fr\303\245n Wi-Fi...",
    "Koppla fr\303\245n enhet fr\303\245n en giltig port.",
    "Till\303\245ta anslutning f\303\266r anv\303\244ndare:",
-   "Misslyckades med att l\303\244sa fr\303\245n enhet. Dumpning avbr\303\266ts.",
-   "Misslyckades med att skriva till disk. Dumpning avbr\303\266ts.",
+   "Det gick inte att l\303\244sa fr\303\245n enhet. Dumpning avbr\303\266ts.",
+   "Det gick inte att skriva till disk. Dumpning avbr\303\266ts.",
    "St\303\244ngde virtuell skivsl\303\244de.",
    "Matade ut virtuell skivsl\303\244de.",
    "Mata ut skivan innan du v\303\244ljer en annan.",
@@ -11445,6 +12135,17 @@ static const struct
    "H\303\244mtningen misslyckades",
    "Enhet %d",
    "Skapar skivavbild...",
+   "Redigera k\303\244rnmeddelande",
+   "Redigera ladda inneh\303\245llskomponent",
+   "Redigera mediekontroller",
+   "Redigera underr\303\244ttelse Stack",
+   "Redigera uppspelningsindikatorer",
+   "Redigera sk\303\244rmdumpskomponent",
+   "Redigera statistik",
+   "Redigera bildfrekvens- och minnesf\303\244lt",
+   "Redigera topplista och f\303\266rlopp",
+   "Redigera popupf\303\266nster f\303\266r prestation",
+   "Redigera volymkomponent",
    "Aktiverar Wi-Fi...",
    "Libretros k\303\244rna kr\303\244ver inneh\303\245ll men ingenting tillhandah\303\266lls.",
    "Libretros k\303\244rna kr\303\244ver speciellt inneh\303\245ll men ingenting tillhandah\303\266l"
@@ -11469,46 +12170,47 @@ static const struct
    "Det gick inte att aktivera energischemat med l\303\245g f\303\266rdr\303\266jning",
    "Misslyckades med att till\303\244mpa shader.",
    "Misslyckades med att till\303\244mpa shader f\303\266rinst\303\244llning:",
-   "Misslyckades med att binda uttag.",
-   "Misslyckades med att ansluta till klient.",
-   "Misslyckades med att ansluta till v\303\244rd.",
+   "Det gick inte att binda uttag.",
+   "Det gick inte att ansluta till klient.",
+   "Det gick inte att ansluta till v\303\244rd.",
    "Misslyckades med att skapa katalogen.",
    "Det gick inte att ta bort sparl\303\244get.",
    "Det gick inte att inaktivera processorns vilol\303\244gen",
-   "Misslyckades med att g\303\245 in i GameMode",
+   "Det gick inte att g\303\245 in i GameMode",
    "Det gick inte att aktivera GameMode",
    "Misslyckades med att extrahera inneh\303\245ll fr\303\245n komprimerad fil",
-   "Misslyckades med att f\303\245 smeknamn fr\303\245n klient.",
+   "Det gick inte att f\303\245 smeknamn fr\303\245n klient.",
    "Misslyckades med att l\303\244sa.",
    "Misslyckades med att l\303\244sa in inneh\303\245ll.",
    "Misslyckades med att l\303\244sa in fr\303\245n spellista.",
    "Misslyckades med att l\303\244sa filmfil.",
-   "Misslyckades med att l\303\244sa in \303\266verl\303\244gg.",
+   "Det gick inte att l\303\244sa in \303\266verl\303\244gg.",
    "Det gick inte att l\303\244sa in SRAM",
-   "Misslyckades med att l\303\244sa in tillst\303\245nd fr\303\245n",
-   "Misslyckades med att \303\266ppna libretro-k\303\244rna",
-   "Misslyckades med att till\303\244mpa korrigeringen",
+   "Det gick inte att l\303\244sa in tillst\303\245nd fr\303\245n",
+   "Det gick inte att \303\266ppna libretro-k\303\244rna",
+   "Det gick inte att till\303\244mpa korrigeringen",
    "Misslyckades med att ta emot rubrik fr\303\245n klient.",
-   "Misslyckades med att ta bort rubrik fr\303\245n v\303\244rd.",
+   "Det gick inte att ta bort rubrik fr\303\245n v\303\244rd.",
    "Det gick inte att ta emot smeknamnet.",
    "Det gick inte att ta emot smeknamnet fr\303\245n v\303\244rden.",
    "Misslyckades med att ta emot smeknamnsstorlek fr\303\245n v\303\244rd.",
    "Misslyckades med att ta emot SRAM-data fr\303\245n v\303\244rd.",
    "Misslyckades med att ta bort skiva fr\303\245n facket.",
-   "Misslyckades med att ta bort tempor\303\244rfilen",
+   "Det gick inte att ta bort tempor\303\244rfilen",
+   "Kunde inte spara",
    "Det gick inte att spara SRAM",
    "Misslyckades att spara tillst\303\245nd till",
    "Misslyckades att skicka nicknamn.",
    "Misslyckades att skicka nicknamnsstorlek.",
-   "Misslyckades med att skicka smeknamn till klient.",
-   "Misslyckades med att skicka smeknamn till v\303\244rd.",
-   "Misslyckades med att skicka SRAM-data till klient.",
+   "Det gick inte att skicka smeknamn till klient.",
+   "Det gick inte att skicka smeknamn till v\303\244rd.",
+   "Det gick inte att skicka SRAM-data till klient.",
    "Det gick inte att ange skiva",
-   "Misslyckades med att st\303\244lla in sista anv\303\244nda skiva.",
-   "Misslyckades med att starta ljuddrivrutin. Forts\303\244tter utan ljud.",
-   "Misslyckades med att starta filminspelning.",
-   "Misslyckades med att starta inspelning.",
-   "Misslyckades med att ta sk\303\244rmbild.",
+   "Det gick inte att st\303\244lla in sista anv\303\244nda skiva.",
+   "Det gick inte att starta ljuddrivrutin. Forts\303\244tter utan ljud.",
+   "Det gick inte att starta filminspelning.",
+   "Det gick inte att starta inspelning.",
+   "Det gick inte att ta sk\303\244rmbild.",
    "Misslyckades med att \303\245ngra inl\303\244st tillst\303\245nd.",
    "Misslyckades att \303\245ngra sparat tillst\303\245nd.",
    "Misslyckades med att starta ljudet igen.",
@@ -11517,10 +12219,11 @@ static const struct
    "H\303\244mtar k\303\244rnlista...",
    "Filen finns redan. Sparar till reservbuffert",
    "Filen hittas ej",
+   "Inte sparat. Det kan finnas en fil som inte gick att l\303\244sa. St\303\244ng inneh\303\245llet"
+   " och starta det igen f\303\266rst.",
    "En eller flera firmwarefiler saknas",
-   "Vissa av RetroArchs nedladdningsbara filer (menyresurser, handkontrollprofiler, k\303\244rninfor"
-   "mation, databaser) saknas.\n\nH\303\244mta dem nu? Det kr\303\244ver en internetanslutning.\n\nD"
-   "e kan uppdateras senare med N\303\244tuppdateraren.",
+   "Vissa nedladdningsbara filer saknas.\n\nVill du h\303\244mta dem nu? Det kr\303\244ver en intern"
+   "etanslutning.\n\nDe kan uppdateras senare via Online-uppdateraren.",
    "Mappspecifika k\303\244rnalternativ hittades i",
    "Hittade automatiskt sparat tillst\303\245nd i",
    "Hittade skivetikett",
@@ -11532,6 +12235,10 @@ static const struct
    "Bildrutor",
    "Game Focus inaktiv",
    "Game Focus aktiv",
+   "Spelets layout har tagits bort.",
+   "Det gick inte att ta bort spelets layout.",
+   "Layouten har sparats f\303\266r det h\303\244r spelet.",
+   "Det gick inte att spara spelets layout.",
    "Ommappningsfil f\303\266r spel inl\303\244st.",
    "Spelspecifika k\303\244rnalternativ hittades i",
    "Fick anslutning fr\303\245n: \"%s\"",
@@ -11588,6 +12295,7 @@ static const struct
    "Tryck f\303\266r att hitta",
    "Listan \303\266ver handkontroller \303\244r full: st\303\244ll in en fr\303\245nkopplad handkont"
    "roll med en spelare och utan egna snabbtangenter p\303\245 Auto",
+   "Testa handkontroll",
    "Filnamn f\303\266r inmatningsf\303\266rval",
    "Filnamn f\303\266r inmatningsommappning",
    "Tryck p\303\245 en knapp eller f\303\266r en styrspak p\303\245 handkontrollen f\303\266r port %"
@@ -11656,8 +12364,41 @@ static const struct
    "Kontrollerar aktuella poster: ",
    "S\303\266ker igenom inneh\303\245ll: ",
    "MCP-servern kunde inte lyssna p\303\245 %s:%u. K\303\266rs en annan instans av RetroArch?",
+   "Automatiskr\303\266ntgen",
+   "\303\205tg\303\244rd",
+   "+ L\303\244gg till",
+   "Tillbaka till F\303\266rhandsgranskning",
    "Svart",
+   "Knappf\303\244rg",
+   "Knappopacitet",
+   "H\303\266rnradius",
+   "Dra kontroller / D\303\266lj panelen",
+   "Dubbla",
+   "Redigera layout",
+   "Redigera element",
+   "Grupperad",
+   "H\303\266jd",
+   "Skiva",
+   "Ikonstil",
+   "Avrundad ruta",
+   "Flytta som grupp",
+   "Panelens opacitet",
+   "Spela / pausa",
    "Lila",
+   "K\303\266a position",
+   "- Ta bort",
+   "\303\205terst\303\244ll element",
+   "S\303\266k bar",
+   "Genv\303\244g",
+   "Visa panel",
+   "Oberoende",
+   "Sm\303\244lt",
+   "L\303\245s till rutn\303\244t",
+   "Stanna / DVD",
+   "Tidpunkt",
+   "Bredd",
+   "S\303\266k steg",
+   "Visa kontroller",
    "Minne",
    "Inneh\303\245llets bildfrekvens",
    "Bildsk\303\244rmens uppdateringsfrekvens",
@@ -11686,7 +12427,7 @@ static const struct
    "Denna k\303\244rna st\303\266der inte n\303\244tspel mellan dessa plattformar",
    "Ange Netplay-chattmeddelande:",
    "Ange Netplay-serverl\303\266senord:",
-   "Misslyckades med att initiera n\303\244tspel.",
+   "Det gick inte att initiera n\303\244tspel.",
    "Misslyckades blockera klient: \"%s\"",
    "Misslyckades sparka klient: \"%s\"",
    "N\303\244tspelsv\303\244rden \303\244r full.",
@@ -11694,6 +12435,8 @@ static const struct
    "Sparkade klient: \"%s\"",
    "Letar efter n\303\244tspelsv\303\244rdar...",
    "Netplay-s\303\266kning f\303\244rdigst\303\244lld.",
+   "L\303\244nkkabel: %u-konsoler anslutna",
+   "L\303\244nkkabel: en konsol slutade svara",
    "Inneh\303\245llet m\303\245ste l\303\244sas in innan n\303\244tspel kan startas.",
    "Ett f\303\266rs\303\266k till n\303\244tspelsanslutning misslyckades eftersom motparten inte k"
    "\303\266r RetroArch eller k\303\266r en gammal version av RetroArch.",
@@ -11714,6 +12457,7 @@ static const struct
    "Du \303\244r ansluten, som spelare %u",
    "Du \303\244r ansluten, med inmatningsenheter %.*s",
    "Du har l\303\244mnat spelet",
+   "Inte en NFC - tag-fil.",
    "Inga argument angavs och ingen meny inbyggd, visar hj\303\244lp...",
    "Inget inneh\303\245ll, startar dummyk\303\244rna.",
    "Ingen skiva har matats in i enheten.",
@@ -11750,6 +12494,174 @@ static const struct
    "Headsetutg\303\245ngen \303\244r av: ingen OpenXR-k\303\266rtid eller n\303\245got headset hitta"
    "des.",
    "Tangentbords\303\266verl\303\244gg \303\244r inte inst\303\244llt.",
+   "Bl\303\244ddra \303\266verlagra filer...",
+   "L\303\244gg till knapp",
+   "Spelhallsk\303\244ppa",
+   "L\303\244gg till kontroll",
+   "D-f\303\244rg",
+   "Horisontell modefluga",
+   "Vertikal modefluga",
+   "Roterande kugghjul",
+   "H\303\244mtar knapp",
+   "L\303\244gg till LED",
+   "Roterande v\303\244ljare",
+   "V\303\244nster analog pinne",
+   "H\303\266ger analog pinne",
+   "V\303\244xla v\303\244xel",
+   "Tvillingar",
+   "Justera och rymden...",
+   "Analoga inst\303\244llningar...",
+   "Animeringstid",
+   "Animerad opacitet",
+   "Animerad skala",
+   "Animationsutl\303\266sare",
+   "Ordna markering...",
+   "Skicka tillbaka",
+   "Inmatningsbindning",
+   "\303\205terst\303\244ll f\303\266rvald rotation",
+   "Anpassa i en kolumn",
+   "Ta bort sida %u?",
+   "Ers\303\244tt sparad stil",
+   "Kontroll",
+   "Kopiera",
+   "Kopiera till sida...",
+   "Kopiera stil",
+   "Kopiera till",
+   "Haptisk ticking",
+   "Digital press",
+   "Kasta alla redigeringar",
+   "Duplicera sida %u",
+   "Duplicera roterande par",
+   "Effekthastighet",
+   "Ingen redigerbar \303\266verlagring \303\244r tillg\303\244nglig.",
+   "Redigering av \303\266verl\303\244gg kunde inte anv\303\244ndas.",
+   "Button K\303\244nn...",
+   "Fyllningsf\303\244rg",
+   "Knappstil",
+   "Anpassa kontroller till landskapet",
+   "Passa kontroller till portr\303\244tt",
+   "G\303\245 till l\303\244nkad sida %u",
+   "F\303\266r fram till fronten",
+   "Gripknapp",
+   "Grupp",
+   "St\303\266rre",
+   "R\303\266romr\303\245desh\303\266jd",
+   "Bredd p\303\245 ber\303\266ringsomr\303\245det",
+   "H\303\245ll position",
+   "Belysning",
+   "Kan inte byta namn p\303\245 sidan. Anv\303\244nd ett unikt namn upp till 63 byte och beh\303"
+   "\245ll samma orientering.",
+   "Redigera kontrollayout",
+   "LED -nummer",
+   "LED - f\303\244rg",
+   "LED Opacitet",
+   "L\303\244nkknapp till sida...",
+   "L\303\244nk till",
+   "Laddar f\303\266rinst\303\244lld \303\266verlagring...",
+   "Verkst\303\244ll stil...",
+   "L\303\245s position",
+   "Matcha ber\303\266ringsomr\303\245de till knapp",
+   "Fler bindningar",
+   "Fler sidor",
+   "Flytta till sida...",
+   "Flytta till",
+   "Ny sida f\303\266r landskap",
+   "Ny sida...",
+   "Ny portr\303\244ttsida",
+   "Inaktivera snapping",
+   "Sida",
+   "Sidor...",
+   "En annan sida l\303\244nkar till denna sida. \303\204ndra den l\303\244nken innan du tar bort de"
+   "n.",
+   "Parning med",
+   "Klistra in",
+   "Klistra in stil",
+   "F\303\244rgeffekt",
+   "G\303\266r om redigering",
+   "Ta bort knapp",
+   "Ta bort sida %u",
+   "Byt namn p\303\245 sida",
+   "\303\205terst\303\244ll inbyggd standard",
+   "Par f\303\266r rotation...",
+   "Anpassa dig i en rad",
+   "Spara f\303\266rinst\303\244llning av \303\266verlagring",
+   "Spara \303\266verlagringskopia",
+   "Sparar f\303\266rinst\303\244llt \303\266verl\303\244gg...",
+   "Form",
+   "Mindre",
+   "Skjut upp f\303\266r att trycka",
+   "Stil 1",
+   "Typ 2",
+   "Stil 3",
+   "Snap till Controls",
+   "Snappar...",
+   "F\303\266rinst\303\244lld k\303\244lla",
+   "Rymden horisontellt",
+   "Utrymme vertikalt",
+   "V\303\245rdoppning",
+   "D\303\266dszon",
+   "Flytande pinne",
+   "Sticka porten",
+   "Grindhaptik",
+   "Reaktivt ljus",
+   "K\303\244nslighet",
+   "Fj\303\244derstelhet",
+   "Resor med tumme",
+   "Spara stil...",
+   "Konturf\303\244rg",
+   "Konturbredd",
+   "Utseende...",
+   "Stilar...",
+   "Provningstryck",
+   "Teststicka",
+   "Testa eller d\303\266lj",
+   "Provningsresor",
+   "Redigera knapp...",
+   "Konvertera till procedur",
+   "Konverteras till en procedurform.",
+   "Bild of\303\266r\303\244ndrad. Ingen motsvarande f\303\266rfarandeform hittades.",
+   "Ursprungligt",
+   "F\303\266rfarande",
+   "Sp\303\245rljus",
+   "Sp\303\245rbredd",
+   "\303\226verf\303\266ringsval...",
+   "Rotationsgr\303\244ns",
+   "\303\205ngra Redigera",
+   "Omgruppera",
+   "Ta bort sidl\303\244nk",
+   "L\303\245s upp position",
+   "Horisontell position",
+   "Vertikal position",
+   "L\303\244gg till ny sida",
+   "St\303\244ng",
+   "Kopiera QR- bild",
+   "Kunde inte \303\266ppna QR- sessionen. St\303\244ng alla aktiva QR- kod och f\303\266rs\303\266k"
+   " igen.",
+   "Klistra in eller sl\303\244pp en QR-bild, eller anv\303\244nd kameran.",
+   "Import fr\303\245n QR",
+   "Infoga kontroller",
+   "Inget val av f\303\266rfarande som st\303\266ds hittades.",
+   "Denna overlay har ingen sida som heter %s.",
+   "QR- kod...",
+   "Den h\303\244r sidan kan inte delas i en QR-kod. F\303\266rs\303\266k att dela ett mindre urval.",
+   "Klistra in QR",
+   "QR-delning kr\303\244ver procedurm\303\244ssigt konstverk. Konvertera eller avmarkera bildbasera"
+   "de kontroller.",
+   "S\303\266k kamera",
+   "Aktieval via QR",
+   "Dela sida via QR",
+   "Det h\303\244r valet \303\244r f\303\266r stort f\303\266r en QR-kod. Prova f\303\244rre kontrol"
+   "ler eller enklare konstverk.",
+   "V\303\244lj upp till 32 kontroller att dela med QR-kod.",
+   "Stil till\303\244mpas.",
+   "Stil kopierad.",
+   "Kopiera en stil f\303\266rst.",
+   "Stil matchar redan.",
+   "Stilen \303\244r tom eller otillg\303\244nglig.",
+   "Stilen \303\244r sparad.",
+   "V\303\244lj en procedurknapp f\303\266r att kopiera dess stil.",
+   "V\303\244lj procedurknappar f\303\266r att till\303\244mpa stilen.",
+   "Kunde inte spara stil.",
    "Sparar inte. \303\205sidos\303\244ttningar aktiva.",
    "Fel vid borttagning av \303\245sidos\303\244ttningar.",
    "Fel vid sparning av \303\245sidos\303\244ttningar.",
@@ -11757,10 +12669,13 @@ static const struct
    "\303\205sidos\303\244ttningar togs bort.",
    "\303\205sidos\303\244ttningar sparades.",
    "\303\205sidos\303\244ttningar l\303\244stes ur.",
+   "Det gick inte att l\303\244sa \303\245sidos\303\244ttningarna eftersom deras delade lagring inte"
+   " svarar. K\303\266r utan dem.",
    "\303\226ppna",
    "Alternativ",
    "Mer",
    "D\303\266lj detaljer",
+   "Sidan upp/ned",
    "Slumpm\303\244ssigt spel",
    "Slumpm\303\244ssig spellista",
    "\303\205terst\303\244ll spellistans ordning",
@@ -11906,6 +12821,8 @@ static const struct
    "SKRIV ETT NAMN...",
    "[ ANV\303\204ND DEN H\303\204R MAPPEN ]",
    "JA",
+   "Vissa poster kunde inte kontrolleras och beh\303\245lls eftersom deras enhet eller delade lagrin"
+   "g inte \303\244r tillg\303\244nglig.",
    "Rensar spellista: ",
    "K\303\244rnor \303\245terst\303\244lld: ",
    "Spellista rensad: ",
@@ -11933,6 +12850,27 @@ static const struct
    "Tryck igen f\303\266r att starta om...",
    "Externt n\303\244tverk har en privat eller delad adress. \303\226verv\303\244g att anv\303\244nd"
    "a en rel\303\244server.",
+   "QR-profilen har till\303\244mpats.",
+   "Inst\303\244llningarna har \303\244ndrats. QR-importen kan inte l\303\244ngre \303\245ngras.",
+   "Till\303\244mpa %u \303\244ndringar p\303\245 %s?",
+   "Dela systemsammanfattning via QR-kod",
+   "Det g\303\245r inte att dela profilen. Kontrollera de aktiva inst\303\244llningarna och QR-koden"
+   "s storlek.",
+   "Rummet har valts. Kontrollera v\303\244rden och spelet innan du g\303\245r med.",
+   "V\303\244lj OK f\303\266r att kopiera QR-bilden. Tryck eller v\303\244lj Tillbaka f\303\266r att"
+   " st\303\244nga.",
+   "Inkompatibel QR-kod. Kontrollera profiltypen, k\303\244rnan eller skuggningskedjan.",
+   "Dela n\303\244tspelsinbjudan via QR-kod",
+   "Hitta rum fr\303\245n inklistrad QR-kod",
+   "Hitta rum genom att skanna QR-kod",
+   "Ingen entydig tr\303\244ff. Uppdatera rumslistan och kontrollera lobbyfiltren.",
+   "och %u till",
+   "Omf\303\266rdela knappar f\303\266r port %u",
+   "Inst\303\244llningarna st\303\244mmer redan \303\266verens.",
+   "Skanna QR-kod med kameran",
+   "Dela via QR-kod",
+   "\303\205ngra senaste QR-importen",
+   "V\303\244ntar p\303\245 QR-inmatning. V\303\244lj Tillbaka f\303\266r att avbryta.",
    "Tar bort f\303\266r\303\245ldrade s\303\244kerhetskopior: ",
    "Portmappning f\303\266r Netplay lyckades",
    "Beg\303\244ran om inkommande PyroWave-str\303\266m. \303\226ppna Inst\303\244llningar > Inspelni"
@@ -11945,16 +12883,48 @@ static const struct
    "Status f\303\266r intern lagring: L\303\244s/skriv",
    "Den h\303\244r videodrivrutinen kan inte spela in endast spelet: menyn och meddelanden spelas in"
    ".",
+   "Inspelningen stoppades av ett fel och kan vara ofullst\303\244ndig.",
    "Inspelning avslutad p\303\245 grund av storleks\303\244ndring.",
    "Spelar in till",
    "Dirigerar om fuskfil till",
    "Omdirigerar sparad fil till",
    "Omdirigerar sparat tillst\303\245nd till",
+   "Det gick inte att l\303\244sa ommappningsfilen eftersom dess delade lagring inte svarar.",
    "Ommappningsalternativ f\303\266r inmatning sparades till:",
    "Misslyckades med att spara ommappningsalternativ f\303\266r inmatning till:",
    "Ommappningsfil togs bort.",
    "Alla alternativ f\303\266r inmatningsommappningar \303\245terst\303\244llda till standard.",
    "Ommappningsfil sparades.",
+   "Ange mottagarens adress",
+   "St\303\244ng av automatisk anslutning till %s",
+   "Automatisk anslutning till %s vid \303\266ppning",
+   "V\303\244lj eller knacka p\303\245 f\303\266r att st\303\244nga QR-koden.",
+   "Fj\303\244rranslutning RetroPad godk\303\244nd av %s",
+   "Anv\303\244nd nuvarande spellayout",
+   "Inaktivera spelare%u ( UDP %u)",
+   "Aktivera spelare %u (UDP %u)",
+   "Hitta i n\303\244rheten mottagare",
+   "Gl\303\266m senaste adresser",
+   "Ange en IPv4-adress med en valfri port, till exempel 192.168.1.20:55400.",
+   "Styrenhetslayout",
+   "Inget svar fr\303\245n %s. Skickar fortfarande indata.",
+   "Fj\303\244rrretropat",
+   "Mottagarens namn (Delat p\303\245 LAN )",
+   "Anv\303\244nd upp till 27 bokst\303\244ver (A-Z), siffror, mellanslag, punkter, understreck elle"
+   "r bindestreck.",
+   "Spelare%u p\303\245 %s",
+   "Inga mottagare hittades. Aktivera en spelare p\303\245 den mottagande enheten eller ange dess ad"
+   "ress.",
+   "Anslut en fj\303\244rrkontroll",
+   "\303\205teranslut till %s",
+   "Sl\303\244pp f\303\266r att \303\245terv\303\244nda till menyn Remote RetroPad.",
+   "Skanna mottagarens QR- kod",
+   "Letar efter mottagare p\303\245 det h\303\244r n\303\244tverket...",
+   "Skickar indata till %s. Mottagare obekr\303\244ftad.",
+   "Spelare %u: %s",
+   "Testa handkontroll (spelare 1)",
+   "Aktivera bara spelare p\303\245 ett p\303\245litligt n\303\244tverk. Alla som kan n\303\245 UDP "
+   "-porten kan skicka indata.",
    "Flyttbar lagring",
    "Tog bort skiva fr\303\245n sl\303\244de.",
    "Tar bort tempor\303\244r inneh\303\245llsfil",
@@ -12009,6 +12979,11 @@ static const struct
    "Sparade sparl\303\244ge p\303\245 plats: #%d.",
    "Sparade tillst\303\245nd till plats: Auto.",
    "Sparades till",
+   "Sparfiler och speltillst\303\245nd kan inte lagras p\303\245 SMB-utdelningen under det h\303\244"
+   "r inneh\303\245llets namn. Byt namn p\303\245 inneh\303\245llsfilen.",
+   "%s forts\303\244tter fr\303\245n de framsteg som inte kunde sparas f\303\266rra g\303\245ngen.",
+   "%s har \303\244ndrats sedan dess. De framsteg som inte kunde sparas finns kvar i %s.",
+   "Det gick inte att spara %s. Dina framsteg finns i %s.",
    "Sparar RAM-typ",
    "Sparar tillst\303\245nd",
    "S\303\266ker igenom",
@@ -12025,6 +13000,10 @@ static const struct
    "SMB-resursen hittades inte eller \303\245tkomst nekades",
    "resursen skiljer sig fr\303\245n SMB-resursinst\303\244llningen",
    "Sk\303\244rmdump sparad",
+   "Sk\303\244rmar byttes",
+   "Inga anv\303\244ndbara layouter markeras i n\303\244sta layout Inkluderar",
+   "Varje sk\303\244rm visar en sk\303\244rm",
+   "Endast en sk\303\244rm visas",
    "Verkst\303\244ller: Standard",
    "Verkst\303\244ller: %dx%d - %s\nSTART f\303\266r att starta om",
    "Verkst\303\244ller: %dx%d\nSTART f\303\266r att starta om",
@@ -12038,6 +13017,7 @@ static const struct
    "Skickar kommando",
    "Sessionen avslutades: konsol %u startade inte.",
    "Sessionen avvisades: uppdatera %s (den har unika GNU-symboler).",
+   "Sessionen st\303\244ngd: %s drar med en grafik API som sessioner inte st\303\266der.",
    "S\303\266kv\303\244gen till sessionens ROM-fil \303\244r ogiltig eller saknas.",
    "Konsolerna \303\244r l\303\244nkade: sparl\303\244gen och spolning bak\303\245t \303\244r inakti"
    "verade.",
@@ -12065,8 +13045,44 @@ static const struct
    "SRAM kommer inte att sparas.",
    "Startar uppspelning av film.",
    "Startar filminspelning till",
+   "Den delade resursen svarar inte. Tillst\303\245ndet beh\303\245lls p\303\245 den h\303\244r enhe"
+   "ten tills vidare.",
    "Tillst\303\245ndsstorlek",
+   "Swapsk\303\244rmar anv\303\244nds inte med headset",
+   "Swapsk\303\244rmar anv\303\244nds inte i lokala multiplayer",
    "Tar sk\303\244rmdump.",
+   "%u av %u filer \303\266verf\303\266rda",
+   "Rensa filklippbordet",
+   "Rensa markering",
+   "Kunde inte kopiera s\303\266kv\303\244g",
+   "Kopiera fil",
+   "Kopiera s\303\266kv\303\244g",
+   "Kopiera markerad",
+   "Kopiera markerade filnamn",
+   "Kopiera markerade s\303\266kv\303\244gar",
+   "Klipp ut fil",
+   "Klipp ut markerade",
+   "Markerade filnamn kopierade",
+   "Fil kopierad",
+   "En fil eller katalog med det namnet finns redan.",
+   "Fil flyttad",
+   "Invertera markering",
+   "Flytta h\303\244r",
+   "Flytta in i korg",
+   "Kunde inte hitta en matchande fil eller katalog f\303\266r klippbordets s\303\266kv\303\244g",
+   "Klistra in fil h\303\244r",
+   "Klistra in i korg",
+   "Klistra in s\303\266kv\303\244g",
+   "Markerade s\303\266kv\303\244gar kopierade",
+   "S\303\266kv\303\244g kopierad",
+   "V\303\244lj Klistra in fil H\303\244r i m\303\245lkatalogen.",
+   "Fil vald. V\303\244lj Klistra in fil H\303\244r i m\303\245lkatalogen.",
+   "Arkiv markerat. V\303\244lj Flytta h\303\244r i m\303\245lkatalogen.",
+   "V\303\244lj Flytta h\303\244r i m\303\245lmappen.",
+   "%u markerade",
+   "V\303\244lj alla filer",
+   "V\303\244lj fr\303\245n klippbordet",
+   "Kunde inte \303\266verf\303\266ra fil. K\303\244llan l\303\244mnades p\303\245 plats.",
    "Verifiering av TLS-certifikat \303\244r inaktiverad. S\303\244kra anslutningar kontrolleras inte"
    " och kan avlyssnas.",
    "S\303\244ker anslutning nekades: serverns certifikat kunde inte verifieras. Se loggen eller inst"
@@ -12101,6 +13117,7 @@ static const struct
    "\303\244nda r\303\245data. Det kommer troligen inte att fungera korrekt...",
    "Misslyckades med att st\303\244nga virtuell skivsl\303\244de.",
    "Misslyckades med att mata ut virtuell skivsl\303\244de.",
+   "Parametrar f\303\266r volymkomponenter",
    "Synkronisera till inneh\303\245llets exakta bildfrekvens inaktiverat.",
    "Synkronisera till inneh\303\245llets exakta bildfrekvens aktiverat.",
    "Den anpassade Vulkan-drivrutinen kraschade tidigare och \303\244r avst\303\244ngd f\303\266r den"
@@ -12133,6 +13150,14 @@ static const struct
    "Headsetets k\303\266rmilj\303\266 kan inte anv\303\244nda den egna Vulkan-drivrutinen. Systemdri"
    "vrutinen anv\303\244nds.",
    "V\303\244ntar p\303\245 klient...",
+   "I mitten",
+   "Filnamnsf\303\244rg",
+   "F\303\266rloppsf\303\244rg",
+   "Avrundning",
+   "Po\303\244ngf\303\244rg",
+   "Systemf\303\244rg",
+   "Titelf\303\244rg",
+   "F\303\244rg p\303\245 prestationsnamn",
 #ifdef HAVE_LAKKA
    "Ansluter till Wi-Fi '%s'",
    "Kopplar fr\303\245n Wi-Fi '%s'",
@@ -12145,7 +13170,7 @@ static const struct
  * compiler that pads this struct fails here instead of
  * misindexing at runtime. */
 typedef char msg_hash_sv_blob_check[
-      (sizeof(msg_hash_sv_blob) == (257713u
+      (sizeof(msg_hash_sv_blob) == (274446u
 #ifdef ANDROID
        + 361u
 #endif
@@ -12813,6 +13838,7 @@ static const msg_hash_id_t msg_hash_sv_ids[] =
    (msg_hash_id_t)MENU_ENUM_LABEL_HELP_CORE_LIST,
    (msg_hash_id_t)MENU_ENUM_LABEL_HELP_DISK_IMAGE_APPEND,
    (msg_hash_id_t)MENU_ENUM_LABEL_HELP_DUMMY_ON_CORE_SHUTDOWN,
+   (msg_hash_id_t)MENU_ENUM_LABEL_HELP_ENABLE_HOTKEY,
    (msg_hash_id_t)MENU_ENUM_LABEL_HELP_FASTFORWARD_RATIO,
    (msg_hash_id_t)MENU_ENUM_LABEL_HELP_FILE_BROWSER_CHEAT,
    (msg_hash_id_t)MENU_ENUM_LABEL_HELP_FILE_BROWSER_COMPRESSED_ARCHIVE,
@@ -13244,6 +14270,8 @@ static const msg_hash_id_t msg_hash_sv_ids[] =
    (msg_hash_id_t)MENU_ENUM_LABEL_VALUE_CLOUD_SYNC_SYNC_MODE_AUTOMATIC,
    (msg_hash_id_t)MENU_ENUM_LABEL_VALUE_CLOUD_SYNC_SYNC_MODE_MANUAL,
    (msg_hash_id_t)MENU_ENUM_LABEL_VALUE_CLOUD_SYNC_SYNC_NOW,
+   (msg_hash_id_t)MENU_ENUM_LABEL_VALUE_CLOUD_SYNC_SYNC_SAVE_FILES,
+   (msg_hash_id_t)MENU_ENUM_LABEL_VALUE_CLOUD_SYNC_SYNC_SAVE_STATES,
    (msg_hash_id_t)MENU_ENUM_LABEL_VALUE_CLOUD_SYNC_SYNC_SYSTEM,
    (msg_hash_id_t)MENU_ENUM_LABEL_VALUE_CLOUD_SYNC_SYNC_THUMBS,
    (msg_hash_id_t)MENU_ENUM_LABEL_VALUE_CLOUD_SYNC_URL,
@@ -13278,6 +14306,7 @@ static const msg_hash_id_t msg_hash_sv_ids[] =
    (msg_hash_id_t)MENU_ENUM_LABEL_VALUE_CONTENT_INFO_LAST_PLAYED,
    (msg_hash_id_t)MENU_ENUM_LABEL_VALUE_CONTENT_INFO_PATH,
    (msg_hash_id_t)MENU_ENUM_LABEL_VALUE_CONTENT_INFO_RUNTIME,
+   MSG_HASH_ALIAS(MENU_ENUM_LABEL_VALUE_OZONE_GRID_PLAYTIME),
    (msg_hash_id_t)MENU_ENUM_LABEL_VALUE_CONTENT_MUSIC_HISTORY_DIRECTORY,
    (msg_hash_id_t)MENU_ENUM_LABEL_VALUE_CONTENT_RUNTIME_LOG,
    (msg_hash_id_t)MENU_ENUM_LABEL_VALUE_CONTENT_RUNTIME_LOG_AGGREGATE,
@@ -13310,6 +14339,8 @@ static const msg_hash_id_t msg_hash_sv_ids[] =
    (msg_hash_id_t)MENU_ENUM_LABEL_VALUE_CORE_CREATE_BACKUP,
    (msg_hash_id_t)MENU_ENUM_LABEL_VALUE_CORE_DELETE,
    (msg_hash_id_t)MENU_ENUM_LABEL_VALUE_CORE_DELETE_BACKUP_LIST,
+   (msg_hash_id_t)MENU_ENUM_LABEL_VALUE_CORE_DOWNLOAD_ALL,
+   (msg_hash_id_t)MENU_ENUM_LABEL_VALUE_CORE_DOWNLOAD_OTHER,
    (msg_hash_id_t)MENU_ENUM_LABEL_VALUE_CORE_ENABLE,
    (msg_hash_id_t)MENU_ENUM_LABEL_VALUE_CORE_FIRMWARE_NOTIFICATION_ENABLE,
 #ifdef HAVE_GAME_AI
@@ -13362,6 +14393,7 @@ static const msg_hash_id_t msg_hash_sv_ids[] =
 #endif
    (msg_hash_id_t)MENU_ENUM_LABEL_VALUE_CORE_OPTIONS,
    MSG_HASH_ALIAS(MENU_ENUM_LABEL_VALUE_QT_CORE_OPTIONS),
+   MSG_HASH_ALIAS(MSG_PROFILE_QR_OPTIONS),
    (msg_hash_id_t)MENU_ENUM_LABEL_VALUE_CORE_OPTIONS_FLUSH,
    (msg_hash_id_t)MENU_ENUM_LABEL_VALUE_CORE_OPTIONS_RESET,
    (msg_hash_id_t)MENU_ENUM_LABEL_VALUE_CORE_OPTION_CATEGORY_ENABLE,
@@ -13385,6 +14417,7 @@ static const msg_hash_id_t msg_hash_sv_ids[] =
    (msg_hash_id_t)MENU_ENUM_LABEL_VALUE_CORE_UPDATER_AUTO_BACKUP_HISTORY_SIZE,
    (msg_hash_id_t)MENU_ENUM_LABEL_VALUE_CORE_UPDATER_AUTO_EXTRACT_ARCHIVE,
    (msg_hash_id_t)MENU_ENUM_LABEL_VALUE_CORE_UPDATER_BUILDBOT_URL,
+   (msg_hash_id_t)MENU_ENUM_LABEL_VALUE_CORE_UPDATER_CATEGORIES,
    (msg_hash_id_t)MENU_ENUM_LABEL_VALUE_CORE_UPDATER_LIST,
    (msg_hash_id_t)MENU_ENUM_LABEL_VALUE_CORE_UPDATER_SETTINGS,
    (msg_hash_id_t)MENU_ENUM_LABEL_VALUE_CORE_UPDATER_SHOW_EXPERIMENTAL_CORES,
@@ -13528,6 +14561,7 @@ static const msg_hash_id_t msg_hash_sv_ids[] =
    MSG_HASH_ALIAS(MENU_ENUM_LABEL_VALUE_VIDEO_DLSS_NR_PRESET_DEFAULT),
    MSG_HASH_ALIAS(MENU_ENUM_LABEL_VALUE_VIDEO_DLSS_NR_STYLE_DEFAULT),
    MSG_HASH_ALIAS(MENU_ENUM_LABEL_VALUE_VIDEO_HDR_DISPLAY_DEFAULT),
+   MSG_HASH_ALIAS(MENU_ENUM_LABEL_VALUE_VIDEO_LAYOUT_DISPLAY_DEFAULT),
    MSG_HASH_ALIAS(MENU_ENUM_LABEL_VALUE_VIDEO_TEMPORAL_UPSCALER_PRESET_DEFAULT),
    MSG_HASH_ALIAS(MSG_MEDIA_LAYOUT_DEFAULT),
    (msg_hash_id_t)MENU_ENUM_LABEL_VALUE_DOWNLOAD_CORE,
@@ -13687,6 +14721,7 @@ static const msg_hash_id_t msg_hash_sv_ids[] =
    MSG_HASH_ALIAS(MENU_ENUM_LABEL_VALUE_ON),
    MSG_HASH_ALIAS(MSG_PIX16_ON),
    (msg_hash_id_t)MENU_ENUM_LABEL_VALUE_INPUT_AUTO_MOUSE_GRAB,
+   (msg_hash_id_t)MENU_ENUM_LABEL_VALUE_INPUT_BEHAVIOR_SETTINGS,
    (msg_hash_id_t)MENU_ENUM_LABEL_VALUE_INPUT_BIND_ALL,
    (msg_hash_id_t)MENU_ENUM_LABEL_VALUE_INPUT_BIND_DEFAULT_ALL,
    (msg_hash_id_t)MENU_ENUM_LABEL_VALUE_INPUT_BIND_HOLD,
@@ -13765,6 +14800,7 @@ static const msg_hash_id_t msg_hash_sv_ids[] =
    (msg_hash_id_t)MENU_ENUM_LABEL_VALUE_INPUT_LIGHTGUN_SELECT,
    (msg_hash_id_t)MENU_ENUM_LABEL_VALUE_INPUT_LIGHTGUN_START,
    (msg_hash_id_t)MENU_ENUM_LABEL_VALUE_INPUT_LIGHTGUN_TRIGGER,
+   (msg_hash_id_t)MENU_ENUM_LABEL_VALUE_INPUT_MAPPING_SETTINGS,
    (msg_hash_id_t)MENU_ENUM_LABEL_VALUE_INPUT_MAX_USERS,
    (msg_hash_id_t)MENU_ENUM_LABEL_VALUE_INPUT_MENU_ENUM_TOGGLE_GAMEPAD_COMBO,
    (msg_hash_id_t)MENU_ENUM_LABEL_VALUE_INPUT_MENU_SETTINGS,
@@ -13831,6 +14867,8 @@ static const msg_hash_id_t msg_hash_sv_ids[] =
    (msg_hash_id_t)MENU_ENUM_LABEL_VALUE_INPUT_META_STATE_SLOT_PLUS,
    (msg_hash_id_t)MENU_ENUM_LABEL_VALUE_INPUT_META_STATISTICS_TOGGLE,
    (msg_hash_id_t)MENU_ENUM_LABEL_VALUE_INPUT_META_STREAMING_TOGGLE,
+   (msg_hash_id_t)MENU_ENUM_LABEL_VALUE_INPUT_META_SWAP_SCREENS,
+   MSG_HASH_ALIAS(MENU_ENUM_LABEL_VALUE_VIDEO_SCREEN_SWAP),
    (msg_hash_id_t)MENU_ENUM_LABEL_VALUE_INPUT_META_TURBO_FIRE_TOGGLE,
    (msg_hash_id_t)MENU_ENUM_LABEL_VALUE_INPUT_META_UI_COMPANION_TOGGLE,
    (msg_hash_id_t)MENU_ENUM_LABEL_VALUE_INPUT_META_VIDEO_FILTER_TOGGLE,
@@ -13856,6 +14894,7 @@ static const msg_hash_id_t msg_hash_sv_ids[] =
    (msg_hash_id_t)MENU_ENUM_LABEL_VALUE_INPUT_OSK_OVERLAY_AUTO_SCALE,
    (msg_hash_id_t)MENU_ENUM_LABEL_VALUE_INPUT_OVERLAY_ABXY_DIAGONAL_SENSITIVITY,
    (msg_hash_id_t)MENU_ENUM_LABEL_VALUE_INPUT_OVERLAY_ABXY_METHOD,
+   (msg_hash_id_t)MENU_ENUM_LABEL_VALUE_INPUT_OVERLAY_ALLOW_ANIMATED_IMAGES,
    (msg_hash_id_t)MENU_ENUM_LABEL_VALUE_INPUT_OVERLAY_ANALOG_RECENTER_ZONE,
    (msg_hash_id_t)MENU_ENUM_LABEL_VALUE_INPUT_OVERLAY_AUTO_ROTATE,
    (msg_hash_id_t)MENU_ENUM_LABEL_VALUE_INPUT_OVERLAY_AUTO_SCALE,
@@ -13888,12 +14927,17 @@ static const msg_hash_id_t msg_hash_sv_ids[] =
    (msg_hash_id_t)MENU_ENUM_LABEL_VALUE_INPUT_OVERLAY_SHOW_MOUSE_CURSOR,
    (msg_hash_id_t)MENU_ENUM_LABEL_VALUE_INPUT_OVERLAY_TOUCH_SCREEN,
    (msg_hash_id_t)MENU_ENUM_LABEL_VALUE_INPUT_PAD_PRESSED,
+   (msg_hash_id_t)MENU_ENUM_LABEL_VALUE_INPUT_PERIPHERAL_SETTINGS,
    (msg_hash_id_t)MENU_ENUM_LABEL_VALUE_INPUT_PLAYS_AS_ADD,
    (msg_hash_id_t)MENU_ENUM_LABEL_VALUE_INPUT_PLAYS_AS_ADD_ITEM,
    (msg_hash_id_t)MENU_ENUM_LABEL_VALUE_INPUT_PLAYS_AS_BINDS,
    (msg_hash_id_t)MENU_ENUM_LABEL_VALUE_INPUT_POLL_TYPE_BEHAVIOR,
    (msg_hash_id_t)MENU_ENUM_LABEL_VALUE_INPUT_POLL_TYPE_BEHAVIOR_EARLY,
    (msg_hash_id_t)MENU_ENUM_LABEL_VALUE_INPUT_POLL_TYPE_BEHAVIOR_LATE,
+   (msg_hash_id_t)MENU_ENUM_LABEL_VALUE_INPUT_PORT_ANALOG,
+   (msg_hash_id_t)MENU_ENUM_LABEL_VALUE_INPUT_PORT_OPTIONS,
+   (msg_hash_id_t)MENU_ENUM_LABEL_VALUE_INPUT_PORT_PERIPHERALS,
+   (msg_hash_id_t)MENU_ENUM_LABEL_VALUE_INPUT_PORT_SETUP_SETTINGS,
    (msg_hash_id_t)MENU_ENUM_LABEL_VALUE_INPUT_PREFER_FRONT_TOUCH,
    (msg_hash_id_t)MENU_ENUM_LABEL_VALUE_INPUT_QUIT_GAMEPAD_COMBO,
    (msg_hash_id_t)MENU_ENUM_LABEL_VALUE_INPUT_REMAPPING_DIRECTORY,
@@ -14032,6 +15076,8 @@ static const msg_hash_id_t msg_hash_sv_ids[] =
    (msg_hash_id_t)MENU_ENUM_LABEL_VALUE_MANUAL_CONTENT_SCAN_VALIDATE_ENTRIES,
    (msg_hash_id_t)MENU_ENUM_LABEL_VALUE_MAPPING_SETTINGS,
    (msg_hash_id_t)MENU_ENUM_LABEL_VALUE_MATERIALUI_AUTO_ROTATE_NAV_BAR,
+   (msg_hash_id_t)MENU_ENUM_LABEL_VALUE_MATERIALUI_CUSTOM_ICONS,
+   (msg_hash_id_t)MENU_ENUM_LABEL_VALUE_MATERIALUI_CUTIE_HIGHLIGHT,
    (msg_hash_id_t)MENU_ENUM_LABEL_VALUE_MATERIALUI_DUAL_THUMBNAIL_LIST_VIEW_ENABLE,
    (msg_hash_id_t)MENU_ENUM_LABEL_VALUE_MATERIALUI_ICONS_ENABLE,
    MSG_HASH_ALIAS(MENU_ENUM_LABEL_VALUE_QT_VIEW_TYPE_ICONS),
@@ -14100,7 +15146,10 @@ static const msg_hash_id_t msg_hash_sv_ids[] =
    (msg_hash_id_t)MENU_ENUM_LABEL_VALUE_MEDIA_NEXT_CHAPTER,
    (msg_hash_id_t)MENU_ENUM_LABEL_VALUE_MEDIA_NEXT_PAGE,
    (msg_hash_id_t)MENU_ENUM_LABEL_VALUE_MEDIA_PLAYER_CONTINUOUS,
+   (msg_hash_id_t)MENU_ENUM_LABEL_VALUE_MEDIA_PLAYER_CONTROLS_SCALE,
+   MSG_HASH_ALIAS(MSG_MEDIA_CONTROL_SIZE),
    (msg_hash_id_t)MENU_ENUM_LABEL_VALUE_MEDIA_PLAYER_CONTROLS_TIMEOUT,
+   (msg_hash_id_t)MENU_ENUM_LABEL_VALUE_MEDIA_PLAYER_CONTROLS_TOP,
    (msg_hash_id_t)MENU_ENUM_LABEL_VALUE_MEDIA_PLAYER_CRT_SWITCH,
    (msg_hash_id_t)MENU_ENUM_LABEL_VALUE_MEDIA_PLAYER_REFRESH_RATE,
    (msg_hash_id_t)MENU_ENUM_LABEL_VALUE_MEDIA_PLAYER_SEEK_SECONDS,
@@ -14163,6 +15212,7 @@ static const msg_hash_id_t msg_hash_sv_ids[] =
    MSG_HASH_ALIAS(MENU_ENUM_LABEL_VALUE_PLAYLIST_INLINE_CORE_DISPLAY_NEVER),
    (msg_hash_id_t)MENU_ENUM_LABEL_VALUE_MENU_FILE_BROWSER_FOLDER_PREVIEWS,
    (msg_hash_id_t)MENU_ENUM_LABEL_VALUE_MENU_FILE_BROWSER_LIST_AUTOPLAY,
+   (msg_hash_id_t)MENU_ENUM_LABEL_VALUE_MENU_FILE_BROWSER_REMOTE_VIDEO,
    (msg_hash_id_t)MENU_ENUM_LABEL_VALUE_MENU_FILE_BROWSER_SETTINGS,
    MSG_HASH_ALIAS(MENU_ENUM_LABEL_VALUE_QT_TAB_FILE_BROWSER),
    (msg_hash_id_t)MENU_ENUM_LABEL_VALUE_MENU_FILE_BROWSER_SORT,
@@ -14184,6 +15234,7 @@ static const msg_hash_id_t msg_hash_sv_ids[] =
    MSG_HASH_ALIAS(MENU_ENUM_LABEL_VALUE_VIDEO_HDR_DISPLAY_PAPER_WHITE_NITS),
    MSG_HASH_ALIAS(MENU_ENUM_LABEL_VALUE_VIDEO_HDR_PAPER_WHITE_NITS),
    (msg_hash_id_t)MENU_ENUM_LABEL_VALUE_MENU_HORIZONTAL_ANIMATION,
+   (msg_hash_id_t)MENU_ENUM_LABEL_VALUE_MENU_ICON_RESOLUTION,
    (msg_hash_id_t)MENU_ENUM_LABEL_VALUE_MENU_INPUT_SWAP_OK_CANCEL,
    (msg_hash_id_t)MENU_ENUM_LABEL_VALUE_MENU_INPUT_SWAP_SCROLL,
    (msg_hash_id_t)MENU_ENUM_LABEL_VALUE_MENU_INSERT_DISK_RESUME,
@@ -14192,11 +15243,10 @@ static const msg_hash_id_t msg_hash_sv_ids[] =
    (msg_hash_id_t)MENU_ENUM_LABEL_VALUE_MENU_PIX16_BACKGROUND,
    (msg_hash_id_t)MENU_ENUM_LABEL_VALUE_MENU_PIX16_BOOT_SCREEN,
    (msg_hash_id_t)MENU_ENUM_LABEL_VALUE_MENU_PIX16_BUTTON_STYLE,
+   (msg_hash_id_t)MENU_ENUM_LABEL_VALUE_MENU_PIX16_LAYOUT,
    (msg_hash_id_t)MENU_ENUM_LABEL_VALUE_MENU_PIX16_REDUCED_MOTION,
-   (msg_hash_id_t)MENU_ENUM_LABEL_VALUE_MENU_PIX16_SCREEN_ASKED,
    (msg_hash_id_t)MENU_ENUM_LABEL_VALUE_MENU_PIX16_START_SCREEN,
    (msg_hash_id_t)MENU_ENUM_LABEL_VALUE_MENU_PIX16_TRANSITION,
-   (msg_hash_id_t)MENU_ENUM_LABEL_VALUE_MENU_PIX16_WIDESCREEN,
    (msg_hash_id_t)MENU_ENUM_LABEL_VALUE_MENU_REMEMBER_SELECTION,
    (msg_hash_id_t)MENU_ENUM_LABEL_VALUE_MENU_REMEMBER_SELECTION_MAIN,
    (msg_hash_id_t)MENU_ENUM_LABEL_VALUE_MENU_REMEMBER_SELECTION_PLAYLISTS,
@@ -14419,6 +15469,9 @@ static const msg_hash_id_t msg_hash_sv_ids[] =
 #ifdef _3DS
    (msg_hash_id_t)MENU_ENUM_LABEL_VALUE_NEW3DS_SPEEDUP_ENABLE,
 #endif
+   (msg_hash_id_t)MENU_ENUM_LABEL_VALUE_NFC_HARDWARE_READER,
+   (msg_hash_id_t)MENU_ENUM_LABEL_VALUE_NFC_TAG,
+   (msg_hash_id_t)MENU_ENUM_LABEL_VALUE_NFC_TAG_DIRECTORY,
 #ifdef HAVE_NFSCLIENT
    (msg_hash_id_t)MENU_ENUM_LABEL_VALUE_NFS_CLIENT_BROWSE,
    (msg_hash_id_t)MENU_ENUM_LABEL_VALUE_NFS_CLIENT_EXPORT,
@@ -14516,9 +15569,11 @@ static const msg_hash_id_t msg_hash_sv_ids[] =
    MSG_HASH_ALIAS(MENU_ENUM_LABEL_VALUE_VIDEO_OPENXR_TOUCH_HANDS_BOTH),
    MSG_HASH_ALIAS(MENU_ENUM_LABEL_VALUE_VIDEO_WINDOW_BOTH),
    (msg_hash_id_t)MENU_ENUM_LABEL_VALUE_OVERLAY_CONTACT_METHOD_VECTOR,
+   (msg_hash_id_t)MENU_ENUM_LABEL_VALUE_OVERLAY_EDITOR,
    (msg_hash_id_t)MENU_ENUM_LABEL_VALUE_OVERLAY_LIGHTGUN_SETTINGS,
    (msg_hash_id_t)MENU_ENUM_LABEL_VALUE_OVERLAY_MOUSE_SETTINGS,
    (msg_hash_id_t)MENU_ENUM_LABEL_VALUE_OVERLAY_OPACITY,
+   (msg_hash_id_t)MENU_ENUM_LABEL_VALUE_OVERLAY_PARAMETERS,
    (msg_hash_id_t)MENU_ENUM_LABEL_VALUE_OVERLAY_PRESET,
    (msg_hash_id_t)MENU_ENUM_LABEL_VALUE_OVERLAY_SCALE_LANDSCAPE,
    (msg_hash_id_t)MENU_ENUM_LABEL_VALUE_OVERLAY_SCALE_PORTRAIT,
@@ -14534,11 +15589,24 @@ static const msg_hash_id_t msg_hash_sv_ids[] =
    (msg_hash_id_t)MENU_ENUM_LABEL_VALUE_OVERRIDE_FILE_LOAD,
    (msg_hash_id_t)MENU_ENUM_LABEL_VALUE_OVERRIDE_FILE_SAVE_AS,
    (msg_hash_id_t)MENU_ENUM_LABEL_VALUE_OVERRIDE_UNLOAD,
+   (msg_hash_id_t)MENU_ENUM_LABEL_VALUE_OZONE_ADVANCED_EDIT,
+   (msg_hash_id_t)MENU_ENUM_LABEL_VALUE_OZONE_ALL_GAMES,
+   (msg_hash_id_t)MENU_ENUM_LABEL_VALUE_OZONE_BUTTON_SHAPE,
+   (msg_hash_id_t)MENU_ENUM_LABEL_VALUE_OZONE_CLASSIC_HINT,
+   (msg_hash_id_t)MENU_ENUM_LABEL_VALUE_OZONE_CLASSIC_ICON_SIZE,
+   MSG_HASH_ALIAS(MENU_ENUM_LABEL_VALUE_OZONE_GRID_ICON_SIZE),
+   (msg_hash_id_t)MENU_ENUM_LABEL_VALUE_OZONE_CLASSIC_MENU,
+   (msg_hash_id_t)MENU_ENUM_LABEL_VALUE_OZONE_CLASSIC_ROW_HEIGHT,
+   MSG_HASH_ALIAS(MENU_ENUM_LABEL_VALUE_OZONE_GRID_ROW_HEIGHT),
    (msg_hash_id_t)MENU_ENUM_LABEL_VALUE_OZONE_COLLAPSE_SIDEBAR,
    (msg_hash_id_t)MENU_ENUM_LABEL_VALUE_OZONE_COLOR_THEME_BASIC_BLACK,
    (msg_hash_id_t)MENU_ENUM_LABEL_VALUE_OZONE_COLOR_THEME_BASIC_WHITE,
    (msg_hash_id_t)MENU_ENUM_LABEL_VALUE_OZONE_COLOR_THEME_SOLARIZED_LIGHT,
    MSG_HASH_ALIAS(MENU_ENUM_LABEL_VALUE_RGUI_MENU_COLOR_THEME_SOLARIZED_LIGHT),
+   (msg_hash_id_t)MENU_ENUM_LABEL_VALUE_OZONE_CUSTOM_ICONS,
+   (msg_hash_id_t)MENU_ENUM_LABEL_VALUE_OZONE_EDIT_CLASSIC,
+   (msg_hash_id_t)MENU_ENUM_LABEL_VALUE_OZONE_EDIT_HINT,
+   (msg_hash_id_t)MENU_ENUM_LABEL_VALUE_OZONE_EDIT_HOME,
    (msg_hash_id_t)MENU_ENUM_LABEL_VALUE_OZONE_FONT,
    MSG_HASH_ALIAS(MENU_ENUM_LABEL_VALUE_XMB_FONT),
    (msg_hash_id_t)MENU_ENUM_LABEL_VALUE_OZONE_FONT_SCALE,
@@ -14551,17 +15619,34 @@ static const msg_hash_id_t msg_hash_sv_ids[] =
    (msg_hash_id_t)MENU_ENUM_LABEL_VALUE_OZONE_FONT_SCALE_FACTOR_TITLE,
    (msg_hash_id_t)MENU_ENUM_LABEL_VALUE_OZONE_FONT_SCALE_GLOBAL,
    (msg_hash_id_t)MENU_ENUM_LABEL_VALUE_OZONE_FONT_SCALE_SEPARATE,
+   (msg_hash_id_t)MENU_ENUM_LABEL_VALUE_OZONE_GRID_MOST_PLAYED,
+   (msg_hash_id_t)MENU_ENUM_LABEL_VALUE_OZONE_GRID_RECENT,
+   (msg_hash_id_t)MENU_ENUM_LABEL_VALUE_OZONE_GRID_SIDEBAR_WIDTH,
+   (msg_hash_id_t)MENU_ENUM_LABEL_VALUE_OZONE_GRID_SLIDER,
+   (msg_hash_id_t)MENU_ENUM_LABEL_VALUE_OZONE_GRID_SPACING,
+   (msg_hash_id_t)MENU_ENUM_LABEL_VALUE_OZONE_GRID_TILE_SIZE,
    (msg_hash_id_t)MENU_ENUM_LABEL_VALUE_OZONE_HEADER_ICON,
    (msg_hash_id_t)MENU_ENUM_LABEL_VALUE_OZONE_HEADER_ICON_DYNAMIC,
    (msg_hash_id_t)MENU_ENUM_LABEL_VALUE_OZONE_HEADER_ICON_FIXED,
    (msg_hash_id_t)MENU_ENUM_LABEL_VALUE_OZONE_HEADER_SEPARATOR,
    (msg_hash_id_t)MENU_ENUM_LABEL_VALUE_OZONE_HEADER_SEPARATOR_MAXIMUM,
+   (msg_hash_id_t)MENU_ENUM_LABEL_VALUE_OZONE_HOME_THUMBNAIL_SIZE,
+   (msg_hash_id_t)MENU_ENUM_LABEL_VALUE_OZONE_IMAGE_BUTTON,
+   (msg_hash_id_t)MENU_ENUM_LABEL_VALUE_OZONE_IMAGE_FOOTER,
+   (msg_hash_id_t)MENU_ENUM_LABEL_VALUE_OZONE_IMAGE_HEADER,
    (msg_hash_id_t)MENU_ENUM_LABEL_VALUE_OZONE_LAYOUT_CLASSIC,
    MSG_HASH_ALIAS(MENU_ENUM_LABEL_VALUE_TURBO_MODE_CLASSIC),
+   (msg_hash_id_t)MENU_ENUM_LABEL_VALUE_OZONE_LAYOUT_HOME,
+   (msg_hash_id_t)MENU_ENUM_LABEL_VALUE_OZONE_MAIN_MENU_LAYOUT,
+   (msg_hash_id_t)MENU_ENUM_LABEL_VALUE_OZONE_MOVE_HINT,
    (msg_hash_id_t)MENU_ENUM_LABEL_VALUE_OZONE_PADDING_FACTOR,
    (msg_hash_id_t)MENU_ENUM_LABEL_VALUE_OZONE_PLAYLIST_COVER_LIST,
    (msg_hash_id_t)MENU_ENUM_LABEL_VALUE_OZONE_REDUCE_MOTION,
    (msg_hash_id_t)MENU_ENUM_LABEL_VALUE_OZONE_SCROLL_CONTENT_METADATA,
+   (msg_hash_id_t)MENU_ENUM_LABEL_VALUE_OZONE_SHAPE_CIRCLE,
+   (msg_hash_id_t)MENU_ENUM_LABEL_VALUE_OZONE_SHAPE_ROUNDED,
+   (msg_hash_id_t)MENU_ENUM_LABEL_VALUE_OZONE_SHAPE_SQUARE,
+   (msg_hash_id_t)MENU_ENUM_LABEL_VALUE_OZONE_SHOW_MORE,
    (msg_hash_id_t)MENU_ENUM_LABEL_VALUE_OZONE_SHOW_SIDEBAR,
    (msg_hash_id_t)MENU_ENUM_LABEL_VALUE_OZONE_SORT_AFTER_TRUNCATE_PLAYLIST_NAME,
    (msg_hash_id_t)MENU_ENUM_LABEL_VALUE_OZONE_TRUNCATE_PLAYLIST_NAME,
@@ -14573,7 +15658,19 @@ static const msg_hash_id_t msg_hash_sv_ids[] =
    (msg_hash_id_t)MENU_ENUM_LABEL_VALUE_PERFCNT_ENABLE,
    (msg_hash_id_t)MENU_ENUM_LABEL_VALUE_PERFORMANCE_SETTINGS,
    MSG_HASH_ALIAS(MENU_ENUM_LABEL_VALUE_VIDEO_TEMPORAL_UPSCALER_QUALITY_PERFORMANCE),
+   (msg_hash_id_t)MENU_ENUM_LABEL_VALUE_PICKER_APPLY,
+   (msg_hash_id_t)MENU_ENUM_LABEL_VALUE_PICKER_BACKGROUND,
+   (msg_hash_id_t)MENU_ENUM_LABEL_VALUE_PICKER_BOTTOM_FONT,
+   (msg_hash_id_t)MENU_ENUM_LABEL_VALUE_PICKER_COPIED,
+   (msg_hash_id_t)MENU_ENUM_LABEL_VALUE_PICKER_COPY,
+   (msg_hash_id_t)MENU_ENUM_LABEL_VALUE_PICKER_COPY_FAILED,
+   (msg_hash_id_t)MENU_ENUM_LABEL_VALUE_PICKER_FONT,
+   (msg_hash_id_t)MENU_ENUM_LABEL_VALUE_PICKER_HEX,
+   (msg_hash_id_t)MENU_ENUM_LABEL_VALUE_PICKER_INVALID,
+   (msg_hash_id_t)MENU_ENUM_LABEL_VALUE_PICKER_NOTIFICATION,
    (msg_hash_id_t)MENU_ENUM_LABEL_VALUE_PICKER_PALETTE,
+   (msg_hash_id_t)MENU_ENUM_LABEL_VALUE_PICKER_PASTE,
+   (msg_hash_id_t)MENU_ENUM_LABEL_VALUE_PICKER_VOLUME,
    (msg_hash_id_t)MENU_ENUM_LABEL_VALUE_PIX16_BACKGROUND_CLOUDS,
    (msg_hash_id_t)MENU_ENUM_LABEL_VALUE_PIX16_BACKGROUND_COPPER,
    (msg_hash_id_t)MENU_ENUM_LABEL_VALUE_PIX16_BACKGROUND_DIAMONDS,
@@ -14652,6 +15749,12 @@ static const msg_hash_id_t msg_hash_sv_ids[] =
    (msg_hash_id_t)MENU_ENUM_LABEL_VALUE_PLAYLIST_THUMBNAIL_OTHER_REGIONS,
    (msg_hash_id_t)MENU_ENUM_LABEL_VALUE_PLAYLIST_USE_FILENAME,
    (msg_hash_id_t)MENU_ENUM_LABEL_VALUE_PLAYLIST_USE_OLD_FORMAT,
+   (msg_hash_id_t)MENU_ENUM_LABEL_VALUE_PLAYLIST_VIEW_ASCENDING,
+   (msg_hash_id_t)MENU_ENUM_LABEL_VALUE_PLAYLIST_VIEW_CONTENT_FOLDER,
+   (msg_hash_id_t)MENU_ENUM_LABEL_VALUE_PLAYLIST_VIEW_DESCENDING,
+   (msg_hash_id_t)MENU_ENUM_LABEL_VALUE_PLAYLIST_VIEW_GROUP,
+   (msg_hash_id_t)MENU_ENUM_LABEL_VALUE_PLAYLIST_VIEW_NO_FOLDER,
+   (msg_hash_id_t)MENU_ENUM_LABEL_VALUE_PLAYLIST_VIEW_ORIGINAL,
    (msg_hash_id_t)MENU_ENUM_LABEL_VALUE_PLAYLIST_VIEW_UNKNOWN,
    MSG_HASH_ALIAS(MENU_ENUM_LABEL_VALUE_UNKNOWN),
    MSG_HASH_ALIAS(MSG_UNKNOWN),
@@ -14730,6 +15833,7 @@ static const msg_hash_id_t msg_hash_sv_ids[] =
    (msg_hash_id_t)MENU_ENUM_LABEL_VALUE_QT_DOWNLOAD_THUMBNAIL,
    (msg_hash_id_t)MENU_ENUM_LABEL_VALUE_QT_DROP_IMAGE_HERE,
    (msg_hash_id_t)MENU_ENUM_LABEL_VALUE_QT_EDIT,
+   MSG_HASH_ALIAS(MSG_REMOTE_PAD_EDIT),
    (msg_hash_id_t)MENU_ENUM_LABEL_VALUE_QT_ENTER_NEW_PLAYLIST_NAME,
    (msg_hash_id_t)MENU_ENUM_LABEL_VALUE_QT_ERROR,
    MSG_HASH_ALIAS(MSG_ERROR),
@@ -14789,6 +15893,7 @@ static const msg_hash_id_t msg_hash_sv_ids[] =
    (msg_hash_id_t)MENU_ENUM_LABEL_VALUE_QT_MENU_VIEW_OPTIONS_TOGGLE_CYCLE,
    (msg_hash_id_t)MENU_ENUM_LABEL_VALUE_QT_MENU_VIEW_SHADER_PARAMS,
    MSG_HASH_ALIAS(MENU_ENUM_LABEL_VALUE_VIDEO_SHADER_PARAMETERS),
+   MSG_HASH_ALIAS(MSG_PROFILE_QR_PARAMS),
    (msg_hash_id_t)MENU_ENUM_LABEL_VALUE_QT_MOVE_DOWN,
    (msg_hash_id_t)MENU_ENUM_LABEL_VALUE_QT_MOVE_UP,
    (msg_hash_id_t)MENU_ENUM_LABEL_VALUE_QT_NEW_PLAYLIST,
@@ -14806,6 +15911,7 @@ static const msg_hash_id_t msg_hash_sv_ids[] =
    (msg_hash_id_t)MENU_ENUM_LABEL_VALUE_QT_RENAME_PLAYLIST,
    (msg_hash_id_t)MENU_ENUM_LABEL_VALUE_QT_RESET,
    MSG_HASH_ALIAS(MENU_ENUM_LABEL_VALUE_RESTART_CONTENT),
+   MSG_HASH_ALIAS(MSG_MEDIA_LAYOUT_RESTORE),
    MSG_HASH_ALIAS(MSG_RESET),
    (msg_hash_id_t)MENU_ENUM_LABEL_VALUE_QT_RESET_ALL,
    (msg_hash_id_t)MENU_ENUM_LABEL_VALUE_QT_RESET_ALL_PASSES,
@@ -14870,6 +15976,7 @@ static const msg_hash_id_t msg_hash_sv_ids[] =
 #endif
    (msg_hash_id_t)MENU_ENUM_LABEL_VALUE_QUICK_MENU_SHOW_GAME_SCREENS,
    (msg_hash_id_t)MENU_ENUM_LABEL_VALUE_QUICK_MENU_SHOW_OPTIONS,
+   (msg_hash_id_t)MENU_ENUM_LABEL_VALUE_QUICK_MENU_SHOW_PYROWAVE_DEVICES,
    (msg_hash_id_t)MENU_ENUM_LABEL_VALUE_QUICK_MENU_SHOW_REPLAY,
    (msg_hash_id_t)MENU_ENUM_LABEL_VALUE_QUICK_MENU_SHOW_RESET_CORE_ASSOCIATION,
    (msg_hash_id_t)MENU_ENUM_LABEL_VALUE_QUICK_MENU_SHOW_RESTART_CONTENT,
@@ -14879,6 +15986,7 @@ static const msg_hash_id_t msg_hash_sv_ids[] =
    (msg_hash_id_t)MENU_ENUM_LABEL_VALUE_QUICK_MENU_SHOW_SAVE_CORE_OVERRIDES,
    (msg_hash_id_t)MENU_ENUM_LABEL_VALUE_QUICK_MENU_SHOW_SAVE_GAME_OVERRIDES,
    (msg_hash_id_t)MENU_ENUM_LABEL_VALUE_QUICK_MENU_SHOW_SAVE_LOAD_STATE,
+   (msg_hash_id_t)MENU_ENUM_LABEL_VALUE_QUICK_MENU_SHOW_SESSION_START_WITH_CONTENT,
    (msg_hash_id_t)MENU_ENUM_LABEL_VALUE_QUICK_MENU_SHOW_SET_CORE_ASSOCIATION,
    (msg_hash_id_t)MENU_ENUM_LABEL_VALUE_QUICK_MENU_SHOW_SHADERS,
    (msg_hash_id_t)MENU_ENUM_LABEL_VALUE_QUICK_MENU_SHOW_START_RECORDING,
@@ -14960,6 +16068,8 @@ static const msg_hash_id_t msg_hash_sv_ids[] =
    (msg_hash_id_t)MENU_ENUM_LABEL_VALUE_REMAP_FILE_SAVE_CORE,
    (msg_hash_id_t)MENU_ENUM_LABEL_VALUE_REMAP_FILE_SAVE_GAME,
    (msg_hash_id_t)MENU_ENUM_LABEL_VALUE_REMAP_SAVE_ON_EXIT,
+   (msg_hash_id_t)MENU_ENUM_LABEL_VALUE_REMOTE_VIDEO_DOWNLOAD,
+   (msg_hash_id_t)MENU_ENUM_LABEL_VALUE_REMOTE_VIDEO_STREAM,
    (msg_hash_id_t)MENU_ENUM_LABEL_VALUE_REMOVE_CURRENT_CONFIG_OVERRIDE_CONTENT_DIR,
    (msg_hash_id_t)MENU_ENUM_LABEL_VALUE_REMOVE_CURRENT_CONFIG_OVERRIDE_CORE,
    (msg_hash_id_t)MENU_ENUM_LABEL_VALUE_REMOVE_CURRENT_CONFIG_OVERRIDE_GAME,
@@ -15237,6 +16347,7 @@ static const msg_hash_id_t msg_hash_sv_ids[] =
    (msg_hash_id_t)MENU_ENUM_LABEL_VALUE_SWITCH_CPU_PROFILE,
 #endif
    (msg_hash_id_t)MENU_ENUM_LABEL_VALUE_SWITCH_INSTALLED_CORES_PFD,
+   (msg_hash_id_t)MENU_ENUM_LABEL_VALUE_SWITCH_MTP_ENABLE,
 #ifdef HAVE_LAKKA
 #ifdef HAVE_LAKKA_SWITCH
    (msg_hash_id_t)MENU_ENUM_LABEL_VALUE_SWITCH_OC_ENABLE,
@@ -15421,6 +16532,8 @@ static const msg_hash_id_t msg_hash_sv_ids[] =
    (msg_hash_id_t)MENU_ENUM_LABEL_VALUE_VIDEO_FULLSCREEN_MODE_SETTINGS,
    (msg_hash_id_t)MENU_ENUM_LABEL_VALUE_VIDEO_FULLSCREEN_X,
    (msg_hash_id_t)MENU_ENUM_LABEL_VALUE_VIDEO_FULLSCREEN_Y,
+   (msg_hash_id_t)MENU_ENUM_LABEL_VALUE_VIDEO_GAME_LAYOUTS_REMOVE,
+   (msg_hash_id_t)MENU_ENUM_LABEL_VALUE_VIDEO_GAME_LAYOUTS_SAVE,
    (msg_hash_id_t)MENU_ENUM_LABEL_VALUE_VIDEO_GAME_SCREENS_SETTINGS,
    (msg_hash_id_t)MENU_ENUM_LABEL_VALUE_VIDEO_GAMMA,
    (msg_hash_id_t)MENU_ENUM_LABEL_VALUE_VIDEO_GL_DIRECT_SPIRV,
@@ -15433,6 +16546,7 @@ static const msg_hash_id_t msg_hash_sv_ids[] =
    (msg_hash_id_t)MENU_ENUM_LABEL_VALUE_VIDEO_HDR_DISPLAY_MODE,
    MSG_HASH_ALIAS(MENU_ENUM_LABEL_VIDEO_HDR_ENABLE),
    (msg_hash_id_t)MENU_ENUM_LABEL_VALUE_VIDEO_HDR_DISPLAY_SETTINGS,
+   MSG_HASH_ALIAS(MENU_ENUM_LABEL_VALUE_VIDEO_LAYOUT_DISPLAY_SETTINGS),
    MSG_HASH_ALIAS(MENU_ENUM_LABEL_VALUE_VIDEO_SCREEN_SETTINGS),
    MSG_HASH_ALIAS(MSG_OPENXR_EDIT_TAG_SCREEN),
    (msg_hash_id_t)MENU_ENUM_LABEL_VALUE_VIDEO_HDR_EXPAND_GAMUT,
@@ -15460,9 +16574,15 @@ static const msg_hash_id_t msg_hash_sv_ids[] =
    (msg_hash_id_t)MENU_ENUM_LABEL_VALUE_VIDEO_IOS_MARGIN_RIGHT,
    (msg_hash_id_t)MENU_ENUM_LABEL_VALUE_VIDEO_IOS_MARGIN_TOP,
    (msg_hash_id_t)MENU_ENUM_LABEL_VALUE_VIDEO_LAYOUT_DIRECTORY,
+   (msg_hash_id_t)MENU_ENUM_LABEL_VALUE_VIDEO_LAYOUT_DISPLAY_CLEAR,
    (msg_hash_id_t)MENU_ENUM_LABEL_VALUE_VIDEO_LAYOUT_NEXT_HORIZONTAL,
    MSG_HASH_ALIAS(MENU_ENUM_LABEL_VALUE_VIDEO_SCREEN_LAYOUT_HORIZONTAL),
    MSG_HASH_ALIAS(MSG_MEDIA_LAYOUT_HORIZONTAL),
+   (msg_hash_id_t)MENU_ENUM_LABEL_VALUE_VIDEO_LAYOUT_NEXT_LARGE_SMALL,
+   MSG_HASH_ALIAS(MENU_ENUM_LABEL_VALUE_VIDEO_SCREEN_LAYOUT_LARGE_SMALL),
+   (msg_hash_id_t)MENU_ENUM_LABEL_VALUE_VIDEO_LAYOUT_NEXT_SETTINGS,
+   (msg_hash_id_t)MENU_ENUM_LABEL_VALUE_VIDEO_LAYOUT_NEXT_SINGLE,
+   MSG_HASH_ALIAS(MENU_ENUM_LABEL_VALUE_VIDEO_SCREEN_LAYOUT_SINGLE),
    (msg_hash_id_t)MENU_ENUM_LABEL_VALUE_VIDEO_LAYOUT_NEXT_VERTICAL,
    MSG_HASH_ALIAS(MENU_ENUM_LABEL_VALUE_VIDEO_SCREEN_LAYOUT_VERTICAL),
    MSG_HASH_ALIAS(MSG_MEDIA_LAYOUT_VERTICAL),
@@ -15572,6 +16692,7 @@ static const msg_hash_id_t msg_hash_sv_ids[] =
    (msg_hash_id_t)MENU_ENUM_LABEL_VALUE_VIDEO_SCREEN_FILTER,
    (msg_hash_id_t)MENU_ENUM_LABEL_VALUE_VIDEO_SCREEN_FILTER_SHARP,
    (msg_hash_id_t)MENU_ENUM_LABEL_VALUE_VIDEO_SCREEN_FILTER_SMOOTH,
+   (msg_hash_id_t)MENU_ENUM_LABEL_VALUE_VIDEO_SCREEN_GAP,
    (msg_hash_id_t)MENU_ENUM_LABEL_VALUE_VIDEO_SCREEN_INSET_DEFAULT,
    (msg_hash_id_t)MENU_ENUM_LABEL_VALUE_VIDEO_SCREEN_INTEGER,
    (msg_hash_id_t)MENU_ENUM_LABEL_VALUE_VIDEO_SCREEN_LAYOUT,
@@ -15587,11 +16708,20 @@ static const msg_hash_id_t msg_hash_sv_ids[] =
    MSG_HASH_ALIAS(MENU_ENUM_LABEL_VALUE_VIDEO_WINDOW_WIDTH),
    (msg_hash_id_t)MENU_ENUM_LABEL_VALUE_VIDEO_SCREEN_PAGE_WINDOW_X,
    (msg_hash_id_t)MENU_ENUM_LABEL_VALUE_VIDEO_SCREEN_PAGE_WINDOW_Y,
+   (msg_hash_id_t)MENU_ENUM_LABEL_VALUE_VIDEO_SCREEN_RATIO,
    (msg_hash_id_t)MENU_ENUM_LABEL_VALUE_VIDEO_SCREEN_SELECTED,
    (msg_hash_id_t)MENU_ENUM_LABEL_VALUE_VIDEO_SCREEN_SHADER,
    (msg_hash_id_t)MENU_ENUM_LABEL_VALUE_VIDEO_SCREEN_SHADER_FAILED,
    (msg_hash_id_t)MENU_ENUM_LABEL_VALUE_VIDEO_SCREEN_SHADER_GAME,
    (msg_hash_id_t)MENU_ENUM_LABEL_VALUE_VIDEO_SCREEN_SIZE,
+   (msg_hash_id_t)MENU_ENUM_LABEL_VALUE_VIDEO_SCREEN_SMALL_POSITION,
+   (msg_hash_id_t)MENU_ENUM_LABEL_VALUE_VIDEO_SCREEN_SMALL_POSITION_ABOVE,
+   (msg_hash_id_t)MENU_ENUM_LABEL_VALUE_VIDEO_SCREEN_SMALL_POSITION_BELOW,
+   (msg_hash_id_t)MENU_ENUM_LABEL_VALUE_VIDEO_SCREEN_SMALL_POSITION_LEFT_BOTTOM,
+   (msg_hash_id_t)MENU_ENUM_LABEL_VALUE_VIDEO_SCREEN_SMALL_POSITION_LEFT_TOP,
+   (msg_hash_id_t)MENU_ENUM_LABEL_VALUE_VIDEO_SCREEN_SMALL_POSITION_RIGHT_BOTTOM,
+   (msg_hash_id_t)MENU_ENUM_LABEL_VALUE_VIDEO_SCREEN_SMALL_POSITION_RIGHT_TOP,
+   (msg_hash_id_t)MENU_ENUM_LABEL_VALUE_VIDEO_SCREEN_SMALL_SIZE,
    (msg_hash_id_t)MENU_ENUM_LABEL_VALUE_VIDEO_SCREEN_WINDOWS_RESTORE,
    (msg_hash_id_t)MENU_ENUM_LABEL_VALUE_VIDEO_SCREEN_WINDOW_FULLSCREEN,
    (msg_hash_id_t)MENU_ENUM_LABEL_VALUE_VIDEO_SCREEN_WINDOW_HEIGHT,
@@ -15732,7 +16862,17 @@ static const msg_hash_id_t msg_hash_sv_ids[] =
    (msg_hash_id_t)MENU_ENUM_LABEL_VALUE_WASAPI_SH_BUFFER_AUDIO_LATENCY,
    (msg_hash_id_t)MENU_ENUM_LABEL_VALUE_WASAPI_SH_BUFFER_CLIENT_BUFFER,
    (msg_hash_id_t)MENU_ENUM_LABEL_VALUE_WASAPI_SH_BUFFER_DEVICE_PERIOD,
+   (msg_hash_id_t)MENU_ENUM_LABEL_VALUE_WIDGET_CORE_MESSAGE_POSITION,
+   (msg_hash_id_t)MENU_ENUM_LABEL_VALUE_WIDGET_LOAD_POSITION,
+   (msg_hash_id_t)MENU_ENUM_LABEL_VALUE_WIDGET_NOTIFICATION_POSITION,
+   (msg_hash_id_t)MENU_ENUM_LABEL_VALUE_WIDGET_VOLUME_BLUE,
+   (msg_hash_id_t)MENU_ENUM_LABEL_VALUE_WIDGET_VOLUME_GREEN,
+   (msg_hash_id_t)MENU_ENUM_LABEL_VALUE_WIDGET_VOLUME_HEIGHT,
+   (msg_hash_id_t)MENU_ENUM_LABEL_VALUE_WIDGET_VOLUME_POSITION,
+   (msg_hash_id_t)MENU_ENUM_LABEL_VALUE_WIDGET_VOLUME_RED,
+   (msg_hash_id_t)MENU_ENUM_LABEL_VALUE_WIDGET_VOLUME_ROUNDING,
    (msg_hash_id_t)MENU_ENUM_LABEL_VALUE_WIFI_DISCONNECT,
+   MSG_HASH_ALIAS(MSG_REMOTE_PAD_EXIT),
    (msg_hash_id_t)MENU_ENUM_LABEL_VALUE_WIFI_ENABLED,
    (msg_hash_id_t)MENU_ENUM_LABEL_VALUE_WIFI_NETWORKS,
    MSG_HASH_ALIAS(MENU_ENUM_LABEL_VALUE_WIFI_NETWORK_SCAN),
@@ -15765,6 +16905,7 @@ static const msg_hash_id_t msg_hash_sv_ids[] =
    (msg_hash_id_t)MENU_ENUM_LABEL_VALUE_XMB_RIBBON_ENABLE,
    (msg_hash_id_t)MENU_ENUM_LABEL_VALUE_XMB_RIBBON_OPACITY,
    (msg_hash_id_t)MENU_ENUM_LABEL_VALUE_XMB_RIBBON_PARTICLES_ENABLE,
+   (msg_hash_id_t)MENU_ENUM_LABEL_VALUE_XMB_SUBMENU_BACKGROUND_ICONS,
    (msg_hash_id_t)MENU_ENUM_LABEL_VALUE_XMB_THEME,
    (msg_hash_id_t)MENU_ENUM_LABEL_VALUE_XMB_TITLE_ICONS,
    (msg_hash_id_t)MENU_ENUM_LABEL_VALUE_XMB_VERTICAL_THUMBNAILS,
@@ -15955,6 +17096,8 @@ static const msg_hash_id_t msg_hash_sv_ids[] =
    (msg_hash_id_t)MENU_ENUM_SUBLABEL_CLOUD_SYNC_SYNC_CONFIGS,
    (msg_hash_id_t)MENU_ENUM_SUBLABEL_CLOUD_SYNC_SYNC_MODE,
    (msg_hash_id_t)MENU_ENUM_SUBLABEL_CLOUD_SYNC_SYNC_NOW,
+   (msg_hash_id_t)MENU_ENUM_SUBLABEL_CLOUD_SYNC_SYNC_SAVE_FILES,
+   (msg_hash_id_t)MENU_ENUM_SUBLABEL_CLOUD_SYNC_SYNC_SAVE_STATES,
    (msg_hash_id_t)MENU_ENUM_SUBLABEL_CLOUD_SYNC_SYNC_SYSTEM,
    (msg_hash_id_t)MENU_ENUM_SUBLABEL_CLOUD_SYNC_SYNC_THUMBS,
    (msg_hash_id_t)MENU_ENUM_SUBLABEL_CLOUD_SYNC_URL,
@@ -16033,6 +17176,7 @@ static const msg_hash_id_t msg_hash_sv_ids[] =
    (msg_hash_id_t)MENU_ENUM_SUBLABEL_CORE_UPDATER_AUTO_BACKUP_HISTORY_SIZE,
    (msg_hash_id_t)MENU_ENUM_SUBLABEL_CORE_UPDATER_AUTO_EXTRACT_ARCHIVE,
    (msg_hash_id_t)MENU_ENUM_SUBLABEL_CORE_UPDATER_BUILDBOT_URL,
+   (msg_hash_id_t)MENU_ENUM_SUBLABEL_CORE_UPDATER_CATEGORIES,
    (msg_hash_id_t)MENU_ENUM_SUBLABEL_CORE_UPDATER_SHOW_EXPERIMENTAL_CORES,
    (msg_hash_id_t)MENU_ENUM_SUBLABEL_CREATE_NEW_PLAYLIST,
    (msg_hash_id_t)MENU_ENUM_SUBLABEL_CRT_SWITCHRES_SETTINGS,
@@ -16144,6 +17288,7 @@ static const msg_hash_id_t msg_hash_sv_ids[] =
    (msg_hash_id_t)MENU_ENUM_SUBLABEL_INPUT_AUTODETECT_ENABLE,
    (msg_hash_id_t)MENU_ENUM_SUBLABEL_INPUT_AUTO_GAME_FOCUS,
    (msg_hash_id_t)MENU_ENUM_SUBLABEL_INPUT_AUTO_MOUSE_GRAB,
+   (msg_hash_id_t)MENU_ENUM_SUBLABEL_INPUT_BEHAVIOR_SETTINGS,
    (msg_hash_id_t)MENU_ENUM_SUBLABEL_INPUT_BIND_ALL,
    (msg_hash_id_t)MENU_ENUM_SUBLABEL_INPUT_BIND_DEFAULTS,
    (msg_hash_id_t)MENU_ENUM_SUBLABEL_INPUT_BIND_HOLD,
@@ -16177,6 +17322,7 @@ static const msg_hash_id_t msg_hash_sv_ids[] =
    (msg_hash_id_t)MENU_ENUM_SUBLABEL_INPUT_KEYBOARD_BACKGROUND,
 #endif
    (msg_hash_id_t)MENU_ENUM_SUBLABEL_INPUT_KEYBOARD_INDEX,
+   (msg_hash_id_t)MENU_ENUM_SUBLABEL_INPUT_MAPPING_SETTINGS,
    (msg_hash_id_t)MENU_ENUM_SUBLABEL_INPUT_MAX_USERS,
    (msg_hash_id_t)MENU_ENUM_SUBLABEL_INPUT_MENU_ENUM_TOGGLE_GAMEPAD_COMBO,
    (msg_hash_id_t)MENU_ENUM_SUBLABEL_INPUT_MENU_SETTINGS,
@@ -16189,6 +17335,7 @@ static const msg_hash_id_t msg_hash_sv_ids[] =
    (msg_hash_id_t)MENU_ENUM_SUBLABEL_INPUT_META_DISK_EJECT_TOGGLE,
    (msg_hash_id_t)MENU_ENUM_SUBLABEL_INPUT_META_DISK_NEXT,
    (msg_hash_id_t)MENU_ENUM_SUBLABEL_INPUT_META_DISK_PREV,
+   (msg_hash_id_t)MENU_ENUM_SUBLABEL_INPUT_META_ENABLE_HOTKEY,
    (msg_hash_id_t)MENU_ENUM_SUBLABEL_INPUT_META_FAST_FORWARD_HOLD_KEY,
    (msg_hash_id_t)MENU_ENUM_SUBLABEL_INPUT_META_FAST_FORWARD_KEY,
    (msg_hash_id_t)MENU_ENUM_SUBLABEL_INPUT_META_FPS_TOGGLE,
@@ -16230,6 +17377,7 @@ static const msg_hash_id_t msg_hash_sv_ids[] =
    (msg_hash_id_t)MENU_ENUM_SUBLABEL_INPUT_META_SAVE_REPLAY_CHECKPOINT_KEY,
    (msg_hash_id_t)MENU_ENUM_SUBLABEL_INPUT_META_SAVE_STATE_KEY,
    (msg_hash_id_t)MENU_ENUM_SUBLABEL_INPUT_META_SCREENSHOT,
+   (msg_hash_id_t)MENU_ENUM_SUBLABEL_INPUT_META_SCREEN_LAYOUT_NEXT,
    (msg_hash_id_t)MENU_ENUM_SUBLABEL_INPUT_META_SHADER_HOLD,
    (msg_hash_id_t)MENU_ENUM_SUBLABEL_INPUT_META_SHADER_NEXT,
    (msg_hash_id_t)MENU_ENUM_SUBLABEL_INPUT_META_SHADER_PREV,
@@ -16240,6 +17388,7 @@ static const msg_hash_id_t msg_hash_sv_ids[] =
    (msg_hash_id_t)MENU_ENUM_SUBLABEL_INPUT_META_STATE_SLOT_PLUS,
    (msg_hash_id_t)MENU_ENUM_SUBLABEL_INPUT_META_STATISTICS_TOGGLE,
    (msg_hash_id_t)MENU_ENUM_SUBLABEL_INPUT_META_STREAMING_TOGGLE,
+   (msg_hash_id_t)MENU_ENUM_SUBLABEL_INPUT_META_SWAP_SCREENS,
    (msg_hash_id_t)MENU_ENUM_SUBLABEL_INPUT_META_TURBO_FIRE_TOGGLE,
    (msg_hash_id_t)MENU_ENUM_SUBLABEL_INPUT_META_UI_COMPANION_TOGGLE,
    (msg_hash_id_t)MENU_ENUM_SUBLABEL_INPUT_META_VIDEO_FILTER_TOGGLE,
@@ -16256,6 +17405,7 @@ static const msg_hash_id_t msg_hash_sv_ids[] =
    (msg_hash_id_t)MENU_ENUM_SUBLABEL_INPUT_OSK_OVERLAY_AUTO_SCALE,
    (msg_hash_id_t)MENU_ENUM_SUBLABEL_INPUT_OVERLAY_ABXY_DIAGONAL_SENSITIVITY,
    (msg_hash_id_t)MENU_ENUM_SUBLABEL_INPUT_OVERLAY_ABXY_METHOD,
+   (msg_hash_id_t)MENU_ENUM_SUBLABEL_INPUT_OVERLAY_ALLOW_ANIMATED_IMAGES,
    (msg_hash_id_t)MENU_ENUM_SUBLABEL_INPUT_OVERLAY_ANALOG_RECENTER_ZONE,
    (msg_hash_id_t)MENU_ENUM_SUBLABEL_INPUT_OVERLAY_AUTO_ROTATE,
    (msg_hash_id_t)MENU_ENUM_SUBLABEL_INPUT_OVERLAY_AUTO_SCALE,
@@ -16289,6 +17439,7 @@ static const msg_hash_id_t msg_hash_sv_ids[] =
    (msg_hash_id_t)MENU_ENUM_SUBLABEL_INPUT_OVERLAY_SHOW_MOUSE_CURSOR,
    (msg_hash_id_t)MENU_ENUM_SUBLABEL_INPUT_OVERLAY_TOUCH_SCREEN,
    (msg_hash_id_t)MENU_ENUM_SUBLABEL_INPUT_PAD_FIND,
+   (msg_hash_id_t)MENU_ENUM_SUBLABEL_INPUT_PERIPHERAL_SETTINGS,
    (msg_hash_id_t)MENU_ENUM_SUBLABEL_INPUT_PLAYS_AS_ABOVE_MAX_USERS,
    (msg_hash_id_t)MENU_ENUM_SUBLABEL_INPUT_PLAYS_AS_ADD,
    (msg_hash_id_t)MENU_ENUM_SUBLABEL_INPUT_PLAYS_AS_GONE,
@@ -16298,7 +17449,11 @@ static const msg_hash_id_t msg_hash_sv_ids[] =
    (msg_hash_id_t)MENU_ENUM_SUBLABEL_INPUT_PLAYS_AS_SHARING,
    (msg_hash_id_t)MENU_ENUM_SUBLABEL_INPUT_PLAYS_AS_THIS_PORT,
    (msg_hash_id_t)MENU_ENUM_SUBLABEL_INPUT_POLL_TYPE_BEHAVIOR,
+   (msg_hash_id_t)MENU_ENUM_SUBLABEL_INPUT_PORT_ANALOG,
    (msg_hash_id_t)MENU_ENUM_SUBLABEL_INPUT_PORT_CONTROLLERS,
+   (msg_hash_id_t)MENU_ENUM_SUBLABEL_INPUT_PORT_OPTIONS,
+   (msg_hash_id_t)MENU_ENUM_SUBLABEL_INPUT_PORT_PERIPHERALS,
+   (msg_hash_id_t)MENU_ENUM_SUBLABEL_INPUT_PORT_SETUP_SETTINGS,
    (msg_hash_id_t)MENU_ENUM_SUBLABEL_INPUT_QUIT_GAMEPAD_COMBO,
    (msg_hash_id_t)MENU_ENUM_SUBLABEL_INPUT_REMAPPING_DIRECTORY,
    (msg_hash_id_t)MENU_ENUM_SUBLABEL_INPUT_REMAP_BINDS_ENABLE,
@@ -16404,6 +17559,8 @@ static const msg_hash_id_t msg_hash_sv_ids[] =
    (msg_hash_id_t)MENU_ENUM_SUBLABEL_MANUAL_CONTENT_SCAN_SYSTEM_NAME_CUSTOM,
    (msg_hash_id_t)MENU_ENUM_SUBLABEL_MANUAL_CONTENT_SCAN_VALIDATE_ENTRIES,
    (msg_hash_id_t)MENU_ENUM_SUBLABEL_MATERIALUI_AUTO_ROTATE_NAV_BAR,
+   (msg_hash_id_t)MENU_ENUM_SUBLABEL_MATERIALUI_CUSTOM_ICONS,
+   (msg_hash_id_t)MENU_ENUM_SUBLABEL_MATERIALUI_CUTIE_HIGHLIGHT,
    (msg_hash_id_t)MENU_ENUM_SUBLABEL_MATERIALUI_DUAL_THUMBNAIL_LIST_VIEW_ENABLE,
    (msg_hash_id_t)MENU_ENUM_SUBLABEL_MATERIALUI_ICONS_ENABLE,
    (msg_hash_id_t)MENU_ENUM_SUBLABEL_MATERIALUI_LANDSCAPE_LAYOUT_OPTIMIZATION,
@@ -16423,7 +17580,9 @@ static const msg_hash_id_t msg_hash_sv_ids[] =
    (msg_hash_id_t)MENU_ENUM_SUBLABEL_MCP_SERVER_PORT,
    (msg_hash_id_t)MENU_ENUM_SUBLABEL_MCP_SERVER_TOKEN,
    (msg_hash_id_t)MENU_ENUM_SUBLABEL_MEDIA_PLAYER_CONTINUOUS,
+   (msg_hash_id_t)MENU_ENUM_SUBLABEL_MEDIA_PLAYER_CONTROLS_SCALE,
    (msg_hash_id_t)MENU_ENUM_SUBLABEL_MEDIA_PLAYER_CONTROLS_TIMEOUT,
+   (msg_hash_id_t)MENU_ENUM_SUBLABEL_MEDIA_PLAYER_CONTROLS_TOP,
    (msg_hash_id_t)MENU_ENUM_SUBLABEL_MEDIA_PLAYER_CRT_SWITCH,
    (msg_hash_id_t)MENU_ENUM_SUBLABEL_MEDIA_PLAYER_REFRESH_RATE,
    (msg_hash_id_t)MENU_ENUM_SUBLABEL_MEDIA_PLAYER_SEEK_SECONDS,
@@ -16438,6 +17597,7 @@ static const msg_hash_id_t msg_hash_sv_ids[] =
    (msg_hash_id_t)MENU_ENUM_SUBLABEL_MEMORY_UPDATE_INTERVAL,
    (msg_hash_id_t)MENU_ENUM_SUBLABEL_MENU_ALLOW_TABS_BACK,
    (msg_hash_id_t)MENU_ENUM_SUBLABEL_MENU_AUTO_INSERT_DISK,
+   (msg_hash_id_t)MENU_ENUM_SUBLABEL_MENU_BACKDROP_BLUR,
 #ifdef _3DS
    (msg_hash_id_t)MENU_ENUM_SUBLABEL_MENU_BOTTOM_SETTINGS,
 #endif
@@ -16450,14 +17610,17 @@ static const msg_hash_id_t msg_hash_sv_ids[] =
    (msg_hash_id_t)MENU_ENUM_SUBLABEL_MENU_FILE_BROWSER_EXTENSION_DISPLAY,
    (msg_hash_id_t)MENU_ENUM_SUBLABEL_MENU_FILE_BROWSER_FOLDER_PREVIEWS,
    (msg_hash_id_t)MENU_ENUM_SUBLABEL_MENU_FILE_BROWSER_LIST_AUTOPLAY,
+   (msg_hash_id_t)MENU_ENUM_SUBLABEL_MENU_FILE_BROWSER_REMOTE_VIDEO,
    (msg_hash_id_t)MENU_ENUM_SUBLABEL_MENU_FILE_BROWSER_SETTINGS,
    (msg_hash_id_t)MENU_ENUM_SUBLABEL_MENU_FILE_BROWSER_SORT,
    (msg_hash_id_t)MENU_ENUM_SUBLABEL_MENU_FILE_BROWSER_TILE_AUTOPLAY,
+   (msg_hash_id_t)MENU_ENUM_SUBLABEL_MENU_FILE_BROWSER_TILE_DENSITY,
    (msg_hash_id_t)MENU_ENUM_SUBLABEL_MENU_FILE_BROWSER_VIEW,
    (msg_hash_id_t)MENU_ENUM_SUBLABEL_MENU_FRAMEBUFFER_OPACITY,
    (msg_hash_id_t)MENU_ENUM_SUBLABEL_MENU_FRAME_RATE,
    (msg_hash_id_t)MENU_ENUM_SUBLABEL_MENU_HDR_BRIGHTNESS_NITS,
    (msg_hash_id_t)MENU_ENUM_SUBLABEL_MENU_HORIZONTAL_ANIMATION,
+   (msg_hash_id_t)MENU_ENUM_SUBLABEL_MENU_ICON_RESOLUTION,
    (msg_hash_id_t)MENU_ENUM_SUBLABEL_MENU_INPUT_SWAP_OK_CANCEL,
    (msg_hash_id_t)MENU_ENUM_SUBLABEL_MENU_INPUT_SWAP_SCROLL,
    (msg_hash_id_t)MENU_ENUM_SUBLABEL_MENU_INSERT_DISK_RESUME,
@@ -16466,12 +17629,11 @@ static const msg_hash_id_t msg_hash_sv_ids[] =
    (msg_hash_id_t)MENU_ENUM_SUBLABEL_MENU_PIX16_BACKGROUND,
    (msg_hash_id_t)MENU_ENUM_SUBLABEL_MENU_PIX16_BOOT_SCREEN,
    (msg_hash_id_t)MENU_ENUM_SUBLABEL_MENU_PIX16_BUTTON_STYLE,
+   (msg_hash_id_t)MENU_ENUM_SUBLABEL_MENU_PIX16_LAYOUT,
    (msg_hash_id_t)MENU_ENUM_SUBLABEL_MENU_PIX16_PALETTE,
    (msg_hash_id_t)MENU_ENUM_SUBLABEL_MENU_PIX16_REDUCED_MOTION,
-   (msg_hash_id_t)MENU_ENUM_SUBLABEL_MENU_PIX16_SCREEN_ASKED,
    (msg_hash_id_t)MENU_ENUM_SUBLABEL_MENU_PIX16_START_SCREEN,
    (msg_hash_id_t)MENU_ENUM_SUBLABEL_MENU_PIX16_TRANSITION,
-   (msg_hash_id_t)MENU_ENUM_SUBLABEL_MENU_PIX16_WIDESCREEN,
    (msg_hash_id_t)MENU_ENUM_SUBLABEL_MENU_REMEMBER_SELECTION,
    (msg_hash_id_t)MENU_ENUM_SUBLABEL_MENU_RGUI_ASPECT_RATIO,
    (msg_hash_id_t)MENU_ENUM_SUBLABEL_MENU_RGUI_ASPECT_RATIO_LOCK,
@@ -16605,6 +17767,7 @@ static const msg_hash_id_t msg_hash_sv_ids[] =
    (msg_hash_id_t)MENU_ENUM_SUBLABEL_NETPLAY_INPUT_LATENCY_FRAMES_RANGE,
    (msg_hash_id_t)MENU_ENUM_SUBLABEL_NETPLAY_IP_ADDRESS,
    (msg_hash_id_t)MENU_ENUM_SUBLABEL_NETPLAY_KICK,
+   (msg_hash_id_t)MENU_ENUM_SUBLABEL_NETPLAY_LINK,
    (msg_hash_id_t)MENU_ENUM_SUBLABEL_NETPLAY_LOCKSTEP,
    (msg_hash_id_t)MENU_ENUM_SUBLABEL_NETPLAY_MAX_CONNECTIONS,
    (msg_hash_id_t)MENU_ENUM_SUBLABEL_NETPLAY_MAX_PING,
@@ -16635,6 +17798,9 @@ static const msg_hash_id_t msg_hash_sv_ids[] =
 #ifdef _3DS
    (msg_hash_id_t)MENU_ENUM_SUBLABEL_NEW3DS_SPEEDUP_ENABLE,
 #endif
+   (msg_hash_id_t)MENU_ENUM_SUBLABEL_NFC_HARDWARE_READER,
+   (msg_hash_id_t)MENU_ENUM_SUBLABEL_NFC_TAG,
+   (msg_hash_id_t)MENU_ENUM_SUBLABEL_NFC_TAG_DIRECTORY,
 #ifdef HAVE_NFSCLIENT
    (msg_hash_id_t)MENU_ENUM_SUBLABEL_NFS_CLIENT_BROWSE,
    (msg_hash_id_t)MENU_ENUM_SUBLABEL_NFS_CLIENT_EXPORT,
@@ -16687,9 +17853,12 @@ static const msg_hash_id_t msg_hash_sv_ids[] =
    (msg_hash_id_t)MENU_ENUM_SUBLABEL_OVERLAY_ASPECT_ADJUST_PORTRAIT,
    (msg_hash_id_t)MENU_ENUM_SUBLABEL_OVERLAY_AUTOLOAD_PREFERRED,
    (msg_hash_id_t)MENU_ENUM_SUBLABEL_OVERLAY_DIRECTORY,
+   (msg_hash_id_t)MENU_ENUM_SUBLABEL_OVERLAY_EDITOR,
    (msg_hash_id_t)MENU_ENUM_SUBLABEL_OVERLAY_LIGHTGUN_SETTINGS,
    (msg_hash_id_t)MENU_ENUM_SUBLABEL_OVERLAY_MOUSE_SETTINGS,
    (msg_hash_id_t)MENU_ENUM_SUBLABEL_OVERLAY_OPACITY,
+   (msg_hash_id_t)MENU_ENUM_SUBLABEL_OVERLAY_PARAMETERS,
+   (msg_hash_id_t)MENU_ENUM_SUBLABEL_OVERLAY_PRESET,
    (msg_hash_id_t)MENU_ENUM_SUBLABEL_OVERLAY_SCALE_LANDSCAPE,
    (msg_hash_id_t)MENU_ENUM_SUBLABEL_OVERLAY_SCALE_PORTRAIT,
    (msg_hash_id_t)MENU_ENUM_SUBLABEL_OVERLAY_X_OFFSET_LANDSCAPE,
@@ -16705,6 +17874,7 @@ static const msg_hash_id_t msg_hash_sv_ids[] =
    (msg_hash_id_t)MENU_ENUM_SUBLABEL_OVERRIDE_FILE_SAVE_AS,
    (msg_hash_id_t)MENU_ENUM_SUBLABEL_OVERRIDE_UNLOAD,
    (msg_hash_id_t)MENU_ENUM_SUBLABEL_OZONE_COLLAPSE_SIDEBAR,
+   (msg_hash_id_t)MENU_ENUM_SUBLABEL_OZONE_CUSTOM_ICONS,
    (msg_hash_id_t)MENU_ENUM_SUBLABEL_OZONE_FONT,
    MSG_HASH_ALIAS(MENU_ENUM_SUBLABEL_XMB_FONT),
    (msg_hash_id_t)MENU_ENUM_SUBLABEL_OZONE_FONT_SCALE,
@@ -16717,6 +17887,7 @@ static const msg_hash_id_t msg_hash_sv_ids[] =
    (msg_hash_id_t)MENU_ENUM_SUBLABEL_OZONE_FONT_SCALE_FACTOR_TITLE,
    (msg_hash_id_t)MENU_ENUM_SUBLABEL_OZONE_HEADER_ICON,
    (msg_hash_id_t)MENU_ENUM_SUBLABEL_OZONE_HEADER_SEPARATOR,
+   (msg_hash_id_t)MENU_ENUM_SUBLABEL_OZONE_MAIN_MENU_LAYOUT,
    (msg_hash_id_t)MENU_ENUM_SUBLABEL_OZONE_MENU_COLOR_THEME,
    (msg_hash_id_t)MENU_ENUM_SUBLABEL_OZONE_PADDING_FACTOR,
    (msg_hash_id_t)MENU_ENUM_SUBLABEL_OZONE_PLAYLIST_COVER_LIST,
@@ -16793,6 +17964,7 @@ static const msg_hash_id_t msg_hash_sv_ids[] =
    (msg_hash_id_t)MENU_ENUM_SUBLABEL_QUICK_MENU_SHOW_GAME_SCREENS,
    (msg_hash_id_t)MENU_ENUM_SUBLABEL_QUICK_MENU_SHOW_INFORMATION,
    (msg_hash_id_t)MENU_ENUM_SUBLABEL_QUICK_MENU_SHOW_OPTIONS,
+   (msg_hash_id_t)MENU_ENUM_SUBLABEL_QUICK_MENU_SHOW_PYROWAVE_DEVICES,
    (msg_hash_id_t)MENU_ENUM_SUBLABEL_QUICK_MENU_SHOW_REPLAY,
    (msg_hash_id_t)MENU_ENUM_SUBLABEL_QUICK_MENU_SHOW_RESET_CORE_ASSOCIATION,
    (msg_hash_id_t)MENU_ENUM_SUBLABEL_QUICK_MENU_SHOW_RESTART_CONTENT,
@@ -16802,6 +17974,7 @@ static const msg_hash_id_t msg_hash_sv_ids[] =
    (msg_hash_id_t)MENU_ENUM_SUBLABEL_QUICK_MENU_SHOW_SAVE_CORE_OVERRIDES,
    (msg_hash_id_t)MENU_ENUM_SUBLABEL_QUICK_MENU_SHOW_SAVE_GAME_OVERRIDES,
    (msg_hash_id_t)MENU_ENUM_SUBLABEL_QUICK_MENU_SHOW_SAVE_LOAD_STATE,
+   (msg_hash_id_t)MENU_ENUM_SUBLABEL_QUICK_MENU_SHOW_SESSION_START_WITH_CONTENT,
    (msg_hash_id_t)MENU_ENUM_SUBLABEL_QUICK_MENU_SHOW_SET_CORE_ASSOCIATION,
    (msg_hash_id_t)MENU_ENUM_SUBLABEL_QUICK_MENU_SHOW_SHADERS,
    (msg_hash_id_t)MENU_ENUM_SUBLABEL_QUICK_MENU_SHOW_START_RECORDING,
@@ -17052,6 +18225,7 @@ static const msg_hash_id_t msg_hash_sv_ids[] =
    (msg_hash_id_t)MENU_ENUM_SUBLABEL_SWITCH_CPU_PROFILE,
 #endif
    (msg_hash_id_t)MENU_ENUM_SUBLABEL_SWITCH_INSTALLED_CORES_PFD,
+   (msg_hash_id_t)MENU_ENUM_SUBLABEL_SWITCH_MTP_ENABLE,
 #ifdef HAVE_LAKKA
 #ifdef HAVE_LAKKA_SWITCH
    (msg_hash_id_t)MENU_ENUM_SUBLABEL_SWITCH_OC_ENABLE,
@@ -17160,6 +18334,8 @@ static const msg_hash_id_t msg_hash_sv_ids[] =
    (msg_hash_id_t)MENU_ENUM_SUBLABEL_VIDEO_FULLSCREEN_MODE_SETTINGS,
    (msg_hash_id_t)MENU_ENUM_SUBLABEL_VIDEO_FULLSCREEN_X,
    (msg_hash_id_t)MENU_ENUM_SUBLABEL_VIDEO_FULLSCREEN_Y,
+   (msg_hash_id_t)MENU_ENUM_SUBLABEL_VIDEO_GAME_LAYOUTS_REMOVE,
+   (msg_hash_id_t)MENU_ENUM_SUBLABEL_VIDEO_GAME_LAYOUTS_SAVE,
    (msg_hash_id_t)MENU_ENUM_SUBLABEL_VIDEO_GAME_SCREENS_SETTINGS,
    (msg_hash_id_t)MENU_ENUM_SUBLABEL_VIDEO_GL_DIRECT_SPIRV,
    (msg_hash_id_t)MENU_ENUM_SUBLABEL_VIDEO_GPU_INDEX,
@@ -17188,6 +18364,12 @@ static const msg_hash_id_t msg_hash_sv_ids[] =
    (msg_hash_id_t)MENU_ENUM_SUBLABEL_VIDEO_IOS_MARGIN_RIGHT,
    (msg_hash_id_t)MENU_ENUM_SUBLABEL_VIDEO_IOS_MARGIN_TOP,
    (msg_hash_id_t)MENU_ENUM_SUBLABEL_VIDEO_LAYOUT_DIRECTORY,
+   (msg_hash_id_t)MENU_ENUM_SUBLABEL_VIDEO_LAYOUT_DISPLAY_CLEAR,
+   (msg_hash_id_t)MENU_ENUM_SUBLABEL_VIDEO_LAYOUT_DISPLAY_LAYOUT,
+   (msg_hash_id_t)MENU_ENUM_SUBLABEL_VIDEO_LAYOUT_DISPLAY_LAYOUT_DEFAULT,
+   (msg_hash_id_t)MENU_ENUM_SUBLABEL_VIDEO_LAYOUT_DISPLAY_LAYOUT_SCREENS,
+   (msg_hash_id_t)MENU_ENUM_SUBLABEL_VIDEO_LAYOUT_DISPLAY_SETTINGS,
+   (msg_hash_id_t)MENU_ENUM_SUBLABEL_VIDEO_LAYOUT_NEXT_SETTINGS,
    (msg_hash_id_t)MENU_ENUM_SUBLABEL_VIDEO_MAX_FRAME_LATENCY,
    MSG_HASH_ALIAS(MENU_ENUM_SUBLABEL_VIDEO_MAX_SWAPCHAIN_IMAGES),
    (msg_hash_id_t)MENU_ENUM_SUBLABEL_VIDEO_MENU_DISPLAY,
@@ -17252,13 +18434,20 @@ static const msg_hash_id_t msg_hash_sv_ids[] =
    (msg_hash_id_t)MENU_ENUM_SUBLABEL_VIDEO_SCREEN_DISPLAY_DESKTOP,
    (msg_hash_id_t)MENU_ENUM_SUBLABEL_VIDEO_SCREEN_DISPLAY_SHOWN,
    (msg_hash_id_t)MENU_ENUM_SUBLABEL_VIDEO_SCREEN_FILTER,
+   (msg_hash_id_t)MENU_ENUM_SUBLABEL_VIDEO_SCREEN_GAP,
    (msg_hash_id_t)MENU_ENUM_SUBLABEL_VIDEO_SCREEN_INTEGER,
    (msg_hash_id_t)MENU_ENUM_SUBLABEL_VIDEO_SCREEN_LAYOUT,
+   (msg_hash_id_t)MENU_ENUM_SUBLABEL_VIDEO_SCREEN_LAYOUT_OWN,
+   (msg_hash_id_t)MENU_ENUM_SUBLABEL_VIDEO_SCREEN_LAYOUT_SCREENS,
    (msg_hash_id_t)MENU_ENUM_SUBLABEL_VIDEO_SCREEN_OPACITY,
+   (msg_hash_id_t)MENU_ENUM_SUBLABEL_VIDEO_SCREEN_RATIO,
    (msg_hash_id_t)MENU_ENUM_SUBLABEL_VIDEO_SCREEN_SELECTED,
    (msg_hash_id_t)MENU_ENUM_SUBLABEL_VIDEO_SCREEN_SETTINGS,
    (msg_hash_id_t)MENU_ENUM_SUBLABEL_VIDEO_SCREEN_SHADER,
    (msg_hash_id_t)MENU_ENUM_SUBLABEL_VIDEO_SCREEN_SIZE,
+   (msg_hash_id_t)MENU_ENUM_SUBLABEL_VIDEO_SCREEN_SMALL_POSITION,
+   (msg_hash_id_t)MENU_ENUM_SUBLABEL_VIDEO_SCREEN_SMALL_SIZE,
+   (msg_hash_id_t)MENU_ENUM_SUBLABEL_VIDEO_SCREEN_SWAP,
    (msg_hash_id_t)MENU_ENUM_SUBLABEL_VIDEO_SCREEN_WINDOWS_RESTORE,
    (msg_hash_id_t)MENU_ENUM_SUBLABEL_VIDEO_SCREEN_WINDOW_FULLSCREEN,
    (msg_hash_id_t)MENU_ENUM_SUBLABEL_VIDEO_SCREEN_WINDOW_HEIGHT,
@@ -17378,6 +18567,15 @@ static const msg_hash_id_t msg_hash_sv_ids[] =
    (msg_hash_id_t)MENU_ENUM_SUBLABEL_VIDEO_WINDOW_WIDTH,
    (msg_hash_id_t)MENU_ENUM_SUBLABEL_VIDEO_XESS_DIRECTORY,
    (msg_hash_id_t)MENU_ENUM_SUBLABEL_VRR_RUNLOOP_ENABLE,
+   (msg_hash_id_t)MENU_ENUM_SUBLABEL_WIDGET_CORE_MESSAGE_POSITION,
+   (msg_hash_id_t)MENU_ENUM_SUBLABEL_WIDGET_LOAD_POSITION,
+   (msg_hash_id_t)MENU_ENUM_SUBLABEL_WIDGET_NOTIFICATION_POSITION,
+   (msg_hash_id_t)MENU_ENUM_SUBLABEL_WIDGET_VOLUME_BLUE,
+   (msg_hash_id_t)MENU_ENUM_SUBLABEL_WIDGET_VOLUME_GREEN,
+   (msg_hash_id_t)MENU_ENUM_SUBLABEL_WIDGET_VOLUME_HEIGHT,
+   (msg_hash_id_t)MENU_ENUM_SUBLABEL_WIDGET_VOLUME_POSITION,
+   (msg_hash_id_t)MENU_ENUM_SUBLABEL_WIDGET_VOLUME_RED,
+   (msg_hash_id_t)MENU_ENUM_SUBLABEL_WIDGET_VOLUME_ROUNDING,
    (msg_hash_id_t)MENU_ENUM_SUBLABEL_WIFI_DRIVER,
    (msg_hash_id_t)MENU_ENUM_SUBLABEL_WIFI_SETTINGS,
    (msg_hash_id_t)MENU_ENUM_SUBLABEL_WIN32_POWER_PLAN,
@@ -17389,11 +18587,13 @@ static const msg_hash_id_t msg_hash_sv_ids[] =
    (msg_hash_id_t)MENU_ENUM_SUBLABEL_XMB_ENTRY_ICONS,
    (msg_hash_id_t)MENU_ENUM_SUBLABEL_XMB_LAYOUT,
    (msg_hash_id_t)MENU_ENUM_SUBLABEL_XMB_MAIN_MENU_ENABLE_SETTINGS,
+   (msg_hash_id_t)MENU_ENUM_SUBLABEL_XMB_PLASTIC_EFFECT_ENABLE,
    (msg_hash_id_t)MENU_ENUM_SUBLABEL_XMB_RIBBON_BLOOM_ENABLE,
    (msg_hash_id_t)MENU_ENUM_SUBLABEL_XMB_RIBBON_ENABLE,
    (msg_hash_id_t)MENU_ENUM_SUBLABEL_XMB_RIBBON_OPACITY,
    (msg_hash_id_t)MENU_ENUM_SUBLABEL_XMB_RIBBON_PARTICLES_ENABLE,
    (msg_hash_id_t)MENU_ENUM_SUBLABEL_XMB_SHADOWS_ENABLE,
+   (msg_hash_id_t)MENU_ENUM_SUBLABEL_XMB_SUBMENU_BACKGROUND_ICONS,
    (msg_hash_id_t)MENU_ENUM_SUBLABEL_XMB_THEME,
    (msg_hash_id_t)MENU_ENUM_SUBLABEL_XMB_TITLE_ICONS,
    (msg_hash_id_t)MENU_ENUM_SUBLABEL_XMB_VERTICAL_THUMBNAILS,
@@ -17507,6 +18707,7 @@ static const msg_hash_id_t msg_hash_sv_ids[] =
    (msg_hash_id_t)MSG_CONFIG_DIRECTORY_NOT_SET,
    (msg_hash_id_t)MSG_CONFIG_OVERRIDE_LOADED,
    (msg_hash_id_t)MSG_CONFIRM_DELETE_STATE,
+   (msg_hash_id_t)MSG_CONFIRM_PORT_RESET,
    (msg_hash_id_t)MSG_CONNECTED_TO,
    (msg_hash_id_t)MSG_CONNECTING_TO_NETPLAY_HOST,
    (msg_hash_id_t)MSG_CONNECTING_TO_PORT,
@@ -17550,6 +18751,7 @@ static const msg_hash_id_t msg_hash_sv_ids[] =
    (msg_hash_id_t)MSG_CORE_OPTIONS_FLUSHED,
    (msg_hash_id_t)MSG_CORE_OPTIONS_FLUSH_FAILED,
    (msg_hash_id_t)MSG_CORE_OPTIONS_RESET,
+   (msg_hash_id_t)MSG_CORE_OPTIONS_UNREAD,
    (msg_hash_id_t)MSG_CORE_REMAP_FILE_LOADED,
    (msg_hash_id_t)MSG_CORE_RESTORATION_ALREADY_INSTALLED,
    (msg_hash_id_t)MSG_CORE_RESTORATION_COMPLETE,
@@ -17623,6 +18825,17 @@ static const msg_hash_id_t msg_hash_sv_ids[] =
    (msg_hash_id_t)MSG_DOWNLOAD_FAILED,
    (msg_hash_id_t)MSG_DRIVE_NUMBER,
    (msg_hash_id_t)MSG_DUMPING_DISC,
+   (msg_hash_id_t)MSG_EDIT_CORE_MESSAGE,
+   (msg_hash_id_t)MSG_EDIT_LOAD_WIDGET,
+   (msg_hash_id_t)MSG_EDIT_MEDIA_CONTROLS,
+   (msg_hash_id_t)MSG_EDIT_NOTIFICATION_STACK,
+   (msg_hash_id_t)MSG_EDIT_PLAYBACK_WIDGET,
+   (msg_hash_id_t)MSG_EDIT_SCREENSHOT_WIDGET,
+   (msg_hash_id_t)MSG_EDIT_STATS_WIDGET,
+   (msg_hash_id_t)MSG_EDIT_STATUS_WIDGET,
+   (msg_hash_id_t)MSG_EDIT_TRACKER_WIDGET,
+   (msg_hash_id_t)MSG_EDIT_UNLOCK_WIDGET,
+   (msg_hash_id_t)MSG_EDIT_VOLUME_WIDGET,
    (msg_hash_id_t)MSG_ENABLING_WIRELESS,
    (msg_hash_id_t)MSG_ERROR_LIBRETRO_CORE_REQUIRES_CONTENT,
    (msg_hash_id_t)MSG_ERROR_LIBRETRO_CORE_REQUIRES_SPECIAL_CONTENT,
@@ -17672,6 +18885,7 @@ static const msg_hash_id_t msg_hash_sv_ids[] =
    (msg_hash_id_t)MSG_FAILED_TO_RECEIVE_SRAM_DATA_FROM_HOST,
    (msg_hash_id_t)MSG_FAILED_TO_REMOVE_DISK_FROM_TRAY,
    (msg_hash_id_t)MSG_FAILED_TO_REMOVE_TEMPORARY_FILE,
+   (msg_hash_id_t)MSG_FAILED_TO_SAVE,
    (msg_hash_id_t)MSG_FAILED_TO_SAVE_SRAM,
    (msg_hash_id_t)MSG_FAILED_TO_SAVE_STATE_TO,
    (msg_hash_id_t)MSG_FAILED_TO_SEND_NICKNAME,
@@ -17693,6 +18907,7 @@ static const msg_hash_id_t msg_hash_sv_ids[] =
    (msg_hash_id_t)MSG_FETCHING_CORE_LIST,
    (msg_hash_id_t)MSG_FILE_ALREADY_EXISTS_SAVING_TO_BACKUP_BUFFER,
    (msg_hash_id_t)MSG_FILE_NOT_FOUND,
+   (msg_hash_id_t)MSG_FILE_UNREAD_NOT_SAVED,
    (msg_hash_id_t)MSG_FIRMWARE,
    (msg_hash_id_t)MSG_FIRST_RUN_DOWNLOAD_PROMPT,
    (msg_hash_id_t)MSG_FOLDER_SPECIFIC_CORE_OPTIONS_FOUND_AT,
@@ -17706,6 +18921,10 @@ static const msg_hash_id_t msg_hash_sv_ids[] =
    (msg_hash_id_t)MSG_FRAMES,
    (msg_hash_id_t)MSG_GAME_FOCUS_OFF,
    (msg_hash_id_t)MSG_GAME_FOCUS_ON,
+   (msg_hash_id_t)MSG_GAME_LAYOUTS_REMOVED,
+   (msg_hash_id_t)MSG_GAME_LAYOUTS_REMOVE_FAILED,
+   (msg_hash_id_t)MSG_GAME_LAYOUTS_SAVED,
+   (msg_hash_id_t)MSG_GAME_LAYOUTS_SAVE_FAILED,
    (msg_hash_id_t)MSG_GAME_REMAP_FILE_LOADED,
    (msg_hash_id_t)MSG_GAME_SPECIFIC_CORE_OPTIONS_FOUND_AT,
    (msg_hash_id_t)MSG_GOT_CONNECTION_FROM,
@@ -17752,6 +18971,7 @@ static const msg_hash_id_t msg_hash_sv_ids[] =
    (msg_hash_id_t)MSG_INPUT_OVERRIDE_FILENAME,
    (msg_hash_id_t)MSG_INPUT_PAD_PRESS_TO_FIND,
    (msg_hash_id_t)MSG_INPUT_PLAYS_AS_FULL,
+   (msg_hash_id_t)MSG_INPUT_PORT_TEST,
    (msg_hash_id_t)MSG_INPUT_PRESET_FILENAME,
    (msg_hash_id_t)MSG_INPUT_REMAP_FILENAME,
    (msg_hash_id_t)MSG_INPUT_REMAP_FIND_PRESS,
@@ -17816,8 +19036,45 @@ static const msg_hash_id_t msg_hash_sv_ids[] =
    (msg_hash_id_t)MSG_MANUAL_CONTENT_SCAN_PLAYLIST_CLEANUP,
    (msg_hash_id_t)MSG_MANUAL_CONTENT_SCAN_START,
    (msg_hash_id_t)MSG_MCP_SERVER_NOT_LISTENING,
+   (msg_hash_id_t)MSG_MEDIA_HIDE_DELAY,
+   (msg_hash_id_t)MSG_MEDIA_LAYOUT_ACTION,
+   (msg_hash_id_t)MSG_MEDIA_LAYOUT_ADD,
+   (msg_hash_id_t)MSG_MEDIA_LAYOUT_BACK,
    (msg_hash_id_t)MSG_MEDIA_LAYOUT_BLACK,
+   (msg_hash_id_t)MSG_MEDIA_LAYOUT_BUTTON_COLOR,
+   (msg_hash_id_t)MSG_MEDIA_LAYOUT_BUTTON_OPACITY,
+   (msg_hash_id_t)MSG_MEDIA_LAYOUT_CORNER_RADIUS,
+   MSG_HASH_ALIAS(MSG_OVERLAY_EDIT_RADIUS),
+   (msg_hash_id_t)MSG_MEDIA_LAYOUT_DRAG,
+   (msg_hash_id_t)MSG_MEDIA_LAYOUT_DUPLICATE,
+   (msg_hash_id_t)MSG_MEDIA_LAYOUT_EDIT,
+   (msg_hash_id_t)MSG_MEDIA_LAYOUT_EDIT_ITEM,
+   (msg_hash_id_t)MSG_MEDIA_LAYOUT_GROUPED,
+   (msg_hash_id_t)MSG_MEDIA_LAYOUT_HEIGHT,
+   MSG_HASH_ALIAS(MSG_OVERLAY_EDIT_HEIGHT),
+   (msg_hash_id_t)MSG_MEDIA_LAYOUT_ICON_DISC,
+   (msg_hash_id_t)MSG_MEDIA_LAYOUT_ICON_STYLE,
+   (msg_hash_id_t)MSG_MEDIA_LAYOUT_ICON_TILE,
+   (msg_hash_id_t)MSG_MEDIA_LAYOUT_MOVE_AS_GROUP,
+   (msg_hash_id_t)MSG_MEDIA_LAYOUT_PANEL_OPACITY,
+   (msg_hash_id_t)MSG_MEDIA_LAYOUT_PLAY,
    (msg_hash_id_t)MSG_MEDIA_LAYOUT_PURPLE,
+   (msg_hash_id_t)MSG_MEDIA_LAYOUT_QUEUE,
+   (msg_hash_id_t)MSG_MEDIA_LAYOUT_REMOVE,
+   (msg_hash_id_t)MSG_MEDIA_LAYOUT_RESET_ELEMENT,
+   (msg_hash_id_t)MSG_MEDIA_LAYOUT_SEEK,
+   (msg_hash_id_t)MSG_MEDIA_LAYOUT_SHORTCUT,
+   (msg_hash_id_t)MSG_MEDIA_LAYOUT_SHOW,
+   (msg_hash_id_t)MSG_MEDIA_LAYOUT_SINGLE,
+   (msg_hash_id_t)MSG_MEDIA_LAYOUT_SLATE,
+   (msg_hash_id_t)MSG_MEDIA_LAYOUT_SNAP_TO_GRID,
+   MSG_HASH_ALIAS(MSG_OVERLAY_EDIT_GRID),
+   (msg_hash_id_t)MSG_MEDIA_LAYOUT_STOP,
+   (msg_hash_id_t)MSG_MEDIA_LAYOUT_TIME,
+   (msg_hash_id_t)MSG_MEDIA_LAYOUT_WIDTH,
+   MSG_HASH_ALIAS(MSG_OVERLAY_EDIT_WIDTH),
+   (msg_hash_id_t)MSG_MEDIA_SEEK_STEP,
+   (msg_hash_id_t)MSG_MEDIA_SHOW_CONTROLS,
    (msg_hash_id_t)MSG_MEMORY,
    (msg_hash_id_t)MSG_MENU_FRAME_RATE_CONTENT,
    (msg_hash_id_t)MSG_MENU_FRAME_RATE_DISPLAY,
@@ -17851,6 +19108,8 @@ static const msg_hash_id_t msg_hash_sv_ids[] =
    (msg_hash_id_t)MSG_NETPLAY_KICKED_CLIENT_S,
    (msg_hash_id_t)MSG_NETPLAY_LAN_SCANNING,
    (msg_hash_id_t)MSG_NETPLAY_LAN_SCAN_COMPLETE,
+   (msg_hash_id_t)MSG_NETPLAY_LINK_JOINED,
+   (msg_hash_id_t)MSG_NETPLAY_LINK_LOST,
    (msg_hash_id_t)MSG_NETPLAY_NEED_CONTENT_LOADED,
    (msg_hash_id_t)MSG_NETPLAY_NOT_RETROARCH,
    (msg_hash_id_t)MSG_NETPLAY_OUT_OF_DATE,
@@ -17869,6 +19128,7 @@ static const msg_hash_id_t msg_hash_sv_ids[] =
    (msg_hash_id_t)MSG_NETPLAY_YOU_HAVE_JOINED_AS_PLAYER_N,
    (msg_hash_id_t)MSG_NETPLAY_YOU_HAVE_JOINED_WITH_INPUT_DEVICES_S,
    (msg_hash_id_t)MSG_NETPLAY_YOU_HAVE_LEFT_THE_GAME,
+   (msg_hash_id_t)MSG_NFC_TAG_INVALID,
    (msg_hash_id_t)MSG_NO_ARGUMENTS_SUPPLIED_AND_NO_MENU_BUILTIN,
    (msg_hash_id_t)MSG_NO_CONTENT_STARTING_DUMMY_CORE,
    (msg_hash_id_t)MSG_NO_DISC_INSERTED,
@@ -17895,6 +19155,172 @@ static const msg_hash_id_t msg_hash_sv_ids[] =
    (msg_hash_id_t)MSG_OPENXR_SESSION_ENDED,
    (msg_hash_id_t)MSG_OPENXR_UNAVAILABLE,
    (msg_hash_id_t)MSG_OSK_OVERLAY_NOT_SET,
+   (msg_hash_id_t)MSG_OVERLAY_BROWSE_PRESETS,
+   (msg_hash_id_t)MSG_OVERLAY_EDIT_ADD,
+   (msg_hash_id_t)MSG_OVERLAY_EDIT_ADD_ARCADE_STICK,
+   (msg_hash_id_t)MSG_OVERLAY_EDIT_ADD_CONTROL,
+   (msg_hash_id_t)MSG_OVERLAY_EDIT_ADD_DPAD,
+   (msg_hash_id_t)MSG_OVERLAY_EDIT_ADD_FADER_H,
+   (msg_hash_id_t)MSG_OVERLAY_EDIT_ADD_FADER_V,
+   (msg_hash_id_t)MSG_OVERLAY_EDIT_ADD_KNOB,
+   (msg_hash_id_t)MSG_OVERLAY_EDIT_ADD_LATCH,
+   (msg_hash_id_t)MSG_OVERLAY_EDIT_ADD_LED,
+   (msg_hash_id_t)MSG_OVERLAY_EDIT_ADD_SELECTOR,
+   (msg_hash_id_t)MSG_OVERLAY_EDIT_ADD_STICK_LEFT,
+   (msg_hash_id_t)MSG_OVERLAY_EDIT_ADD_STICK_RIGHT,
+   (msg_hash_id_t)MSG_OVERLAY_EDIT_ADD_SWITCH,
+   (msg_hash_id_t)MSG_OVERLAY_EDIT_ADD_TWINS,
+   (msg_hash_id_t)MSG_OVERLAY_EDIT_ALIGN,
+   (msg_hash_id_t)MSG_OVERLAY_EDIT_ANALOG_SETTINGS,
+   (msg_hash_id_t)MSG_OVERLAY_EDIT_ANIM_MS,
+   (msg_hash_id_t)MSG_OVERLAY_EDIT_ANIM_OPACITY,
+   (msg_hash_id_t)MSG_OVERLAY_EDIT_ANIM_SCALE,
+   (msg_hash_id_t)MSG_OVERLAY_EDIT_ANIM_TRIGGER,
+   (msg_hash_id_t)MSG_OVERLAY_EDIT_ARRANGE,
+   (msg_hash_id_t)MSG_OVERLAY_EDIT_BACK,
+   (msg_hash_id_t)MSG_OVERLAY_EDIT_BINDING,
+   (msg_hash_id_t)MSG_OVERLAY_EDIT_CLEAR_PAIR,
+   (msg_hash_id_t)MSG_OVERLAY_EDIT_COLUMN,
+   (msg_hash_id_t)MSG_OVERLAY_EDIT_CONFIRM_PAGE,
+   (msg_hash_id_t)MSG_OVERLAY_EDIT_CONFIRM_STYLE,
+   (msg_hash_id_t)MSG_OVERLAY_EDIT_CONTROL,
+   (msg_hash_id_t)MSG_OVERLAY_EDIT_COPY,
+   (msg_hash_id_t)MSG_OVERLAY_EDIT_COPY_PAGE,
+   (msg_hash_id_t)MSG_OVERLAY_EDIT_COPY_STYLE,
+   (msg_hash_id_t)MSG_OVERLAY_EDIT_COPY_TO,
+   MSG_HASH_ALIAS(MSG_TILES_COPY_TO),
+   (msg_hash_id_t)MSG_OVERLAY_EDIT_DETENT,
+   (msg_hash_id_t)MSG_OVERLAY_EDIT_DIGITAL_THRESHOLD,
+   (msg_hash_id_t)MSG_OVERLAY_EDIT_DISCARD,
+   (msg_hash_id_t)MSG_OVERLAY_EDIT_DUPLICATE_PAGE,
+   (msg_hash_id_t)MSG_OVERLAY_EDIT_DUPLICATE_PAIR,
+   (msg_hash_id_t)MSG_OVERLAY_EDIT_EFFECT_SPEED,
+   (msg_hash_id_t)MSG_OVERLAY_EDIT_EMPTY,
+   (msg_hash_id_t)MSG_OVERLAY_EDIT_ERROR,
+   (msg_hash_id_t)MSG_OVERLAY_EDIT_FEEL,
+   (msg_hash_id_t)MSG_OVERLAY_EDIT_FILL,
+   (msg_hash_id_t)MSG_OVERLAY_EDIT_FINISH,
+   (msg_hash_id_t)MSG_OVERLAY_EDIT_FIT_LANDSCAPE,
+   (msg_hash_id_t)MSG_OVERLAY_EDIT_FIT_PORTRAIT,
+   (msg_hash_id_t)MSG_OVERLAY_EDIT_FOLLOW_PAGE,
+   (msg_hash_id_t)MSG_OVERLAY_EDIT_FRONT,
+   (msg_hash_id_t)MSG_OVERLAY_EDIT_GRIP_BUTTON,
+   (msg_hash_id_t)MSG_OVERLAY_EDIT_GROUP,
+   (msg_hash_id_t)MSG_OVERLAY_EDIT_GROW,
+   (msg_hash_id_t)MSG_OVERLAY_EDIT_HIT_HEIGHT,
+   (msg_hash_id_t)MSG_OVERLAY_EDIT_HIT_WIDTH,
+   (msg_hash_id_t)MSG_OVERLAY_EDIT_HOLD_POSITION,
+   (msg_hash_id_t)MSG_OVERLAY_EDIT_ILLUMINATION,
+   (msg_hash_id_t)MSG_OVERLAY_EDIT_INVALID_PAGE_NAME,
+   (msg_hash_id_t)MSG_OVERLAY_EDIT_LAYOUT,
+   (msg_hash_id_t)MSG_OVERLAY_EDIT_LED,
+   (msg_hash_id_t)MSG_OVERLAY_EDIT_LED_COLOR,
+   (msg_hash_id_t)MSG_OVERLAY_EDIT_LED_OPACITY,
+   (msg_hash_id_t)MSG_OVERLAY_EDIT_LINK_PAGE,
+   (msg_hash_id_t)MSG_OVERLAY_EDIT_LINK_TO,
+   (msg_hash_id_t)MSG_OVERLAY_EDIT_LOADING,
+   (msg_hash_id_t)MSG_OVERLAY_EDIT_LOAD_STYLE,
+   (msg_hash_id_t)MSG_OVERLAY_EDIT_LOCK,
+   (msg_hash_id_t)MSG_OVERLAY_EDIT_MATCH_TOUCH,
+   (msg_hash_id_t)MSG_OVERLAY_EDIT_MORE_BINDS,
+   (msg_hash_id_t)MSG_OVERLAY_EDIT_MORE_PAGES,
+   (msg_hash_id_t)MSG_OVERLAY_EDIT_MOVE_PAGE,
+   (msg_hash_id_t)MSG_OVERLAY_EDIT_MOVE_TO,
+   MSG_HASH_ALIAS(MSG_TILES_MOVE_TO),
+   (msg_hash_id_t)MSG_OVERLAY_EDIT_NEW_LANDSCAPE,
+   (msg_hash_id_t)MSG_OVERLAY_EDIT_NEW_PAGE,
+   (msg_hash_id_t)MSG_OVERLAY_EDIT_NEW_PORTRAIT,
+   (msg_hash_id_t)MSG_OVERLAY_EDIT_NO_SNAP,
+   (msg_hash_id_t)MSG_OVERLAY_EDIT_PAGE,
+   (msg_hash_id_t)MSG_OVERLAY_EDIT_PAGES,
+   (msg_hash_id_t)MSG_OVERLAY_EDIT_PAGE_LINKED,
+   (msg_hash_id_t)MSG_OVERLAY_EDIT_PAIR_WITH,
+   (msg_hash_id_t)MSG_OVERLAY_EDIT_PASTE,
+   (msg_hash_id_t)MSG_OVERLAY_EDIT_PASTE_STYLE,
+   (msg_hash_id_t)MSG_OVERLAY_EDIT_PULSE,
+   (msg_hash_id_t)MSG_OVERLAY_EDIT_REDO,
+   (msg_hash_id_t)MSG_OVERLAY_EDIT_REMOVE,
+   (msg_hash_id_t)MSG_OVERLAY_EDIT_REMOVE_PAGE,
+   (msg_hash_id_t)MSG_OVERLAY_EDIT_RENAME_PAGE,
+   (msg_hash_id_t)MSG_OVERLAY_EDIT_RESET,
+   (msg_hash_id_t)MSG_OVERLAY_EDIT_ROTATION,
+   (msg_hash_id_t)MSG_OVERLAY_EDIT_ROW,
+   (msg_hash_id_t)MSG_OVERLAY_EDIT_SAVE,
+   (msg_hash_id_t)MSG_OVERLAY_EDIT_SAVE_COPY,
+   (msg_hash_id_t)MSG_OVERLAY_EDIT_SAVING,
+   (msg_hash_id_t)MSG_OVERLAY_EDIT_SHAPE,
+   (msg_hash_id_t)MSG_OVERLAY_EDIT_SHRINK,
+   (msg_hash_id_t)MSG_OVERLAY_EDIT_SLIDE,
+   (msg_hash_id_t)MSG_OVERLAY_EDIT_SLOT_1,
+   (msg_hash_id_t)MSG_OVERLAY_EDIT_SLOT_2,
+   (msg_hash_id_t)MSG_OVERLAY_EDIT_SLOT_3,
+   (msg_hash_id_t)MSG_OVERLAY_EDIT_SNAP,
+   (msg_hash_id_t)MSG_OVERLAY_EDIT_SNAPPING,
+   (msg_hash_id_t)MSG_OVERLAY_EDIT_SOURCE,
+   (msg_hash_id_t)MSG_OVERLAY_EDIT_SPACE_X,
+   (msg_hash_id_t)MSG_OVERLAY_EDIT_SPACE_Y,
+   (msg_hash_id_t)MSG_OVERLAY_EDIT_STICK_DAMPING,
+   (msg_hash_id_t)MSG_OVERLAY_EDIT_STICK_DEADZONE,
+   (msg_hash_id_t)MSG_OVERLAY_EDIT_STICK_FLOATING,
+   (msg_hash_id_t)MSG_OVERLAY_EDIT_STICK_GATE,
+   (msg_hash_id_t)MSG_OVERLAY_EDIT_STICK_HAPTICS,
+   (msg_hash_id_t)MSG_OVERLAY_EDIT_STICK_REACTIVE,
+   (msg_hash_id_t)MSG_OVERLAY_EDIT_STICK_SENSITIVITY,
+   (msg_hash_id_t)MSG_OVERLAY_EDIT_STICK_SPRING,
+   (msg_hash_id_t)MSG_OVERLAY_EDIT_STICK_TRAVEL,
+   (msg_hash_id_t)MSG_OVERLAY_EDIT_STORE_STYLE,
+   (msg_hash_id_t)MSG_OVERLAY_EDIT_STROKE,
+   (msg_hash_id_t)MSG_OVERLAY_EDIT_STROKE_WIDTH,
+   (msg_hash_id_t)MSG_OVERLAY_EDIT_STYLE,
+   (msg_hash_id_t)MSG_OVERLAY_EDIT_STYLES,
+   (msg_hash_id_t)MSG_OVERLAY_EDIT_TEST,
+   (msg_hash_id_t)MSG_OVERLAY_EDIT_TEST_STICK,
+   (msg_hash_id_t)MSG_OVERLAY_EDIT_TEST_TOGGLE,
+   (msg_hash_id_t)MSG_OVERLAY_EDIT_TEST_TRAVEL,
+   (msg_hash_id_t)MSG_OVERLAY_EDIT_TOOLS,
+   (msg_hash_id_t)MSG_OVERLAY_EDIT_TRACE,
+   (msg_hash_id_t)MSG_OVERLAY_EDIT_TRACED,
+   (msg_hash_id_t)MSG_OVERLAY_EDIT_TRACE_FAILED,
+   (msg_hash_id_t)MSG_OVERLAY_EDIT_TRACE_ORIGINAL,
+   (msg_hash_id_t)MSG_OVERLAY_EDIT_TRACE_PROCEDURAL,
+   (msg_hash_id_t)MSG_OVERLAY_EDIT_TRACK_LIGHT,
+   (msg_hash_id_t)MSG_OVERLAY_EDIT_TRACK_WIDTH,
+   (msg_hash_id_t)MSG_OVERLAY_EDIT_TRANSFER,
+   (msg_hash_id_t)MSG_OVERLAY_EDIT_TURN_LIMIT,
+   (msg_hash_id_t)MSG_OVERLAY_EDIT_UNDO,
+   (msg_hash_id_t)MSG_OVERLAY_EDIT_UNGROUP,
+   (msg_hash_id_t)MSG_OVERLAY_EDIT_UNLINK_PAGE,
+   (msg_hash_id_t)MSG_OVERLAY_EDIT_UNLOCK,
+   (msg_hash_id_t)MSG_OVERLAY_EDIT_X,
+   (msg_hash_id_t)MSG_OVERLAY_EDIT_Y,
+   (msg_hash_id_t)MSG_OVERLAY_QR_ADD_PAGE,
+   (msg_hash_id_t)MSG_OVERLAY_QR_CLOSE,
+   (msg_hash_id_t)MSG_OVERLAY_QR_COPY,
+   (msg_hash_id_t)MSG_OVERLAY_QR_FAILED,
+   (msg_hash_id_t)MSG_OVERLAY_QR_HELP,
+   (msg_hash_id_t)MSG_OVERLAY_QR_IMPORT,
+   (msg_hash_id_t)MSG_OVERLAY_QR_INSERT,
+   (msg_hash_id_t)MSG_OVERLAY_QR_INVALID,
+   (msg_hash_id_t)MSG_OVERLAY_QR_MISSING_PAGE,
+   (msg_hash_id_t)MSG_OVERLAY_QR_OPTIONS,
+   (msg_hash_id_t)MSG_OVERLAY_QR_PAGE_FAILED,
+   (msg_hash_id_t)MSG_OVERLAY_QR_PASTE,
+   MSG_HASH_ALIAS(MSG_PROFILE_QR_PASTE),
+   (msg_hash_id_t)MSG_OVERLAY_QR_RASTER,
+   (msg_hash_id_t)MSG_OVERLAY_QR_SCAN,
+   (msg_hash_id_t)MSG_OVERLAY_QR_SHARE,
+   (msg_hash_id_t)MSG_OVERLAY_QR_SHARE_PAGE,
+   (msg_hash_id_t)MSG_OVERLAY_QR_TOO_LARGE,
+   (msg_hash_id_t)MSG_OVERLAY_QR_TOO_MANY,
+   (msg_hash_id_t)MSG_OVERLAY_STYLE_APPLIED,
+   (msg_hash_id_t)MSG_OVERLAY_STYLE_COPIED,
+   (msg_hash_id_t)MSG_OVERLAY_STYLE_EMPTY,
+   (msg_hash_id_t)MSG_OVERLAY_STYLE_MATCH,
+   (msg_hash_id_t)MSG_OVERLAY_STYLE_READ_FAILED,
+   (msg_hash_id_t)MSG_OVERLAY_STYLE_SAVED,
+   (msg_hash_id_t)MSG_OVERLAY_STYLE_SOURCE,
+   (msg_hash_id_t)MSG_OVERLAY_STYLE_TARGET,
+   (msg_hash_id_t)MSG_OVERLAY_STYLE_WRITE_FAILED,
    (msg_hash_id_t)MSG_OVERRIDES_ACTIVE_NOT_SAVING,
    (msg_hash_id_t)MSG_OVERRIDES_ERROR_REMOVING,
    (msg_hash_id_t)MSG_OVERRIDES_ERROR_SAVING,
@@ -17902,10 +19328,12 @@ static const msg_hash_id_t msg_hash_sv_ids[] =
    (msg_hash_id_t)MSG_OVERRIDES_REMOVED_SUCCESSFULLY,
    (msg_hash_id_t)MSG_OVERRIDES_SAVED_SUCCESSFULLY,
    (msg_hash_id_t)MSG_OVERRIDES_UNLOADED_SUCCESSFULLY,
+   (msg_hash_id_t)MSG_OVERRIDES_UNREAD,
    (msg_hash_id_t)MSG_OZONE_CONFIRM_OPEN,
    (msg_hash_id_t)MSG_OZONE_CONFIRM_OPTIONS,
    (msg_hash_id_t)MSG_OZONE_FOOTER_MORE,
    (msg_hash_id_t)MSG_OZONE_HIDE_DETAILS,
+   (msg_hash_id_t)MSG_OZONE_PAGE_NAVIGATION,
    (msg_hash_id_t)MSG_OZONE_RANDOM_GAME,
    (msg_hash_id_t)MSG_OZONE_RANDOM_PLAYLIST,
    (msg_hash_id_t)MSG_OZONE_RESTORE_PLAYLIST_ORDER,
@@ -18053,6 +19481,7 @@ static const msg_hash_id_t msg_hash_sv_ids[] =
    (msg_hash_id_t)MSG_PIX16_WIZ_TYPE_NAME,
    (msg_hash_id_t)MSG_PIX16_WIZ_USE_FOLDER,
    (msg_hash_id_t)MSG_PIX16_YES,
+   (msg_hash_id_t)MSG_PLAYLIST_ENTRIES_UNCHECKED,
    (msg_hash_id_t)MSG_PLAYLIST_MANAGER_CLEANING_PLAYLIST,
    (msg_hash_id_t)MSG_PLAYLIST_MANAGER_CORES_RESET,
    (msg_hash_id_t)MSG_PLAYLIST_MANAGER_PLAYLIST_CLEANED,
@@ -18076,6 +19505,25 @@ static const msg_hash_id_t msg_hash_sv_ids[] =
    (msg_hash_id_t)MSG_PRESS_AGAIN_TO_QUIT,
    (msg_hash_id_t)MSG_PRESS_AGAIN_TO_RESET,
    (msg_hash_id_t)MSG_PRIVATE_OR_SHARED_ADDRESS,
+   (msg_hash_id_t)MSG_PROFILE_QR_APPLIED,
+   (msg_hash_id_t)MSG_PROFILE_QR_CHANGED,
+   (msg_hash_id_t)MSG_PROFILE_QR_CONFIRM,
+   (msg_hash_id_t)MSG_PROFILE_QR_DIAG,
+   (msg_hash_id_t)MSG_PROFILE_QR_ERROR,
+   (msg_hash_id_t)MSG_PROFILE_QR_FOUND,
+   (msg_hash_id_t)MSG_PROFILE_QR_HELP,
+   (msg_hash_id_t)MSG_PROFILE_QR_INVALID,
+   (msg_hash_id_t)MSG_PROFILE_QR_INVITE,
+   (msg_hash_id_t)MSG_PROFILE_QR_JOIN_PASTE,
+   (msg_hash_id_t)MSG_PROFILE_QR_JOIN_SCAN,
+   (msg_hash_id_t)MSG_PROFILE_QR_MISSING,
+   (msg_hash_id_t)MSG_PROFILE_QR_MORE,
+   (msg_hash_id_t)MSG_PROFILE_QR_PAD,
+   (msg_hash_id_t)MSG_PROFILE_QR_SAME,
+   (msg_hash_id_t)MSG_PROFILE_QR_SCAN,
+   (msg_hash_id_t)MSG_PROFILE_QR_SHARE,
+   (msg_hash_id_t)MSG_PROFILE_QR_UNDO,
+   (msg_hash_id_t)MSG_PROFILE_QR_WAIT,
    (msg_hash_id_t)MSG_PRUNING_CORE_BACKUP_HISTORY,
    (msg_hash_id_t)MSG_PUBLIC_ADDRESS,
    (msg_hash_id_t)MSG_PYROWAVE_INCOMING,
@@ -18085,16 +19533,45 @@ static const msg_hash_id_t msg_hash_sv_ids[] =
    (msg_hash_id_t)MSG_READ_ONLY,
    (msg_hash_id_t)MSG_READ_WRITE,
    (msg_hash_id_t)MSG_RECORDING_GAME_ONLY_UNSUPPORTED,
+   (msg_hash_id_t)MSG_RECORDING_STOPPED_BY_ERROR,
    (msg_hash_id_t)MSG_RECORDING_TERMINATED_DUE_TO_RESIZE,
    (msg_hash_id_t)MSG_RECORDING_TO,
    (msg_hash_id_t)MSG_REDIRECTING_CHEATFILE_TO,
    (msg_hash_id_t)MSG_REDIRECTING_SAVEFILE_TO,
    (msg_hash_id_t)MSG_REDIRECTING_SAVESTATE_TO,
+   (msg_hash_id_t)MSG_REMAPS_UNREAD,
    (msg_hash_id_t)MSG_REMAP_FILE_FLUSHED,
    (msg_hash_id_t)MSG_REMAP_FILE_FLUSH_FAILED,
    (msg_hash_id_t)MSG_REMAP_FILE_REMOVED_SUCCESSFULLY,
    (msg_hash_id_t)MSG_REMAP_FILE_RESET,
    (msg_hash_id_t)MSG_REMAP_FILE_SAVED_SUCCESSFULLY,
+   (msg_hash_id_t)MSG_REMOTE_PAD_ADDRESS,
+   (msg_hash_id_t)MSG_REMOTE_PAD_AUTO_OFF,
+   (msg_hash_id_t)MSG_REMOTE_PAD_AUTO_ON,
+   (msg_hash_id_t)MSG_REMOTE_PAD_CLOSE,
+   (msg_hash_id_t)MSG_REMOTE_PAD_CONNECTED,
+   (msg_hash_id_t)MSG_REMOTE_PAD_CURRENT,
+   (msg_hash_id_t)MSG_REMOTE_PAD_DISABLE,
+   (msg_hash_id_t)MSG_REMOTE_PAD_ENABLE,
+   (msg_hash_id_t)MSG_REMOTE_PAD_FIND,
+   (msg_hash_id_t)MSG_REMOTE_PAD_FORGET,
+   (msg_hash_id_t)MSG_REMOTE_PAD_INVALID,
+   (msg_hash_id_t)MSG_REMOTE_PAD_LAYOUT,
+   (msg_hash_id_t)MSG_REMOTE_PAD_LOST,
+   (msg_hash_id_t)MSG_REMOTE_PAD_MENU,
+   (msg_hash_id_t)MSG_REMOTE_PAD_NAME,
+   (msg_hash_id_t)MSG_REMOTE_PAD_NAME_INVALID,
+   (msg_hash_id_t)MSG_REMOTE_PAD_NEARBY,
+   (msg_hash_id_t)MSG_REMOTE_PAD_NONE,
+   (msg_hash_id_t)MSG_REMOTE_PAD_RECEIVE,
+   (msg_hash_id_t)MSG_REMOTE_PAD_RECENT,
+   (msg_hash_id_t)MSG_REMOTE_PAD_RELEASE,
+   (msg_hash_id_t)MSG_REMOTE_PAD_SCAN,
+   (msg_hash_id_t)MSG_REMOTE_PAD_SEARCHING,
+   (msg_hash_id_t)MSG_REMOTE_PAD_SENDING,
+   (msg_hash_id_t)MSG_REMOTE_PAD_SHOW,
+   (msg_hash_id_t)MSG_REMOTE_PAD_TEST,
+   (msg_hash_id_t)MSG_REMOTE_PAD_TRUST,
    (msg_hash_id_t)MSG_REMOVABLE_STORAGE,
    (msg_hash_id_t)MSG_REMOVED_DISK_FROM_TRAY,
    (msg_hash_id_t)MSG_REMOVING_TEMPORARY_CONTENT_FILE,
@@ -18142,6 +19619,10 @@ static const msg_hash_id_t msg_hash_sv_ids[] =
    (msg_hash_id_t)MSG_SAVED_STATE_TO_SLOT,
    (msg_hash_id_t)MSG_SAVED_STATE_TO_SLOT_AUTO,
    (msg_hash_id_t)MSG_SAVED_SUCCESSFULLY_TO,
+   (msg_hash_id_t)MSG_SAVE_NAME_NOT_FOR_SMB,
+   (msg_hash_id_t)MSG_SAVE_RECOVERED_FROM,
+   (msg_hash_id_t)MSG_SAVE_RECOVERED_NOT_USED,
+   (msg_hash_id_t)MSG_SAVE_WRITE_RECOVERED_TO,
    (msg_hash_id_t)MSG_SAVING_RAM_TYPE,
    (msg_hash_id_t)MSG_SAVING_STATE,
    (msg_hash_id_t)MSG_SCANNING,
@@ -18158,6 +19639,10 @@ static const msg_hash_id_t msg_hash_sv_ids[] =
    (msg_hash_id_t)MSG_SCAN_SMB_NO_SHARE,
    (msg_hash_id_t)MSG_SCAN_SMB_SHARE_DIFFERS,
    (msg_hash_id_t)MSG_SCREENSHOT_SAVED,
+   (msg_hash_id_t)MSG_SCREENS_SWAPPED,
+   (msg_hash_id_t)MSG_SCREEN_LAYOUT_NONE_TICKED,
+   (msg_hash_id_t)MSG_SCREEN_LAYOUT_ONE_EACH,
+   (msg_hash_id_t)MSG_SCREEN_LAYOUT_ONE_SCREEN,
    (msg_hash_id_t)MSG_SCREEN_RESOLUTION_APPLYING_DEFAULT,
    (msg_hash_id_t)MSG_SCREEN_RESOLUTION_APPLYING_DESC,
    (msg_hash_id_t)MSG_SCREEN_RESOLUTION_APPLYING_NO_DESC,
@@ -18171,6 +19656,7 @@ static const msg_hash_id_t msg_hash_sv_ids[] =
    (msg_hash_id_t)MSG_SENDING_COMMAND,
    (msg_hash_id_t)MSG_SESSION_CONSOLE_FAILED,
    (msg_hash_id_t)MSG_SESSION_GNU_UNIQUE,
+   (msg_hash_id_t)MSG_SESSION_HW_RENDER,
    (msg_hash_id_t)MSG_SESSION_INVALID_CONTENT,
    (msg_hash_id_t)MSG_SESSION_LINKED,
    (msg_hash_id_t)MSG_SESSION_LINK_RELEASED,
@@ -18194,8 +19680,43 @@ static const msg_hash_id_t msg_hash_sv_ids[] =
    (msg_hash_id_t)MSG_SRAM_WILL_NOT_BE_SAVED,
    (msg_hash_id_t)MSG_STARTING_MOVIE_PLAYBACK,
    (msg_hash_id_t)MSG_STARTING_MOVIE_RECORD_TO,
+   (msg_hash_id_t)MSG_STATE_KEPT,
    (msg_hash_id_t)MSG_STATE_SIZE,
+   (msg_hash_id_t)MSG_SWAP_SCREENS_HEADSET,
+   (msg_hash_id_t)MSG_SWAP_SCREENS_SESSION,
    (msg_hash_id_t)MSG_TAKING_SCREENSHOT,
+   (msg_hash_id_t)MSG_TILES_BATCH_RESULT,
+   (msg_hash_id_t)MSG_TILES_CLEAR_CLIPBOARD,
+   (msg_hash_id_t)MSG_TILES_CLEAR_SELECTION,
+   (msg_hash_id_t)MSG_TILES_COPY_FAILED,
+   (msg_hash_id_t)MSG_TILES_COPY_FILE,
+   (msg_hash_id_t)MSG_TILES_COPY_PATH,
+   (msg_hash_id_t)MSG_TILES_COPY_SELECTED,
+   (msg_hash_id_t)MSG_TILES_COPY_SELECTED_FILENAMES,
+   (msg_hash_id_t)MSG_TILES_COPY_SELECTED_PATHS,
+   (msg_hash_id_t)MSG_TILES_CUT_FILE,
+   (msg_hash_id_t)MSG_TILES_CUT_SELECTED,
+   (msg_hash_id_t)MSG_TILES_FILENAMES_COPIED,
+   (msg_hash_id_t)MSG_TILES_FILE_COPIED,
+   (msg_hash_id_t)MSG_TILES_FILE_EXISTS,
+   (msg_hash_id_t)MSG_TILES_FILE_MOVED,
+   (msg_hash_id_t)MSG_TILES_INVERT_SELECTION,
+   (msg_hash_id_t)MSG_TILES_MOVE_FILE,
+   (msg_hash_id_t)MSG_TILES_MOVE_INTO,
+   (msg_hash_id_t)MSG_TILES_PASTE_FAILED,
+   (msg_hash_id_t)MSG_TILES_PASTE_FILE,
+   (msg_hash_id_t)MSG_TILES_PASTE_INTO,
+   (msg_hash_id_t)MSG_TILES_PASTE_PATH,
+   (msg_hash_id_t)MSG_TILES_PATHS_COPIED,
+   (msg_hash_id_t)MSG_TILES_PATH_COPIED,
+   (msg_hash_id_t)MSG_TILES_READY_COPIES,
+   (msg_hash_id_t)MSG_TILES_READY_COPY,
+   (msg_hash_id_t)MSG_TILES_READY_MOVE,
+   (msg_hash_id_t)MSG_TILES_READY_MOVES,
+   (msg_hash_id_t)MSG_TILES_SELECTED,
+   (msg_hash_id_t)MSG_TILES_SELECT_ALL_FILES,
+   (msg_hash_id_t)MSG_TILES_SELECT_CLIPBOARD,
+   (msg_hash_id_t)MSG_TILES_TRANSFER_FAILED,
    (msg_hash_id_t)MSG_TLS_VERIFY_DISABLED,
    (msg_hash_id_t)MSG_TLS_VERIFY_FAILED,
    (msg_hash_id_t)MSG_TO,
@@ -18227,6 +19748,7 @@ static const msg_hash_id_t msg_hash_sv_ids[] =
    (msg_hash_id_t)MSG_VIEWPORT_SIZE_CALCULATION_FAILED,
    (msg_hash_id_t)MSG_VIRTUAL_DISK_TRAY_CLOSE,
    (msg_hash_id_t)MSG_VIRTUAL_DISK_TRAY_EJECT,
+   (msg_hash_id_t)MSG_VOLUME_WIDGET_PARAMETERS,
    (msg_hash_id_t)MSG_VRR_RUNLOOP_DISABLED,
    (msg_hash_id_t)MSG_VRR_RUNLOOP_ENABLED,
    (msg_hash_id_t)MSG_VULKAN_CUSTOM_DRIVER_CRASHED,
@@ -18251,6 +19773,14 @@ static const msg_hash_id_t msg_hash_sv_ids[] =
    (msg_hash_id_t)MSG_VULKAN_CUSTOM_DRIVER_WHY_START,
    (msg_hash_id_t)MSG_VULKAN_CUSTOM_DRIVER_XR_UNSUPPORTED,
    (msg_hash_id_t)MSG_WAITING_FOR_CLIENT,
+   (msg_hash_id_t)MSG_WIDGET_CENTER,
+   (msg_hash_id_t)MSG_WIDGET_FILENAME_COLOR,
+   (msg_hash_id_t)MSG_WIDGET_PROGRESS_COLOR,
+   (msg_hash_id_t)MSG_WIDGET_ROUNDING,
+   (msg_hash_id_t)MSG_WIDGET_SCORE_COLOR,
+   (msg_hash_id_t)MSG_WIDGET_SYSTEM_COLOR,
+   (msg_hash_id_t)MSG_WIDGET_TITLE_COLOR,
+   (msg_hash_id_t)MSG_WIDGET_UNLOCK_NAME_COLOR,
 #ifdef HAVE_LAKKA
    (msg_hash_id_t)MSG_WIFI_CONNECTING_TO,
    (msg_hash_id_t)MSG_WIFI_DISCONNECT_FROM,

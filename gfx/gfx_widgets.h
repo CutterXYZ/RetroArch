@@ -275,6 +275,7 @@ typedef struct dispgfx_widget
    gfx_surface_t *gfx_widgets_icons_textures[
    MENU_WIDGETS_ICON_LAST];
    gfx_widget_indicator_label_t indicator_labels[MENU_WIDGETS_ICON_SLOW_MOTION + 1];
+   gfx_widget_indicator_label_t remote_labels[5];
    uintptr_t gfx_widgets_generic_tag;
 
    size_t current_msgs_size;
@@ -303,6 +304,7 @@ typedef struct dispgfx_widget
    unsigned msg_queue_rect_start_x;
    unsigned msg_queue_position;
    uint32_t msg_queue_text_color;
+   gfx_widget_indicator_label_t task_error_label;
    gfx_widget_indicator_label_t queue_preview[4];
    unsigned msg_queue_internal_icon_size;
    unsigned msg_queue_icon_size_x;
@@ -579,11 +581,15 @@ void gfx_widgets_draw_idle_logo(void *data, uintptr_t texture);
 
 /* Both panel destinations hold NAME_MAX_LENGTH bytes. Keep the
  * stored count alongside the text, including on smaller targets. */
+static INLINE size_t gfx_widgets_status_length(size_t len)
+{
+   return len < NAME_MAX_LENGTH ? len : NAME_MAX_LENGTH - 1;
+}
+
 static INLINE size_t gfx_widgets_copy_status(char *dst,
       const char *src, size_t len)
 {
-   if (len >= NAME_MAX_LENGTH)
-      len = NAME_MAX_LENGTH - 1;
+   len = gfx_widgets_status_length(len);
    memcpy(dst, src, len);
    dst[len] = '\0';
    return len;
@@ -593,6 +599,7 @@ static INLINE size_t gfx_widgets_copy_status(char *dst,
 static INLINE void gfx_widgets_update_status(dispgfx_widget_t *widgets,
       const char *text, size_t len)
 {
+   len = gfx_widgets_status_length(len);
    if (len == widgets->gfx_widgets_status_text_len
          && !memcmp(widgets->gfx_widgets_status_text, text, len))
       return;

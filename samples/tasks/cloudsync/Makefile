@@ -15,6 +15,8 @@
 #    (network/cloud_sync_driver.c).
 #  - cloudsync_cutoff_test.py, by hand with a built retroarch: a server
 #    that goes away, or a retroarch that is killed, at each request.
+#  - cloudsync_missing_drive.py, likewise: what is synced is on a drive
+#    that is not there, or was deleted.
 #  - stack-check: no frame in tasks/task_cloudsync.c over the tree's
 #    4 KiB ceiling (CODING-GUIDELINES); its handler runs on a worker.
 #
@@ -93,6 +95,10 @@ ADDS_DEFS    := -DHAVE_THREADS -DRARCH_INTERNAL -DHAVE_CLOUDSYNC \
 # no pointer atomics builds it, on this host's backend
 ifneq ($(FORCE_LOCK),)
    ADDS_DEFS += -DTASK_CLOUDSYNC_FORCE_LOCK
+endif
+# OLD_ASIDES=1: skipping ".old" names, as where a rename leaves them
+ifneq ($(OLD_ASIDES),)
+   ADDS_DEFS += -DOLD_ASIDES
 endif
 
 CFLAGS += -Wall -pedantic -std=gnu99 -g1 -O1 -fno-omit-frame-pointer \

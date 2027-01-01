@@ -18,6 +18,10 @@ struct cloud_file
    char *version;
    /* What it came to be from: cloud_manifest_succeed() */
    char *was;
+   /* This device's file as it was when it had this hash; no @mtime, no
+    * telling */
+   int64_t bytes;
+   int64_t mtime;
 };
 
 typedef struct cloud_manifest
@@ -27,6 +31,8 @@ typedef struct cloud_manifest
    size_t capacity;
    /* The member being parsed: a CLOUD_MANIFEST_MEMBER_* */
    unsigned char parsing;
+   /* It is not all there for want of memory */
+   bool no_memory;
 } cloud_manifest_t;
 
 enum
@@ -34,7 +40,8 @@ enum
    CLOUD_MANIFEST_MEMBER_HASH = 0,
    CLOUD_MANIFEST_MEMBER_KEY,
    CLOUD_MANIFEST_MEMBER_VERSION,
-   CLOUD_MANIFEST_MEMBER_WAS
+   CLOUD_MANIFEST_MEMBER_WAS,
+   CLOUD_MANIFEST_MEMBER_STAT
 };
 
 static INLINE struct cloud_file *cloud_manifest_push(cloud_manifest_t *m)

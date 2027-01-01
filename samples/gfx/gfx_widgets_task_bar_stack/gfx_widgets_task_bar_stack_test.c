@@ -29,6 +29,7 @@
 
 #include "../../../configuration.h"
 #include "../../../gfx/gfx_widgets.h"
+#include "../../../input/remote_retropad_bar.h"
 #include "../../../gfx/gfx_display.h"
 #include "../../../gfx/gfx_animation.h"
 #include <compat/strl.h>
@@ -633,6 +634,9 @@ static void test_progress_labels(bool alternative)
 {
    retro_task_t task;
    disp_widget_msg_t *widget;
+   extern unsigned error_measures;
+   extern bool wide_error_label;
+   float error_x;
    char title[] = "Progress";
    int i;
 
@@ -688,6 +692,18 @@ static void test_progress_labels(bool alternative)
       text_record_reset();
       pump(1);
       CHECK(y_of("Long translated error") >= 0, "full translated error label");
+      error_x = text_record_x(1);
+      error_measures = 0;
+      text_record_reset();
+      pump(1);
+      CHECK(!error_measures, "unchanged error label reuses metrics");
+      wide_error_label = true;
+      text_record_reset();
+      pump(1);
+      CHECK(y_of("Wide translated error") >= 0
+            && text_record_x(1) == error_x + (alternative ? 0 : 64),
+            "compact error label reserves translated pixel width");
+      wide_error_label = false;
    }
    gfx_widgets_deinit(false);
 }
@@ -792,6 +808,42 @@ static void test_stack_preview(void)
    gfx_widgets_deinit(false);
 }
 
+static void test_remote_bar_labels(void)
+{
+   extern bool alternate_edit_label;
+   extern unsigned remote_measures;
+   video_frame_info_t info;
+   if (!widgets_up())
+   {
+      CHECK(false, "remote bar widget init");
+      return;
+   }
+   pump(1);
+   memset(&info, 0, sizeof(info));
+   info.disp_userdata = &s_disp;
+   info.widgets_userdata = dispwidget_get_ptr();
+   info.dims = VIDEO_SCALE_PACK(1920, 1080);
+   info.remote_pad_bar = REMOTE_BAR_OPEN | REMOTE_BAR_CONNECTED;
+   remote_measures = 0;
+   text_record_reset();
+   gfx_widgets_frame(&info);
+   info.remote_pad_bar |= REMOTE_BAR_EDIT << REMOTE_BAR_FOCUS_SHIFT;
+   gfx_widgets_frame(&info);
+   CHECK(remote_measures == 1 && y_of("Edit") >= 0,
+         "focus change reuses remote bar metrics");
+   alternate_edit_label = true;
+   text_record_reset();
+   gfx_widgets_frame(&info);
+   CHECK(remote_measures == 2 && y_of("Modify") >= 0,
+         "remote bar follows language changes");
+   gfx_widgets_iterate(&s_disp, s_settings, info.dims, false,
+         "/tmp/nonexistent-assets", "alternate.ttf", false);
+   gfx_widgets_frame(&info);
+   CHECK(remote_measures == 3, "font reload refreshes remote bar metrics");
+   alternate_edit_label = false;
+   gfx_widgets_deinit(false);
+}
+
 static void test_status_handoff(void)
 {
    extern char stub_status[NAME_MAX_LENGTH];
@@ -828,6 +880,7 @@ static void test_status_length(void)
    extern unsigned status_measures, pause_measures;
    float saved_line_height;
    extern bool alternate_pause_label;
+   char long_line[NAME_MAX_LENGTH + 2];
    const char label[] = "60 FPS";
    if (!widgets_up())
    {
@@ -947,6 +1000,20 @@ static void test_status_length(void)
    CHECK(pause_measures == 3 && y_of("Pause") >= 0,
          "language change refreshes pause text and width");
    alternate_pause_label = false;
+
+   memset(long_line, 'x', sizeof(long_line) - 1);
+   long_line[sizeof(long_line) - 1] = 0;
+   gfx_widgets_update_status(widgets, long_line, sizeof(long_line) - 1);
+   widgets->status_text_width = 123;
+   long_line[NAME_MAX_LENGTH - 1] = 'z';
+   gfx_widgets_update_status(widgets, long_line, sizeof(long_line) - 1);
+   CHECK(widgets->status_text_width == 123,
+         "truncated suffix preserves status width");
+   long_line[NAME_MAX_LENGTH - 2] = 'y';
+   gfx_widgets_update_status(widgets, long_line, sizeof(long_line) - 1);
+   CHECK(!widgets->status_text_width
+         && widgets->gfx_widgets_status_text[NAME_MAX_LENGTH - 2] == 'y',
+         "last visible character refreshes status width");
    gfx_widgets_update_status(widgets, "", 0);
    gfx_widgets_deinit(false);
 }
@@ -1597,9 +1664,10 @@ static void test_libretro_message(void)
 
 static void test_volume_icons(void)
 {
-   extern bool stub_capture_icons;
-   extern unsigned stub_icon_count, stub_icon_files;
+   extern bool stub_capture_icons, stub_decline_pause;
+   extern unsigned stub_icon_count, stub_icon_files, stub_icon_pixels;
    extern unsigned stub_icon_ink[MENU_WIDGETS_ICON_LAST];
+   stub_icon_pixels = 0;
    stub_capture_icons = true;
    if (!widgets_up())
    {
@@ -1614,14 +1682,80 @@ static void test_volume_icons(void)
          stub_icon_ink[MENU_WIDGETS_ICON_VOLUME_MIN] < stub_icon_ink[MENU_WIDGETS_ICON_VOLUME_MED] &&
          stub_icon_ink[MENU_WIDGETS_ICON_VOLUME_MED] < stub_icon_ink[MENU_WIDGETS_ICON_VOLUME_MAX],
          "volume icons add waves with gain");
+   CHECK(stub_icon_pixels == MENU_WIDGETS_ICON_LAST * 256u * 256u,
+         "full HD keeps native icon resolution");
    gfx_widget_volume_update_and_show(-3.0f, false);
    pump(1);
    CHECK(stub_icon_count == MENU_WIDGETS_ICON_LAST, "volume change reuses icons");
    dispwidget_get_ptr()->active = true;
+   stub_icon_pixels = 0;
+   dispwidget_get_ptr()->last_video_dims = VIDEO_SCALE_PACK(1280, 720);
+   gfx_widgets_reload_assets();
+   CHECK(stub_icon_pixels == MENU_WIDGETS_ICON_LAST * 128u * 128u,
+         "720p uses half-size icon uploads");
+   stub_icon_pixels = 0;
+   dispwidget_get_ptr()->last_video_dims = VIDEO_SCALE_PACK(480, 854);
+   gfx_widgets_reload_assets();
+   CHECK(stub_icon_pixels == MENU_WIDGETS_ICON_LAST * 64u * 64u,
+         "portrait icon size follows the short edge");
+   dispwidget_get_ptr()->active = false;
+   CHECK(stub_icon_count == 3 * MENU_WIDGETS_ICON_LAST && !stub_icon_files,
+         "asset reload regenerates shared icons once");
+   stub_icon_pixels = 0;
+   gfx_widgets_iterate(&s_disp, s_settings, VIDEO_SCALE_PACK(1280, 720), false,
+         "/tmp/nonexistent-assets", NULL, false);
+   gfx_widgets_iterate(&s_disp, s_settings, VIDEO_SCALE_PACK(480, 854), false,
+         "/tmp/nonexistent-assets", NULL, false);
+   gfx_widgets_iterate(&s_disp, s_settings, VIDEO_SCALE_PACK(480, 854), false,
+         "/tmp/nonexistent-assets", NULL, false);
+   CHECK(!stub_icon_pixels, "transient growth does not start an upload batch");
+   stub_decline_pause = true;
+   {
+      unsigned i;
+      for (i = 0; i < MENU_WIDGETS_ICON_LAST + 2; i++)
+      {
+         unsigned before = stub_icon_count;
+         pump(1);
+         CHECK(stub_icon_count <= before + 1, "resize upgrades at most one icon per frame");
+      }
+   }
+   stub_decline_pause = false;
+   pump(3);
+   CHECK(stub_icon_pixels == (MENU_WIDGETS_ICON_LAST - 1) * 256u * 256u &&
+         !stub_icon_files, "declined upgrade waits for a new layout");
+   gfx_widgets_iterate(&s_disp, s_settings, VIDEO_SCALE_PACK(1920, 1081), false,
+         "/tmp/nonexistent-assets", NULL, false);
+   pump(MENU_WIDGETS_ICON_LAST + 2);
+   CHECK(stub_icon_pixels == MENU_WIDGETS_ICON_LAST * 256u * 256u,
+         "next resize retries only the declined icon");
+   gfx_widgets_iterate(&s_disp, s_settings, VIDEO_SCALE_PACK(640, 480), false,
+         "/tmp/nonexistent-assets", NULL, false);
+   pump(3);
+   CHECK(stub_icon_count == 4 * MENU_WIDGETS_ICON_LAST && !stub_icon_files,
+         "shrinking and restoring the window reuses the larger icons");
+   dispwidget_get_ptr()->active = true;
+   dispwidget_get_ptr()->last_video_dims = VIDEO_SCALE_PACK(640, 480);
    gfx_widgets_reload_assets();
    dispwidget_get_ptr()->active = false;
-   CHECK(stub_icon_count == 2 * MENU_WIDGETS_ICON_LAST && !stub_icon_files,
-         "asset reload regenerates shared icons once");
+   pump(2);
+   CHECK(stub_icon_count == 5 * MENU_WIDGETS_ICON_LAST + 1,
+         "first full-size icon uploaded");
+   stub_icon_pixels = 0;
+   gfx_widgets_iterate(&s_disp, s_settings, VIDEO_SCALE_PACK(1280, 720), false,
+         "/tmp/nonexistent-assets", NULL, false);
+   gfx_widgets_iterate(&s_disp, s_settings, VIDEO_SCALE_PACK(1280, 720), false,
+         "/tmp/nonexistent-assets", NULL, false);
+   CHECK(stub_icon_pixels == 128u * 128u,
+         "unfinished batch follows the smaller window");
+   gfx_widgets_iterate(&s_disp, s_settings, VIDEO_SCALE_PACK(640, 480), false,
+         "/tmp/nonexistent-assets", NULL, false);
+   gfx_widgets_iterate(&s_disp, s_settings, VIDEO_SCALE_PACK(640, 480), false,
+         "/tmp/nonexistent-assets", NULL, false);
+   CHECK(stub_icon_pixels == 128u * 128u,
+         "returning to compact size cancels outstanding uploads");
+   pump(2);
+   CHECK(stub_icon_pixels == 128u * 128u + 256u * 256u,
+         "growth resumes one upload at a time before teardown");
    gfx_widgets_deinit(false);
    stub_capture_icons = false;
 }
@@ -1750,6 +1884,7 @@ int main(void)
    test_plain_message(false);
    test_plain_message(true);
    test_stack_preview();
+   test_remote_bar_labels();
    test_status_handoff();
    test_status_length();
    test_progress_priority();

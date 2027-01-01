@@ -11,29 +11,64 @@
 
 /* The sync's own allocations off the content thread */
 static retro_atomic_int_t worker_allocs;
+/* N: the sync's Nth allocation from here on fails, and 0 none */
+static unsigned fail_alloc, fail_in_diff;
+static bool alloc_fails(void)
+{
+   return fail_alloc && --fail_alloc == 0;
+}
 static void *test_malloc(size_t size)
 {
    if (!task_is_on_main_thread())
       retro_atomic_inc_int(&worker_allocs);
-   return malloc(size);
+   return alloc_fails() ? NULL : malloc(size);
+}
+static void *test_calloc(size_t n, size_t size)
+{
+   return alloc_fails() ? NULL : calloc(n, size);
+}
+static void *test_realloc(void *p, size_t size)
+{
+   return alloc_fails() ? NULL : realloc(p, size);
+}
+static char *test_strdup(const char *s)
+{
+   return alloc_fails() ? NULL : strdup(s);
 }
 
 /* Whether a rename into the backup directory fails as one across
  * volumes does, or out of a SAF tree on Android. */
 static int across_volumes;
+/* Whether a download cannot be moved into place */
+static bool no_swap;
+/* A share that does as it is asked and whose answer to that is lost, and
+ * one that does not say what is there either */
+static bool lost_answers, no_telling;
 #include <streams/file_stream.h>
+#include <file/file_path.h>
 static int test_rename(const char *old_path, const char *new_path)
 {
-   if (across_volumes && strstr(new_path, "cloud_backups"))
+   if (across_volumes && (strstr(new_path, "cloud_backups")
+            || strstr(old_path, "cloud_backups")))
       return -1;
-   return filestream_rename(old_path, new_path);
+   if (no_swap && strstr(old_path, ".rafetching"))
+      return -1;
+   return filestream_rename(old_path, new_path) != 0
+      || (lost_answers && strstr(old_path, "save.srm")) ? -1 : 0;
+}
+static int test_delete(const char *path)
+{
+   return filestream_delete(path) != 0 || lost_answers ? -1 : 0;
+}
+static int test_presence(const char *path)
+{
+   return no_telling ? -1 : path_presence(path);
 }
 
 /* A directory that cannot be opened, a file that cannot be, and one that
  * fails as it is read. */
 #include <retro_dirent.h>
 static const char *no_dir, *no_file, *no_read;
-static RFILE *no_read_file;
 static struct RDIR *test_opendir(const char *path, bool hidden)
 {
    if (no_dir && strstr(path, no_dir))
@@ -42,42 +77,70 @@ static struct RDIR *test_opendir(const char *path, bool hidden)
 }
 static RFILE *test_open(const char *path, unsigned mode, unsigned hints)
 {
-   RFILE *f = no_file && strstr(path, no_file) ? NULL
+   return no_file && strstr(path, no_file) ? NULL
       : filestream_open(path, mode, hints);
-   if (f && no_read && strstr(path, no_read))
-      no_read_file = f;
-   return f;
+}
+static bool unreadable(RFILE *f)
+{
+   const char *path = no_read ? filestream_get_path(f) : NULL;
+   return path && strstr(path, no_read);
 }
 static int64_t test_view(RFILE *f, uint64_t len, const uint8_t **ptr)
 {
-   return f == no_read_file ? -1 : filestream_view(f, len, ptr);
+   return unreadable(f) ? -1 : filestream_view(f, len, ptr);
 }
 static int64_t test_read(RFILE *f, void *s, int64_t len)
 {
-   return f == no_read_file ? -1 : filestream_read(f, s, len);
+   return unreadable(f) ? -1 : filestream_read(f, s, len);
+}
+/* A file that what is written to it does not fit, as its flush or only its
+ * close finds */
+static const char *no_flush, *no_close;
+static int test_flush(RFILE *f)
+{
+   const char *path = filestream_get_path(f);
+   return no_flush && path && strstr(path, no_flush) ? -1 : filestream_flush(f);
 }
 static int test_close(RFILE *f)
 {
-   if (f == no_read_file)
-      no_read_file = NULL;
-   return filestream_close(f);
+   const char *path = filestream_get_path(f);
+   bool        fails = no_close && path && strstr(path, no_close);
+   return filestream_close(f) != 0 || fails ? -1 : 0;
 }
 
+#include <compat/strl.h>
+#include <compat/posix_string.h>
+#undef strdup
 #define malloc test_malloc
+#define calloc test_calloc
+#define realloc test_realloc
+#define strdup test_strdup
 #define retro_opendir_include_hidden test_opendir
 #define filestream_open test_open
 #define filestream_view test_view
 #define filestream_read test_read
 #define filestream_close test_close
+#define filestream_flush test_flush
 #define filestream_rename test_rename
+#define filestream_delete test_delete
+#define path_presence test_presence
+#ifndef HAVE_BSV_MOVIE
+#define HAVE_BSV_MOVIE
+#endif
 #include "../../../tasks/task_cloudsync.c"
 #undef filestream_rename
+#undef filestream_delete
+#undef path_presence
 #undef malloc
+#undef calloc
+#undef realloc
+#undef strdup
 #undef retro_opendir_include_hidden
 #undef filestream_open
 #undef filestream_view
 #undef filestream_read
 #undef filestream_close
+#undef filestream_flush
 
 static const char *directory = "cloudsync_commit_test_files";
 static char local_path[128], fetching_path[160];
@@ -99,6 +162,11 @@ settings_t *config_get_ptr(void) { return NULL; }
 char *dir_get_ptr(enum rarch_dir_type type) { (void)type; return NULL; }
 /* A save the running core has, besides */
 static const char *live_path;
+static const char *recorded_to;
+bool movie_is_recorded_to(const char *path)
+{
+   return recorded_to && string_ends_with(path, recorded_to);
+}
 bool content_savefile_is_live(const char *path)
 {
    retro_atomic_inc_int(&ownership_checks);
@@ -201,6 +269,9 @@ static const char *upload_md5;
 static unsigned refusals;
 /* The file each read said its caller has */
 static char haves[256];
+/* A sync that is short of memory: what it wrote is looked at instead */
+static bool short_of_memory;
+static void took_manifest(RFILE *file);
 bool cloud_sync_update(const char *path, RFILE *file,
       cloud_sync_version_t *version, cloud_sync_complete_handler_t cb, void *ud)
 {
@@ -237,6 +308,8 @@ bool cloud_sync_update(const char *path, RFILE *file,
    {
       asked_for(manifest_asked, sizeof(manifest_asked), NULL, version);
       manifest_writes++;
+      if (short_of_memory)
+         took_manifest(file);
       beside_at_manifest = count_beside();
    }
    cb(ud, path, server == SERVER_OK, file);
@@ -268,6 +341,10 @@ static cloud_sync_complete_handler_t list_cb;
 static void *list_ud;
 static char  list_file[256];
 static unsigned list_wait;
+/* Whether an upload finds what is in its place, and the setting it needs */
+static bool finds, destructive;
+bool cloud_sync_finds(void) { return finds; }
+int cloud_sync_transfers(void) { return 5; }
 bool cloud_sync_list(const char *file, cloud_sync_complete_handler_t cb, void *ud)
 {
    if (!listing)
@@ -303,6 +380,8 @@ void task_nbio_slice_close(nbio_budget_t *b) { (void)b; }
 bool task_nbio_slice_within_budget(void *ud, size_t avail, size_t len)
 { (void)ud; (void)avail; (void)len; return true; }
 
+#define OLD_MD5 "149603e6c03516362a8da23f624db945" /* of "old" */
+
 static void add(cloud_manifest_t *list, const char *path, const char *hash)
 {
    size_t at = list->size;
@@ -333,7 +412,7 @@ static void done(retro_task_t *task, void *data, void *ud, const char *error)
    {
       CHECK(cloud_manifest_search(st->updated_local_manifest, "saves/save.srm", &at));
       if (cloud_manifest_search(st->updated_local_manifest, "saves/save.srm", &at))
-         CHECK(string_is_equal(CS_FILE_HASH(&st->updated_local_manifest->list[at]), "old"));
+         CHECK(string_is_equal(CS_FILE_HASH(&st->updated_local_manifest->list[at]), OLD_MD5));
    }
    retired++;
 }
@@ -347,6 +426,10 @@ static void complete_fetch(void *data)
    task_cloud_sync_fetch_cb(fetch, "saves/save.srm", true, f);
 }
 
+/* A save made after the diff looked: 1 over the one it saw, 2 where it saw
+ * none */
+static int save_since;
+
 static void lane(bool threaded, bool deletion, bool owned, bool destructive)
 {
    retro_task_t *task = task_init();
@@ -357,8 +440,8 @@ static void lane(bool threaded, bool deletion, bool owned, bool destructive)
    struct tcs_root root = { "saves", NULL };
    retired = 0;
    live = 0;
-   expect_old = owned;
-   expect_failure = 0;
+   expect_old = owned || no_swap || save_since || no_telling;
+   expect_failure = no_swap || (save_since && !deletion) || no_telling;
    retro_atomic_store_relaxed_int(&off_main, 0);
    retro_atomic_store_relaxed_int(&ownership_checks, 0);
    CHECK(filestream_write_file(local_path, "old", 3));
@@ -372,8 +455,15 @@ static void lane(bool threaded, bool deletion, bool owned, bool destructive)
    st->dirlist = task_cloud_sync_copy_roots(&root, 1);
    strlcpy(st->dir_core_assets, directory, sizeof(st->dir_core_assets));
    add(st->server_manifest, NULL, deletion ? NULL : "new");
-   add(st->local_manifest, NULL, "old");
-   add(st->current_manifest, local_path, "old");
+   add(st->local_manifest, NULL, OLD_MD5);
+   add(st->current_manifest, local_path, OLD_MD5);
+   st->start_date = (int64_t)time(NULL);
+   if (save_since == 2)
+   {
+      /* None was there */
+      cloud_manifest_free(st->current_manifest);
+      st->current_manifest = (cloud_manifest_t*)calloc(1, sizeof(cloud_manifest_t));
+   }
    retro_atomic_int_init(&st->waiting, 0);
    retro_atomic_int_init(&st->phase, deletion ? CLOUD_SYNC_PHASE_DIFF : CLOUD_SYNC_PHASE_END);
    st->cb = done;
@@ -398,6 +488,13 @@ static void lane(bool threaded, bool deletion, bool owned, bool destructive)
    }
    /* A core takes the save after the transfer, before its commit. */
    live = owned;
+   if (save_since)
+   {
+      CHECK(filestream_write_file(local_path, "own", 3));
+      CHECK(path_set_mtime(local_path, st->start_date + (deletion ? 1 : 0)));
+      if (deletion)
+         retro_sleep(1100);
+   }
    task_queue_push(task);
    for (i = 0; i < 2000 && !retired; i++)
    {
@@ -408,7 +505,7 @@ static void lane(bool threaded, bool deletion, bool owned, bool destructive)
    CHECK(retro_atomic_load_relaxed_int(&off_main) == 0);
    CHECK(retro_atomic_load_relaxed_int(&ownership_checks) > 0);
    if (expect_old)
-      CHECK(holds(local_path, "old"));
+      CHECK(holds(local_path, save_since ? "own" : "old"));
    else if (!deletion)
       CHECK(holds(local_path, "new"));
    else
@@ -494,6 +591,10 @@ struct entry { const char *key, *hash, *version, *was; };
 static struct entry want_server[8], want_local[8];
 static bool want_failure;
 
+/* What such a sync wrote */
+static cloud_manifest_t *wrote_server, *wrote_local;
+static unsigned fail_left;
+
 static void check_manifest(const char *name, cloud_manifest_t *m,
       const struct entry *want)
 {
@@ -521,10 +622,35 @@ static void check_manifest(const char *name, cloud_manifest_t *m,
       }
 }
 
+static void took_manifest(RFILE *file)
+{
+   unsigned left = fail_alloc;
+   fail_alloc    = 0;
+   cloud_manifest_free(wrote_server);
+   filestream_seek(file, 0, SEEK_SET);
+   wrote_server  = task_cloud_sync_create_manifest(file, NULL);
+   fail_alloc    = left;
+}
+
 static void diff_done(retro_task_t *task, void *data, void *ud, const char *error)
 {
    task_cloud_sync_state_t *st = (task_cloud_sync_state_t*)task->state;
    (void)data;
+   if (short_of_memory)
+   {
+      char   path[160];
+      RFILE *f;
+      fail_left  = fail_alloc;
+      fail_alloc = 0;
+      snprintf(path, sizeof(path), "%s/manifest.local", directory);
+      if ((f = filestream_open(path, RETRO_VFS_FILE_ACCESS_READ, RETRO_VFS_FILE_ACCESS_HINT_NONE)))
+      {
+         wrote_local = task_cloud_sync_create_manifest(f, NULL);
+         filestream_close(f);
+      }
+      retired++;
+      return;
+   }
    CHECK((error != NULL) == want_failure);
    task_cloud_sync_fold_manifest_adds(st);
    if (st->updated_server_manifest)
@@ -606,6 +732,14 @@ static void answer(task_cloud_sync_fetch_state_t *fetch)
 static const struct entry *journaled;
 
 /* Syncs the files under directory/disk as "saves" */
+/* What the local manifest says of every file's size and date */
+static int64_t known_bytes, known_mtime;
+
+/* Threads: 1 with what the worker hashed, 2 with files written since */
+static int hashed_ahead;
+/* When the last sync was */
+static int64_t synced_at;
+
 static void diff(const char *name, const struct entry *on_server,
       const struct entry *on_local, int resolution)
 {
@@ -621,12 +755,23 @@ static void diff(const char *name, const struct entry *on_server,
    if (!unlisted)
       st->server_manifest  = manifest_of(on_server);
    st->local_manifest      = manifest_of(on_local);
+   for (i = 0; known_mtime && i < st->local_manifest->size; i++)
+   {
+      st->local_manifest->list[i].bytes = known_bytes;
+      st->local_manifest->list[i].mtime = known_mtime;
+   }
    if (journaled)
    {
       st->journal          = manifest_of(journaled);
       st->journal_was      = st->journal->size;
    }
    st->conflict_resolution = resolution;
+   /* The files were just written: with a worker, long before the sync, so
+    * that what it hashed is used, or since it began */
+   st->start_date          = (int64_t)time(NULL)
+      + (hashed_ahead == 1 ? 60 : hashed_ahead == 2 ? -60 : 0);
+   st->destructive         = destructive;
+   st->local_date          = synced_at;
    strlcpy(st->dir_core_assets, directory, sizeof(st->dir_core_assets));
    retro_atomic_int_init(&st->waiting, 0);
    retro_atomic_int_init(&st->phase, CLOUD_SYNC_PHASE_BUILD_CURRENT_MANIFEST);
@@ -642,11 +787,14 @@ static void diff(const char *name, const struct entry *on_server,
    lists                   = 0;
    beside_at_manifest      = beside_reads = 0;
    task_cloud_sync_task_setup(task, st, "Cloud Sync");
-   task_queue_init(false, NULL);
+   task_queue_init(hashed_ahead != 0, NULL);
    task_queue_push(task);
+   fail_alloc              = fail_in_diff;
    for (i = 0; i < 2000 && !retired; i++)
    {
       task_queue_check();
+      if (hashed_ahead)
+         retro_sleep(1);
       answer_list();
       while (pending_count)
          answer((task_cloud_sync_fetch_state_t*)pending[--pending_count]);
@@ -945,6 +1093,10 @@ static void emptied_lanes(void)
    static const struct entry two_left[] = {
       { "saves/a.srm", ONE }, { "saves/b.srm", ONE }, { "saves/c.srm", "" },
       { "saves/d.srm", "" }, { "saves/e.srm", "" }, { NULL, NULL } };
+   static const struct entry asides[] = {
+      { "saves/a.srm", ONE }, { "saves/a.srm.2.prev", ONE },
+      { "saves/a.srm.3.prev", ONE }, { "saves/a.srm.4.prev", ONE },
+      { "saves/a.srm.prev", ONE }, { NULL, NULL } };
    server = SERVER_OK;
 
    WANT(five, five, true);
@@ -982,7 +1134,90 @@ static void emptied_lanes(void)
    WANT(five, five, true);
    diff("one left of five", five, five, 0);
    CHECK(!*sent && !*deleted);
+
+   /* Names synced before they were ignored have not gone */
+   WANT(asides, asides, false);
+   diff("ignored names", asides, asides, 0);
+   CHECK(!*sent && !*deleted && !fetches);
    put("a.srm", NULL);
+}
+
+/* One that is mounted at a directory in there, and that is not either */
+static void emptied_folder_lanes(void)
+{
+   static const struct entry five[] = {
+      { "saves/a.srm", ONE }, { "saves/b.srm", ONE }, { "saves/c.srm", ONE },
+      { "saves/sub/d.srm", ONE }, { "saves/sub/e.srm", ONE }, { NULL, NULL } };
+   static const struct entry sub_gone[] = {
+      { "saves/a.srm", ONE }, { "saves/b.srm", ONE }, { "saves/c.srm", ONE },
+      { "saves/sub/d.srm", "" }, { "saves/sub/e.srm", "" }, { NULL, NULL } };
+   static const struct entry all_gone[] = {
+      { "saves/a.srm", "" }, { "saves/b.srm", "" }, { "saves/c.srm", "" },
+      { "saves/sub/d.srm", "" }, { "saves/sub/e.srm", "" }, { NULL, NULL } };
+   static const struct entry three[] = {
+      { "saves/a.srm", ONE }, { "saves/b.srm", ONE }, { "saves/c.srm", ONE },
+      { NULL, NULL } };
+   char    sub[160];
+   int64_t now = (int64_t)time(NULL);
+   server      = SERVER_OK;
+   put("a.srm", "one");
+   put("b.srm", "one");
+   put("c.srm", "one");
+   put("sub/d.srm", "one");
+   put("sub/d.srm", NULL);
+
+   /* Empty since before the last sync, which had files there */
+   synced_at = now + 60;
+   WANT(five, five, true);
+   diff("emptied folder", five, five, 0);
+   CHECK(!*sent && !*deleted && !fetches);
+   WANT(sub_gone, sub_gone, false);
+   diff("emptied folder, keep local", five, five, 1);
+   CHECK(!*sent && !fetches
+         && !strcmp(deleted, "saves/sub/d.srm saves/sub/e.srm "));
+   WANT(five, three, true);
+   diff("emptied folder, keep server", five, five, 2);
+   CHECK(!*sent && !*deleted && fetches == 2);
+   /* Deleted there too, which is for when it is back */
+   WANT(sub_gone, five, false);
+   diff("emptied folder, gone there too", sub_gone, five, 0);
+   CHECK(!*sent && !*deleted);
+   put("sub/d.srm", "one");
+   put("sub/e.srm", "one");
+   WANT(sub_gone, sub_gone, false);
+   destructive = true;
+   diff("emptied folder, back", sub_gone, five, 0);
+   destructive = false;
+   CHECK(!*sent && !*deleted);
+   snprintf(sub, sizeof(sub), "%s/disk/sub", directory);
+   CHECK(!filestream_delete(sub) || !remove(sub));
+   /* another lane's */
+   snprintf(sub, sizeof(sub), "%s/disk/gone", directory);
+   if (path_is_directory(sub))
+      CHECK(!filestream_delete(sub) || !remove(sub));
+   put("a.srm", NULL);
+   put("b.srm", NULL);
+   put("c.srm", NULL);
+   synced_at = now + 120;
+   WANT(all_gone, five, false);
+   diff("emptied root, gone there too", all_gone, five, 0);
+   CHECK(!*sent && !*deleted);
+   put("a.srm", "one");
+   put("b.srm", "one");
+   put("c.srm", "one");
+   put("sub/d.srm", "one");
+   put("sub/d.srm", NULL);
+   WANT(sub_gone, sub_gone, false);
+
+   /* and since after it */
+   synced_at = now - 60;
+   diff("folder whose files were deleted", five, five, 0);
+   CHECK(!*sent && !strcmp(deleted, "saves/sub/d.srm saves/sub/e.srm "));
+
+   synced_at = 0;
+   put("a.srm", NULL);
+   put("b.srm", NULL);
+   put("c.srm", NULL);
 }
 
 /* A server without a manifest is asked for the files themselves */
@@ -1019,6 +1254,22 @@ static void unlisted_lanes(void)
    diff("unlisted, empty", NULL, none, 0);
    CHECK(!strcmp(sent, "saves/a.srm saves/sub/b.srm ") && fetches == 2 && !*deleted);
 
+   /* An upload that finds what is in its place is enough for what was
+    * never synced, with backups on and no conflict to settle */
+   finds = true;
+   diff("unlisted, found by the upload", NULL, none, 0);
+   CHECK(!strcmp(sent, "saves/a.srm saves/sub/b.srm ") && !fetches);
+   diff("unlisted, synced before", NULL, both, 0);
+   CHECK(!strcmp(sent, "saves/a.srm saves/sub/b.srm ") && fetches == 2);
+   diff("unlisted, one synced before", NULL, b_only, 0);
+   CHECK(!strcmp(sent, "saves/a.srm saves/sub/b.srm ") && fetches == 1);
+   diff("unlisted, to settle", NULL, none, 2);
+   CHECK(!strcmp(sent, "saves/a.srm saves/sub/b.srm ") && fetches == 2);
+   destructive = true;
+   diff("unlisted, no backups", NULL, none, 0);
+   CHECK(!strcmp(sent, "saves/a.srm saves/sub/b.srm ") && fetches == 2);
+   finds = destructive = false;
+
    unlisted = same_a;
    diff("unlisted, has one of ours", NULL, none, 0);
    CHECK(!strcmp(sent, "saves/sub/b.srm ") && !*deleted);
@@ -1052,9 +1303,67 @@ static void unlisted_lanes(void)
    {
       static const struct entry want[] = { { "saves/a.srm", ONE },
          { "saves/c.srm", NEW }, { "saves/sub/b.srm", TWO }, { NULL, NULL } };
-      WANT(want, both, true);
+      /* that it was here is kept, or the next sync would bring it back */
+      WANT(want, with_c, true);
       diff("unlisted, changed there and gone here", NULL, with_c, 0);
       CHECK(!*sent && !*deleted && fetches == 3);
+   }
+
+   /* What a sync that was cut off left goes, where no other writes to it */
+   unlisted = NULL;
+   {
+      char fresh[180];
+      put("a.srm", "one");
+      put("gone/x.srm.rafetching", "par");
+      put("a.srm.rafetching", "par");
+      snprintf(fresh, sizeof(fresh), "%s/disk/a.srm.rafetching", directory);
+      snprintf(path, sizeof(path), "%s/disk/gone/x.srm.rafetching", directory);
+      CHECK(path_set_mtime(path, (int64_t)time(NULL) - 2 * 60 * 60));
+      WANT(both, both, false);
+      diff("a download cut off", both, both, 0);
+      CHECK(!path_is_valid(path) && path_is_valid(fresh));
+      CHECK(!*sent && !*deleted && !fetches);
+      put("a.srm.rafetching", NULL);
+   }
+
+   /* A delete on one side. b.srm is there and unchanged throughout */
+   {
+      static const struct entry a_gone[] = { { "saves/a.srm", "" },
+         { "saves/sub/b.srm", TWO }, { NULL, NULL } };
+      static const struct entry c_new[]  = { { "saves/a.srm", ONE },
+         { "saves/c.srm", NEW }, { "saves/sub/b.srm", TWO }, { NULL, NULL } };
+      unsigned d;
+
+      /* Followed, and still said for the devices that have yet to hear */
+      snprintf(path, sizeof(path), "%s/disk/a.srm", directory);
+      for (d = 0; d < 2; d++)
+      {
+         destructive = d != 0;
+         put("a.srm", "one");
+         WANT(a_gone, a_gone, false);
+         diff("deleted there", a_gone, both, 0);
+         CHECK(!*sent && !*deleted && !fetches && !path_is_valid(path));
+
+         /* Changed here: the choices are to follow it, or to send it */
+         put("a.srm", "one");
+         WANT(a_gone, a_gone, false);
+         diff("deleted there, changed here, keep server", a_gone, a_new, 2);
+         CHECK(!*sent && !*deleted && !fetches && !path_is_valid(path));
+         put("a.srm", "one");
+         WANT(both, both, false);
+         diff("deleted there, changed here, keep local", a_gone, a_new, 1);
+         CHECK(!strcmp(sent, "saves/a.srm ") && !*deleted && path_is_valid(path));
+      }
+      destructive = false;
+
+      /* Changed there and gone here is a conflict until there is a choice */
+      WANT(c_new, with_c, true);
+      diff("changed there, deleted here", c_new, with_c, 0);
+      CHECK(!*sent && !*deleted && !fetches);
+      WANT(c_gone, c_gone, false);
+      diff("changed there, deleted here, keep local", c_new, with_c, 1);
+      CHECK(!*sent && !strcmp(deleted, "saves/c.srm ") && !fetches);
+      put("a.srm", "one");
    }
 
    /* What is known to be deleted stays so, and is not asked for */
@@ -1068,12 +1377,15 @@ static void unlisted_lanes(void)
       snprintf(left, sizeof(left), "%s/cloudsync-%u.rafetching", directory, i);
       CHECK(!path_is_valid(left));
    }
-   /* What the download replaced */
+   /* What the download replaced, and the two deletes followed */
    snprintf(path, sizeof(path), "%s/cloud_backups/saves", directory);
    backups = dir_paths_new(path, NULL, false, false, true, true);
-   CHECK(backups && backups->size == 1 && holds(backups->entries[0].name, "one"));
+   CHECK(backups && backups->size == 3);
    for (i = 0; backups && i < backups->size; i++)
+   {
+      CHECK(holds(backups->entries[i].name, "one"));
       filestream_delete(backups->entries[i].name);
+   }
    dir_listing_free(backups);
    unlisted = NULL;
    put("a.srm", NULL);
@@ -1290,6 +1602,374 @@ static bool no_fetching_left(void)
    if (d)
       retro_closedir(d);
    return ok;
+}
+
+/* A replay being recorded is not hashed, sent or taken for deleted: what
+ * is known of it stays, on both sides, and the names it starts are synced */
+static void recording_lane(void)
+{
+   static const struct entry rows[] = {
+      { "saves/r.replay", ONE }, { "saves/r.replay1", ONE }, { NULL, NULL } };
+   struct tcs_root          roots[2];
+   nbio_budget_t            b;
+   size_t                   at;
+   task_cloud_sync_state_t *st = (task_cloud_sync_state_t*)calloc(1, sizeof(*st));
+
+   memset(roots, 0, sizeof(roots));
+   memset(&b, 0, sizeof(b));
+   roots[0].name               = "saves";
+   roots[0].path               = directory;
+   st->dirlist                 = roots;
+   st->server_manifest         = manifest_of(rows);
+   st->local_manifest          = manifest_of(rows);
+   st->current_manifest        = manifest_of(rows);
+   st->unread                  = (cloud_manifest_t*)calloc(1, sizeof(cloud_manifest_t));
+   st->updated_server_manifest = (cloud_manifest_t*)calloc(1, sizeof(cloud_manifest_t));
+   st->updated_local_manifest  = (cloud_manifest_t*)calloc(1, sizeof(cloud_manifest_t));
+   free(st->current_manifest->list[0].hash);
+   st->current_manifest->list[0].hash = NULL;
+   st->current_manifest->list[0].path = strdup("/s/r.replay");
+   recorded_to                 = "/r.replay";
+
+   CHECK(task_cloud_sync_hash_current(st, &b));
+   CHECK(!st->current_manifest->list[0].hash && !st->hash_cur.file);
+   CHECK(!task_cloud_sync_key_in_scope(st, "saves/r.replay"));
+   CHECK(task_cloud_sync_key_in_scope(st, "saves/r.replay1"));
+   task_cloud_sync_maybe_ignore(st);
+   task_cloud_sync_fold_manifest_adds(st);
+   CHECK(st->current_idx == 1 && st->local_idx == 1 && st->server_idx == 1);
+   CHECK(st->updated_server_manifest->size == 1 && st->updated_local_manifest->size == 1);
+   CHECK(cloud_manifest_search(st->updated_server_manifest, "saves/r.replay", &at)
+         && !strcmp(st->updated_server_manifest->list[at].hash, ONE));
+
+   /* begun once it was hashed */
+   st->current_idx             = 0;
+   cloud_manifest_free(st->updated_server_manifest);
+   cloud_manifest_free(st->updated_local_manifest);
+   st->updated_server_manifest = (cloud_manifest_t*)calloc(1, sizeof(cloud_manifest_t));
+   st->updated_local_manifest  = (cloud_manifest_t*)calloc(1, sizeof(cloud_manifest_t));
+   task_cloud_sync_upload_current_file(st);
+   task_cloud_sync_fold_manifest_adds(st);
+   CHECK(st->updated_server_manifest->size == 1 && st->updated_local_manifest->size == 1);
+   CHECK(!st->failures && !task_cloud_sync_waiting_get(st));
+   CHECK(task_cloud_sync_is_live("/s/r.replay") && !task_cloud_sync_is_live("/s/r.replay1"));
+   recorded_to                 = NULL;
+   CHECK(!task_cloud_sync_is_live("/s/r.replay"));
+
+   cloud_manifest_free(st->server_manifest);
+   cloud_manifest_free(st->local_manifest);
+   cloud_manifest_free(st->current_manifest);
+   cloud_manifest_free(st->unread);
+   cloud_manifest_free(st->updated_server_manifest);
+   cloud_manifest_free(st->updated_local_manifest);
+   free(st);
+}
+
+/* A local manifest there is no room for does not take the place of the one
+ * there is, nor is a server's sent */
+static void full_disk_lanes(void)
+{
+   static const struct entry rows[] = { { "saves/a.srm", ONE }, { NULL, NULL } };
+   static const char was[]          = "[{\"path\":\"saves/b.srm\",\"hash\":\"" TWO "\"}]";
+   char                      path[160], tmp[168];
+   unsigned                  i;
+
+   snprintf(path, sizeof(path), "%s/manifest.local", directory);
+   snprintf(tmp, sizeof(tmp), "%s.tmp", path);
+   for (i = 0; i < 3; i++)
+   {
+      char                    *text = NULL;
+      int64_t                  len  = 0;
+      RFILE                   *f;
+      task_cloud_sync_state_t *st   = (task_cloud_sync_state_t*)calloc(1, sizeof(*st));
+      strlcpy(st->dir_core_assets, directory, sizeof(st->dir_core_assets));
+      st->updated_local_manifest = manifest_of(rows);
+      CHECK(filestream_write_file(path, was, strlen(was)));
+      no_flush = i == 1 ? "manifest." : NULL;
+      no_close = i == 2 ? "manifest." : NULL;
+      task_cloud_sync_commit_local_manifest(st);
+      CHECK(st->failures == (i > 0));
+      CHECK(filestream_read_file(path, (void**)&text, &len) && text
+            && (i ? !strcmp(text, was) : strstr(text, ONE) != NULL));
+      CHECK(!path_is_valid(tmp));
+      free(text);
+      f = task_cloud_sync_write_updated_manifest(st->updated_local_manifest, tmp);
+      CHECK((f != NULL) == (i != 1));
+      no_flush = no_close = NULL;
+      if (f)
+         filestream_close(f);
+      filestream_delete(tmp);
+      filestream_delete(path);
+      cloud_manifest_free(st->updated_local_manifest);
+      free(st);
+   }
+}
+
+/* The worker's hashes: each row's own, none for a file that it cannot read,
+ * not taken for one written to since, and not waited for when it is gone
+ * or was silent for long */
+static void ahead_lane(void)
+{
+   static const struct entry rows[] = { { "saves/a", ONE }, { "saves/b", ONE },
+      { "saves/c", ONE }, { NULL, NULL } };
+   static const char *text[]   = { "one", NULL, "two" };
+   char               path[160];
+   unsigned           i;
+   task_cloud_sync_state_t *st = (task_cloud_sync_state_t*)calloc(1, sizeof(*st));
+
+   st->current_manifest = manifest_of(rows);
+   st->start_date       = (int64_t)time(NULL) + 60;
+   for (i = 0; i < 3; i++)
+   {
+      struct cloud_file *row = &st->current_manifest->list[i];
+      snprintf(path, sizeof(path), "%s/ahead%u", directory, i);
+      if (text[i])
+         CHECK(filestream_write_file(path, text[i], 3));
+      row->path = strdup(path);
+      free(row->hash);
+      row->hash = NULL;
+   }
+   task_queue_init(false, NULL);
+   task_cloud_sync_ahead_begin(st);
+   CHECK(!st->ahead);
+   task_queue_deinit();
+
+   task_queue_init(true, NULL);
+   task_cloud_sync_ahead_begin(st);
+   CHECK(st->ahead != NULL);
+   for (i = 0; st->ahead && i < 2000
+         && !retro_atomic_load_acquire_int(&st->ahead->over); i++)
+   {
+      task_queue_check();
+      retro_sleep(1);
+   }
+   CHECK(st->ahead && retro_atomic_load_acquire_int(&st->ahead->done) == 3);
+   for (st->current_idx = 0; st->current_idx < 3; st->current_idx++)
+      CHECK(task_cloud_sync_ahead_take(st, &st->current_manifest->list[st->current_idx]));
+   CHECK(string_is_equal(st->current_manifest->list[0].hash, ONE));
+   CHECK(!st->current_manifest->list[1].hash);
+   CHECK(string_is_equal(st->current_manifest->list[2].hash, TWO));
+
+   /* Written to since the sync began */
+   free(st->current_manifest->list[2].hash);
+   st->current_manifest->list[2].hash = NULL;
+   st->current_idx = 2;
+   st->start_date -= 120;
+   CHECK(task_cloud_sync_ahead_take(st, &st->current_manifest->list[2]));
+   CHECK(!st->current_manifest->list[2].hash);
+
+   /* To come, silent, and gone */
+   retro_atomic_store_release_int(&st->ahead->done, 2);
+   retro_atomic_store_release_int(&st->ahead->over, 0);
+   st->ahead_beat  = retro_atomic_load_acquire_int(&st->ahead->beat);
+   st->ahead_time  = cpu_features_get_time_usec();
+   CHECK(!task_cloud_sync_ahead_take(st, &st->current_manifest->list[2]));
+   st->ahead_time -= CS_AHEAD_SILENT;
+   st->ahead_beat--;
+   CHECK(!task_cloud_sync_ahead_take(st, &st->current_manifest->list[2]));
+   st->ahead_time -= CS_AHEAD_SILENT;
+   CHECK(task_cloud_sync_ahead_take(st, &st->current_manifest->list[2]));
+   retro_atomic_store_release_int(&st->ahead->stop, 0);
+   st->ahead_time  = cpu_features_get_time_usec();
+   retro_atomic_store_release_int(&st->ahead->over, 1);
+   CHECK(task_cloud_sync_ahead_take(st, &st->current_manifest->list[2]));
+   CHECK(!st->current_manifest->list[2].hash);
+
+   task_queue_deinit();
+   CHECK(retro_atomic_load_acquire_int(&st->ahead->refs) == 1);
+   task_cloud_sync_ahead_release(st->ahead);
+   for (i = 0; i < 3; i++)
+   {
+      snprintf(path, sizeof(path), "%s/ahead%u", directory, i);
+      filestream_delete(path);
+   }
+   free(st);
+}
+
+/* A diff that sends @what */
+static void diff_sent(const char *name, const struct entry *both, const char *what)
+{
+   static const struct entry after[] = {
+      { "saves/a.srm", NEW }, { "saves/sub/b.srm", TWO }, { NULL, NULL } };
+   WANT(after, after, false);
+   diff(name, both, both, 0);
+   CHECK(!strcmp(sent, what) && !*deleted && !fetches);
+}
+
+/* A file of the size and date it was last synced with is not read, and one
+ * of any other is; what is noted of them */
+static void stat_lane(void)
+{
+   static const struct entry both[]  = {
+      { "saves/a.srm", ONE }, { "saves/sub/b.srm", TWO }, { NULL, NULL } };
+   static const struct entry rows[]  = { { "saves/A.srm", ONE },
+      { "saves/new.srm", ONE }, { "saves/other.srm", ONE },
+      { "saves/same.srm", ONE }, { NULL, NULL } };
+   static const char *stats[]        = { "3:1700000000", "0:1", "3:", ":3", "3",
+      "", "3:17x", "-3:17", "3:-17", "3:1234567890123456789", "3:17:1" };
+   static const int64_t want[][2]    = { { 3, 1700000000 }, { 0, 1 } };
+   const int64_t date                = 1700000000;
+   char path[160];
+   unsigned i;
+   struct cloud_file row;
+   task_cloud_sync_state_t *st = (task_cloud_sync_state_t*)calloc(1, sizeof(*st));
+
+   for (i = 0; i < ARRAY_SIZE(stats); i++)
+   {
+      memset(&row, 0, sizeof(row));
+      tcs_parse_stat(&row, stats[i]);
+      CHECK(row.bytes == (i < 2 ? want[i][0] : 0) && row.mtime == (i < 2 ? want[i][1] : 0));
+   }
+
+   for (hashed_ahead = 0; hashed_ahead < 2; hashed_ahead++)
+   {
+      put("a.srm", "new");   /* not what it says: only a read would tell */
+      put("sub/b.srm", "two");
+      snprintf(path, sizeof(path), "%s/disk/a.srm", directory);
+      CHECK(path_set_mtime(path, date));
+      snprintf(path, sizeof(path), "%s/disk/sub/b.srm", directory);
+      CHECK(path_set_mtime(path, date));
+      known_bytes = 3;
+      known_mtime = date;
+      WANT(both, both, false);
+      diff("known by size and date", both, both, 0);
+      CHECK(!*sent && !*deleted && !fetches);
+      known_mtime = date + 1;
+      diff_sent("another date", both, "saves/a.srm ");
+      known_mtime = date;
+      known_bytes = 4;
+      diff_sent("another size", both, "saves/a.srm ");
+   }
+   hashed_ahead = 0;
+   known_mtime  = known_bytes = 0;
+
+   /* Of the very name and hash, and older than the sync */
+   st->start_date             = date;
+   st->updated_local_manifest = manifest_of(rows);
+   st->current_manifest       = manifest_of(rows);
+   st->local_manifest         = manifest_of(rows);
+   for (i = 0; i < 4; i++)
+   {
+      st->current_manifest->list[i].bytes = 3;
+      st->current_manifest->list[i].mtime = date - 100;
+   }
+   st->current_manifest->list[0].key[6]   = 'a';
+   st->current_manifest->list[1].mtime    = date - 1;
+   st->current_manifest->list[2].hash[0] ^= 1;
+   task_cloud_sync_note_stats(st);
+   for (i = 0; i < 4; i++)
+      CHECK((st->updated_local_manifest->list[i].mtime > 0) == (i == 3));
+   CHECK(st->updated_local_manifest->list[3].bytes == 3);
+   cloud_manifest_free(st->updated_local_manifest);
+   cloud_manifest_free(st->current_manifest);
+   cloud_manifest_free(st->local_manifest);
+   free(st);
+   put("a.srm", NULL);
+   put("sub/b.srm", NULL);
+}
+
+/* Whichever allocation of a sync fails: what it writes of a file is what
+ * was there, or what it has done, with the version of that; and nothing at
+ * all rather than less */
+static void memory_lanes(void)
+{
+   static const struct entry before[] = {
+      { "saves/a.srm", OLD, "\"a1\"", "2 aaaaaaaa -" },
+      { "saves/b.srm", TWO, "\"b1\"", "3 bbbbbbbb" },
+      { "saves/c.srm", NEW, "\"c1\"", "1 -" },
+      { "saves/d.srm", "", NULL, "2 dddddddd -" }, { NULL, NULL } };
+   static const struct entry had[]    = {
+      { "saves/a.srm", OLD, NULL, "2 aaaaaaaa" },
+      { "saves/b.srm", TWO, NULL, "3 bbbbbbbb" },
+      { "saves/c.srm", NEW, NULL, "1 -" },
+      { "saves/d.srm", "" }, { NULL, NULL } };
+   unsigned n, wrote = 0, wrote_not = 0;
+   size_t   i;
+
+   /* a is changed, b as it was, c deleted and e new */
+   put("a.srm", "one");
+   put("b.srm", "two");
+   put("e.srm", "one");
+   server          = SERVER_OK;
+   upload_tag      = "\"new\"";
+   short_of_memory = true;
+   for (n = 0; n < 400; n++)
+   {
+      char     path[160];
+      unsigned left;
+      wrote_server = wrote_local = NULL;
+      fail_in_diff = n;
+      diff("short of memory", before, had, 0);
+      left         = fail_left;
+      fail_in_diff = 0;
+      if (wrote_server)
+      {
+         wrote++;
+         for (i = 0; before[i].key; i++)
+         {
+            const struct cloud_file *row = cloud_manifest_find(wrote_server, before[i].key);
+            const char *hash = row && row->hash ? row->hash : "";
+            bool        same = !strcmp(hash, before[i].hash);
+            CHECK(row != NULL);
+            CHECK(!row || (row->was && *row->was));
+            CHECK(!row || !*hash || (row->version
+                     && !strcmp(row->version, same ? before[i].version : "\"new\"")));
+            if (!row || !row->was || (*hash && !row->version))
+               fprintf(stderr, "allocation %u: %s\n", n, before[i].key);
+         }
+         if (strstr(sent, "e.srm"))
+            CHECK(cloud_manifest_find(wrote_server, "saves/e.srm") != NULL);
+         CHECK(wrote_local != NULL || n);
+      }
+      else
+      {
+         wrote_not++;
+         /* and then neither */
+         CHECK(!wrote_local);
+      }
+      for (i = 0; wrote_local && had[i].key; i++)
+         CHECK(cloud_manifest_find(wrote_local, had[i].key) != NULL);
+      cloud_manifest_free(wrote_server);
+      cloud_manifest_free(wrote_local);
+      snprintf(path, sizeof(path), "%s/cloudsync.journal", directory);
+      filestream_delete(path);
+      if (n && left)
+         break;
+   }
+   CHECK(n > 40 && n < 400 && wrote > 5 && wrote_not > 5);
+   printf("short of memory: %u allocations, manifests written %u times\n", n, wrote);
+   short_of_memory = false;
+   upload_tag      = NULL;
+   wrote_server    = wrote_local = NULL;
+
+   /* A local manifest that there is no memory to read is kept, and one that
+    * is none is not */
+   for (n = 0; n < 12; n++)
+   {
+      static const char good[] = "[{\"path\":\"saves/a.srm\",\"hash\":\"" ONE "\"},"
+         "{\"path\":\"saves/b.srm\",\"hash\":\"" TWO "\"}]";
+      task_cloud_sync_state_t *st = (task_cloud_sync_state_t*)calloc(1, sizeof(*st));
+      const char *text            = n < 11 ? good : "[{\"path\":\"saves/a.srm\",";
+      char        path[160];
+      strlcpy(st->dir_core_assets, directory, sizeof(st->dir_core_assets));
+      snprintf(path, sizeof(path), "%s/manifest.local", directory);
+      CHECK(filestream_write_file(path, text, strlen(text)));
+      fail_alloc = n < 11 ? n : 0;
+      task_cloud_sync_read_local_manifest(st);
+      fail_alloc = 0;
+      CHECK(path_is_valid(path) == (n < 11));
+      CHECK(n < 11 ? (st->local_manifest ? st->local_manifest->size == 2 && !st->fatal_error
+               : st->fatal_error && st->failures
+                 && task_cloud_sync_phase_get(st) == CLOUD_SYNC_PHASE_END)
+            : !st->local_manifest && !st->fatal_error);
+      CHECK((n > 0 && n < 7) == (n < 11 && !st->local_manifest));
+      filestream_delete(path);
+      cloud_manifest_free(st->local_manifest);
+      free(st);
+   }
+   put("a.srm", NULL);
+   put("b.srm", NULL);
+   put("e.srm", NULL);
 }
 
 /* Each upload names the version it replaces, and a refused one is settled
@@ -1529,7 +2209,7 @@ static void version_lanes(void)
          free(text);
       }
       f = filestream_open(path, RETRO_VFS_FILE_ACCESS_READ, RETRO_VFS_FILE_ACCESS_HINT_NONE);
-      m = f ? task_cloud_sync_create_manifest(f) : NULL;
+      m = f ? task_cloud_sync_create_manifest(f, NULL) : NULL;
       if (f)
          filestream_close(f);
       CHECK(m && m->size == 3);
@@ -1977,7 +2657,7 @@ static void backup_names_lane(void)
       char text[4];
       snprintf(text, sizeof(text), "%03u", i);
       CHECK(filestream_write_file(local_path, text, 3));
-      made += task_cloud_sync_backup_file(&file, directory);
+      made += task_cloud_sync_backup_file(&file, directory, NULL, NULL);
       CHECK(!path_is_valid(local_path));
    }
    CHECK(made == 6);
@@ -1997,6 +2677,31 @@ static void backup_names_lane(void)
       filestream_delete(backups->entries[i].name);
    }
    CHECK(seen == 0x3f);
+   dir_listing_free(backups);
+}
+
+/* A file deleted after it was backed up, where neither that nor what is
+ * there now gets an answer: the backup is all there is of it */
+static void lost_delete_lane(void)
+{
+   char                backup_dir[128];
+   struct dir_listing *backups;
+   struct cloud_file   file;
+   memset(&file, 0, sizeof(file));
+   file.path = local_path;
+   file.key  = "saves/save.srm";
+   CHECK(filestream_write_file(local_path, "old", 3));
+   across_volumes = 1;
+   lost_answers   = no_telling = true;
+   CHECK(!task_cloud_sync_backup_file(&file, directory, NULL, NULL));
+   across_volumes = 0;
+   lost_answers   = no_telling = false;
+   CHECK(!path_is_valid(local_path));
+   snprintf(backup_dir, sizeof(backup_dir), "%s/cloud_backups/saves", directory);
+   backups = dir_paths_new(backup_dir, NULL, false, false, true, true);
+   CHECK(backups && backups->size == 1 && holds(backups->entries[0].name, "old"));
+   if (backups && backups->size)
+      filestream_delete(backups->entries[0].name);
    dir_listing_free(backups);
 }
 
@@ -2080,18 +2785,59 @@ int main(void)
       lane(t != 0, false, true, false);
       lane(t != 0, true, true, false);
       lane(t != 0, true, false, false);
+      /* The save is where it was, and in no backup */
+      for (save_since = 1; save_since < 3; save_since++)
+      {
+         lane(t != 0, false, false, false);
+         lane(t != 0, false, false, true);
+      }
+      save_since = 1;
+      lane(t != 0, true, false, false);
+      lane(t != 0, true, false, true);
+      save_since = 0;
+      no_swap = true;
+      lane(t != 0, false, false, false);
+      lane(t != 0, false, false, true);
       across_volumes = 1;
+      lane(t != 0, false, false, false);
+      no_swap = false;
       lane(t != 0, false, false, false);
       lane(t != 0, true, false, false);
       across_volumes = 0;
+      /* A change whose answer is lost was made all the same */
+      lost_answers = true;
+      for (across_volumes = 0; across_volumes < 2; across_volumes++)
+      {
+         lane(t != 0, false, false, false);
+         lane(t != 0, true, false, false);
+         no_swap = true;
+         lane(t != 0, false, false, false);
+         no_swap = false;
+      }
+      across_volumes = 0;
+      lane(t != 0, false, false, true);
+      lost_answers = false;
+      /* What cannot be told to have a backup or none is not replaced */
+      no_telling = true;
+      lane(t != 0, false, false, false);
+      no_telling = false;
    }
+   lost_delete_lane();
    backup_names_lane();
    across_volumes = 1;
    backup_names_lane();
    across_volumes = 0;
-   diff_lanes();
+   for (hashed_ahead = 0; hashed_ahead < 3; hashed_ahead++)
+      diff_lanes();
+   hashed_ahead = 0;
+   ahead_lane();
+   stat_lane();
    lineage_lanes();
    emptied_lanes();
+   emptied_folder_lanes();
+   full_disk_lanes();
+   recording_lane();
+   memory_lanes();
    unlisted_lanes();
    overlap_lanes();
    merge_lanes();

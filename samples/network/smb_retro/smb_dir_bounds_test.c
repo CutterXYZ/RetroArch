@@ -7,6 +7,7 @@
 #include "../../../libretro-common/net/net_smb2.c"
 
 #include <stdio.h>
+#include <retro_miscellaneous.h>
 
 static int failures;
 
@@ -51,8 +52,13 @@ static const struct rsmb_dirent *walk(struct rsmb_dir *d, struct page *p)
    d->buf     = p->mem;
    d->buf_len = p->len;
    d->buf_off = 0;
-   d->done    = 1;                   /* no further QUERY_DIRECTORY */
    return rsmb_readdir(NULL, d);
+}
+
+/* A malformed page is a read error, not the end of the listing. */
+static int refused(struct rsmb_dir *d, struct page *p)
+{
+   return walk(d, p) == NULL && !rsmb_dir_ended(d);
 }
 
 static void test_bad_entries(void)
@@ -64,37 +70,37 @@ static void test_bad_entries(void)
    /* a FileNameLength that wraps 64 + len in 32 bits */
    page_init(&p, 72);
    page_entry(&p, 0, 0xFFFFFFC0u, "ab", 0, 0, 72);
-   CHECK(walk(&d, &p) == NULL, "name length wrapping 32 bits is refused");
+   CHECK(refused(&d, &p), "name length wrapping 32 bits is refused");
    free(p.mem);
 
    /* a name one octet longer than the page */
    page_init(&p, 72);
    page_entry(&p, 0, 9, "ab", 0, 0, 72);
-   CHECK(walk(&d, &p) == NULL, "name past the page is refused");
+   CHECK(refused(&d, &p), "name past the page is refused");
    free(p.mem);
 
    /* next entry inside the current one */
    page_init(&p, 72 * 2);
    page_entry(&p, 1, ~0u, "ab", 0, 0, 72);
    page_entry(&p, 0, ~0u, "cd", 0, 0, 72);
-   CHECK(walk(&d, &p) == NULL, "next offset inside the entry is refused");
+   CHECK(refused(&d, &p), "next offset inside the entry is refused");
    free(p.mem);
 
    page_init(&p, 72 * 2);
    page_entry(&p, 67, ~0u, "ab", 0, 0, 72);
    page_entry(&p, 0, ~0u, "cd", 0, 0, 72);
-   CHECK(walk(&d, &p) == NULL, "next offset short of the name is refused");
+   CHECK(refused(&d, &p), "next offset short of the name is refused");
    free(p.mem);
 
    /* next entry past the page */
    page_init(&p, 72);
    page_entry(&p, 73, ~0u, "ab", 0, 0, 72);
-   CHECK(walk(&d, &p) == NULL, "next offset past the page is refused");
+   CHECK(refused(&d, &p), "next offset past the page is refused");
    free(p.mem);
 
    /* a page shorter than one entry header */
    page_init(&p, 63);
-   CHECK(walk(&d, &p) == NULL, "page shorter than an entry is refused");
+   CHECK(refused(&d, &p), "page shorter than an entry is refused");
    free(p.mem);
 }
 
@@ -115,8 +121,136 @@ static void test_good_page(void)
    CHECK(e && e->st.mtime == 77 && e->st.mtime_nsec == 123456700, "and when it was written");
    e = rsmb_readdir(NULL, &d);
    CHECK(e && !strcmp(e->name, "dir") && e->st.is_dir, "last entry ends the page");
+   d.done = 1;                       /* no further QUERY_DIRECTORY */
    CHECK(rsmb_readdir(NULL, &d) == NULL, "listing ends after the last entry");
    free(p.mem);
+}
+
+/* A page read, then the next QUERY_DIRECTORY fails: the listing stops
+ * there with a read error, so it is not taken for the whole folder. */
+static void test_failed_page(void)
+{
+   struct rsmb_ctx *c = rsmb_new();   /* never connected: calls fail */
+   struct rsmb_dir  d;
+   struct page      p;
+   const struct rsmb_dirent *e;
+   memset(&d, 0, sizeof(d));
+   page_init(&p, 80);
+   page_entry(&p, 0, ~0u, "a.bin", 0, 1234, 80);
+   d.buf     = p.mem;
+   d.buf_len = p.len;
+   e = c ? rsmb_readdir(c, &d) : NULL;
+   CHECK(e && !strcmp(e->name, "a.bin"), "first page is read");
+   CHECK(c && rsmb_readdir(c, &d) == NULL, "listing stops at the failed page");
+   CHECK(!rsmb_dir_ended(&d), "a failed page is a read error");
+   free(p.mem);
+   rsmb_free(c);
+}
+
+/* A connected loopback pair: fd[0] for the context, fd[1] to hand it
+ * canned replies. */
+static int loop_pair(int fd[2])
+{
+   struct sockaddr_in a;
+   socklen_t          len = sizeof(a);
+   int                l   = (int)socket(AF_INET, SOCK_STREAM, 0);
+   int                ok;
+   fd[0] = fd[1] = -1;
+   if (l < 0)
+      return -1;
+   memset(&a, 0, sizeof(a));
+   a.sin_family      = AF_INET;
+   a.sin_addr.s_addr = htonl(INADDR_LOOPBACK);
+   ok =  !bind(l, (struct sockaddr*)&a, sizeof(a))
+      && !listen(l, 1)
+      && !getsockname(l, (struct sockaddr*)&a, &len)
+      && (fd[0] = (int)socket(AF_INET, SOCK_STREAM, 0)) >= 0
+      && !connect(fd[0], (struct sockaddr*)&a, sizeof(a))
+      && (fd[1] = (int)accept(l, NULL, NULL)) >= 0;
+   socket_close(l);
+   return ok ? 0 : -1;
+}
+
+/* The reply to message @mid: @status, and for a success @p as the
+ * QUERY_DIRECTORY output (none when NULL). */
+static void canned(int fd, uint64_t mid, uint32_t status,
+      const struct page *p)
+{
+   uint8_t m[4 + SMB2_HDR_SIZE + 8 + 128];
+   size_t  olen = p ? p->len : 0;
+   size_t  len  = SMB2_HDR_SIZE + 8 + olen;
+   memset(m, 0, sizeof(m));
+   m[1] = (uint8_t)(len >> 16);
+   m[2] = (uint8_t)(len >> 8);
+   m[3] = (uint8_t)len;
+   m[4] = 0xfe; m[5] = 'S'; m[6] = 'M'; m[7] = 'B';
+   smb_put16(m + 4 + 4, SMB2_HDR_SIZE);
+   smb_put32(m + 4 + 8, status);
+   smb_put16(m + 4 + 12, SMB2_QUERY_DIRECTORY);
+   smb_put32(m + 4 + 16, 1);                  /* a response */
+   smb_put64(m + 4 + 24, mid);
+   smb_put16(m + 4 + SMB2_HDR_SIZE, 9);
+   smb_put16(m + 4 + SMB2_HDR_SIZE + 2, SMB2_HDR_SIZE + 8);
+   smb_put32(m + 4 + SMB2_HDR_SIZE + 4, (uint32_t)olen);
+   if (olen)
+      memcpy(m + 4 + SMB2_HDR_SIZE + 8, p->mem, olen);
+   send(fd, (const char*)m, (int)(4 + len), 0);
+}
+
+static void dir_reset(struct rsmb_dir *d)
+{
+   uint8_t *buf = d->buf;
+   memset(d, 0, sizeof(*d));
+   d->buf     = buf;
+   d->buf_cap = SMB2_MAX_IO;
+}
+
+/* What QUERY_DIRECTORY replies end a listing: an empty folder may
+ * answer the first with STATUS_NO_SUCH_FILE; after a page that status
+ * cuts the listing short. */
+static void test_query_replies(void)
+{
+   struct rsmb_ctx *c = rsmb_new();
+   struct rsmb_dir  d;
+   struct page      p;
+   int              fd[2];
+   if (!c || loop_pair(fd) != 0)
+   {
+      CHECK(0, "loopback pair");
+      rsmb_free(c);
+      return;
+   }
+   c->fd           = fd[0];
+   c->max_transact = SMB2_MAX_IO;
+   c->io_size      = SMB2_MAX_IO;
+   page_init(&p, 80);
+   page_entry(&p, 0, ~0u, "a.bin", 0, 1234, 80);
+   memset(&d, 0, sizeof(d));
+   d.buf = (uint8_t*)malloc(SMB2_MAX_IO);
+   dir_reset(&d);
+
+   canned(fd[1], c->message_id, STATUS_NO_SUCH_FILE, NULL);
+   CHECK(rsmb_readdir(c, &d) == NULL && rsmb_dir_ended(&d),
+         "an empty folder's NO_SUCH_FILE ends its listing");
+
+   dir_reset(&d);
+   canned(fd[1], c->message_id, STATUS_SUCCESS, &p);
+   canned(fd[1], c->message_id + 1, STATUS_NO_SUCH_FILE, NULL);
+   CHECK(rsmb_readdir(c, &d) != NULL, "a page is read");
+   CHECK(rsmb_readdir(c, &d) == NULL && !rsmb_dir_ended(&d),
+         "NO_SUCH_FILE after a page is a read error");
+
+   dir_reset(&d);
+   canned(fd[1], c->message_id, STATUS_SUCCESS, &p);
+   canned(fd[1], c->message_id + 1, STATUS_NO_MORE_FILES, NULL);
+   CHECK(rsmb_readdir(c, &d) != NULL, "a page is read");
+   CHECK(rsmb_readdir(c, &d) == NULL && rsmb_dir_ended(&d),
+         "the end of the listing is not an error");
+
+   free(d.buf);
+   free(p.mem);
+   socket_close(fd[1]);
+   rsmb_free(c);
 }
 
 static void test_utf16(void)
@@ -158,6 +292,70 @@ static void test_span(void)
    CHECK(!rsmb_span_ok(16, 0, 15), "offset past the end");
    CHECK(!rsmb_span_ok((size_t)-8, 16, 100), "offset whose sum would wrap");
    CHECK(!rsmb_span_ok(4, (size_t)-2, 100), "length whose sum would wrap");
+}
+
+/* Share names that start as "Saves" and go on in malformed UTF-8 */
+static const char * const bad_shares[] = {
+   "Saves\x81",
+   "Saves\xc3",
+   "Saves\xe4\xb8",
+   "Saves\xf0\x9f\x98",
+   "Saves\xff/2",
+   "Saves\xc0\xaf",
+   "Saves\xe0\x80\xaf",
+   "Saves\xed\xa0\x80",
+   "Saves\xf4\x90\x80\x80"
+};
+
+/* A share name that cannot be sent whole is refused without a word to the
+ * server. */
+static void test_share_names(void)
+{
+   struct sockaddr_in addr;
+   socklen_t addrlen = sizeof(addr);
+   struct rsmb_ctx *c = rsmb_new();
+   char longest[600];
+   unsigned i;
+   int peer;
+   int listener = socket_create("shares", SOCKET_DOMAIN_INET,
+         SOCKET_TYPE_STREAM, SOCKET_PROTOCOL_TCP);
+   memset(&addr, 0, sizeof(addr));
+   addr.sin_family      = AF_INET;
+   addr.sin_addr.s_addr = htonl(INADDR_LOOPBACK);
+   if (!c || listener < 0 || bind(listener, (struct sockaddr*)&addr, addrlen) < 0
+         || listen(listener, 16) < 0 || !socket_nonblock(listener)
+         || getsockname(listener, (struct sockaddr*)&addr, &addrlen) < 0)
+   {
+      CHECK(false, "share name fixture opens");
+      goto done;
+   }
+   rsmb_set_port(c, ntohs(addr.sin_port));
+   rsmb_set_timeout(c, 1);
+   memset(longest, 'a', sizeof(longest));
+   longest[sizeof(longest) - 1] = '\0';
+   for (i = 0; i <= ARRAY_SIZE(bad_shares); i++)
+   {
+      bool cut = i == ARRAY_SIZE(bad_shares);
+      CHECK(rsmb_connect(c, "127.0.0.1", cut ? longest : bad_shares[i]) != 0,
+            "a share name that is not whole does not connect");
+      CHECK(!strcmp(rsmb_get_error(c), cut ? "name too long" : "bad utf-8"),
+            "and the error says so");
+      CHECK(rsmb_get_phase(c) == RSMB_PHASE_TREE, "as one of the share");
+      CHECK((peer = (int)accept(listener, NULL, NULL)) < 0,
+            "and the server is not dialed");
+      if (peer >= 0)
+         socket_close(peer);
+   }
+   CHECK(rsmb_connect(c, "127.0.0.1", "S\xc3\xa4ves \xe4\xb8\xad \xf0\x9f\x98\x80") != 0,
+         "no answer is a failure");
+   CHECK((peer = (int)accept(listener, NULL, NULL)) >= 0,
+         "a whole multibyte share name dials");
+   if (peer >= 0)
+      socket_close(peer);
+done:
+   if (listener >= 0)
+      socket_close(listener);
+   rsmb_free(c);
 }
 
 static void test_page_size(void)
@@ -374,6 +572,74 @@ static const char *script_sent(struct script *s)
 
 #define SENT(s, what) do { const char *t_ = script_sent(s); \
    if (strcmp(t_, what)) { printf("[FAIL] sent %s, not %s (line %d)\n", t_, what, __LINE__); failures++; } } while (0)
+
+/* What a TREE_CONNECT asks for, from a server that has any share */
+static void test_tree_connect(void)
+{
+   static const char * const whole[] = {
+      "Saves", "Saves$", "My Saves", "S\xc3\xa4ves",
+      "\xe3\x82\xbb\xe3\x83\xbc\xe3\x83\x96", "\xf0\x9f\x98\x80"
+   };
+   struct script s;
+   char          asked[1024], want[1024], name[600];
+   unsigned      i;
+
+   for (i = 0; i <= ARRAY_SIZE(bad_shares); i++)
+   {
+      if (i < ARRAY_SIZE(bad_shares))
+         strlcpy(name, bad_shares[i], sizeof(name));
+      else
+      {
+         memset(name, 'a', sizeof(name));
+         name[sizeof(name) - 1] = '\0';
+      }
+      script_open(&s, 10);
+      strlcpy(s.c->server, "nas", sizeof(s.c->server));
+      script_reply(&s, SMB2_TREE_CONNECT, 7, 0, 16);
+      script_send(&s);
+      CHECK(rsmb_tree_connect(s.c, name) != 0, "a cut share name is no share");
+      if (*script_sent(&s))
+      {
+         rsmb_utf8(s.got + 4 + 64 + 8, smb_get16(s.got + 4 + 64 + 6), asked, sizeof(asked));
+         printf("[FAIL] share %u asked for as %.40s (%u octets)\n", i, asked,
+               smb_get16(s.got + 4 + 64 + 6));
+         failures++;
+      }
+      script_close(&s);
+   }
+   /* nor is the share that was connected kept in its place, or told */
+   script_open(&s, 10);
+   s.c->connected = 1;
+   shutdown(s.fd, SHUT_WR);
+   CHECK(rsmb_connect(s.c, "127.0.0.1", bad_shares[0]) != 0, "refused");
+   CHECK(rsmb_get_fd(s.c) < 0 && !s.c->connected, "and nothing left connected");
+   SENT(&s, "");
+   script_close(&s);
+
+   for (i = 0; i <= ARRAY_SIZE(whole); i++)
+   {
+      if (i < ARRAY_SIZE(whole))
+         strlcpy(name, whole[i], sizeof(name));
+      else
+      {
+         /* the longest a setting or the VFS holds */
+         size_t n;
+         for (n = 0; n < 255; n += 3)
+            memcpy(name + n, "\xe4\xb8\xad", 3);
+         name[n] = '\0';
+      }
+      script_open(&s, 10);
+      strlcpy(s.c->server, "nas", sizeof(s.c->server));
+      script_reply(&s, SMB2_TREE_CONNECT, 7, 0, 16);
+      script_send(&s);
+      CHECK(rsmb_tree_connect(s.c, name) == 0, "a whole share name connects");
+      SENT(&s, "?");
+      rsmb_utf8(s.got + 4 + 64 + 8, smb_get16(s.got + 4 + 64 + 6), asked, sizeof(asked));
+      snprintf(want, sizeof(want), "\\\\nas\\%s", name);
+      CHECK(!strcmp(asked, want), "and is asked for whole");
+      script_close(&s);
+   }
+}
 
 static void test_chains(void)
 {
@@ -808,12 +1074,17 @@ static void test_write_ahead(void)
 
 int main(void)
 {
+   network_init();
    test_bad_entries();
    test_good_page();
+   test_failed_page();
+   test_query_replies();
    test_utf16();
    test_span();
    test_page_size();
+   test_share_names();
 #ifndef _WIN32
+   test_tree_connect();
    test_chains();
    test_write_ahead();
    test_dropped();

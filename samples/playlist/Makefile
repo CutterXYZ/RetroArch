@@ -20,6 +20,7 @@ SOURCES_C := \
 	$(LIBRETRO_COMM_DIR)/encodings/encoding_utf.c \
 	$(LIBRETRO_COMM_DIR)/file/file_path.c \
 	$(LIBRETRO_COMM_DIR)/file/file_path_io.c \
+	$(LIBRETRO_COMM_DIR)/file/retro_dirent.c \
 	$(LIBRETRO_COMM_DIR)/lists/string_list.c \
 	$(LIBRETRO_COMM_DIR)/streams/interface_stream.c \
 	$(LIBRETRO_COMM_DIR)/streams/memory_stream.c \
@@ -46,7 +47,7 @@ OBJECTS  := $(call sample_objs,$(SOURCES_C:.c=.o))
 DEFINES  := -DHAVE_COMPRESSION -DHAVE_ZLIB -DHAVE_THREADS -DRARCH_INTERNAL
 INCDIRS  := -I$(LIBRETRO_COMM_DIR)/include -I$(CORE_DIR)
 CFLAGS   += -Wall -std=gnu99 -g1 $(DEFINES) $(INCDIRS)
-LDFLAGS  += -lz -lm -lpthread -Wl,--wrap=strdup
+LDFLAGS  += -lz -lm -lpthread -Wl,--wrap=strdup -Wl,--wrap=malloc -Wl,--wrap=calloc -Wl,--wrap=path_presence
 
 # The samples workflow passes SANITIZER=address,undefined to every
 # sample dir; honour it.

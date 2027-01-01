@@ -88,8 +88,14 @@ static const char paused_label[] = "Paused";
 unsigned borrowed_pause_draws;
 unsigned pause_measures;
 bool alternate_pause_label;
+bool alternate_edit_label;
+unsigned remote_measures;
+unsigned error_measures;
+bool wide_error_label;
 const char *msg_hash_to_str(enum msg_hash_enums msg)
 {
+   if (msg == MSG_REMOTE_PAD_EDIT)
+      return alternate_edit_label ? "Modify" : "Edit";
    if (msg == MSG_REWINDING)
       return "Rewind";
    if (msg == MSG_FAST_FORWARD)
@@ -98,7 +104,9 @@ const char *msg_hash_to_str(enum msg_hash_enums msg)
       return "Slow motion";
    if (msg == MSG_PAUSED)
       return alternate_pause_label ? "Pause" : paused_label;
-   return msg == MSG_ERROR ? "Long translated error" : "stub message";
+   if (msg == MSG_ERROR)
+      return wide_error_label ? "Wide translated error" : "Long translated error";
+   return "stub message";
 }
 
 unsigned *msg_hash_get_uint(enum msg_hash_action type)
@@ -129,6 +137,13 @@ int font_driver_get_message_width(void *font_data, const char *msg,
       leaderboard_measures++;
    if (!strcmp(msg, "Older"))
       superseded_measures++;
+   if (!strcmp(msg, "Edit") || !strcmp(msg, "Modify"))
+      remote_measures++;
+   if (!strcmp(msg, "Long translated error") || !strcmp(msg, "Wide translated error"))
+   {
+      error_measures++;
+      return wide_error_label ? 244 : 180;
+   }
    if (msg == paused_label || !strcmp(msg, "Pause"))
       pause_measures++;
    if (msg == dispwidget_get_ptr()->gfx_widgets_status_text)
@@ -307,6 +322,8 @@ float gfx_display_get_dpi_scale(gfx_display_t *p_disp, void *settings_data,
 #ifdef TEST_VOLUME_WIDGET
 bool stub_capture_icons;
 unsigned stub_icon_count;
+unsigned stub_icon_pixels;
+bool stub_decline_pause;
 unsigned stub_icon_files;
 unsigned stub_icon_ink[MENU_WIDGETS_ICON_LAST];
 static gfx_surface_t stub_icons[MENU_WIDGETS_ICON_LAST];
@@ -344,9 +361,12 @@ bool gfx_surface_submit_image_now_borrowed(gfx_surface_t *s,
    if (stub_capture_icons)
    {
       unsigned i, ink = 0;
+      if (stub_decline_pause && s == &stub_icons[MENU_WIDGETS_ICON_PAUSED])
+         return false;
       for (i = 0; i < img->width * img->height; i++)
          ink += img->pixels[i] >> 24;
       stub_icon_ink[s - stub_icons] = ink;
+      stub_icon_pixels += img->width * img->height;
       stub_icon_count++;
       return true;
    }

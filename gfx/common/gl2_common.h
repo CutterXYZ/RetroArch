@@ -220,11 +220,25 @@ struct gl2
 #ifdef HAVE_GL_MENU_BLOOM
    gl_menu_bloom_t *menu_bloom;
 #endif
+   /* Put back after a draw with states of its own, without asking GL:
+    * the framebuffer the UI is drawn into, -1 where only GL knows, and
+    * whether the menu has blending and the scissor test on */
+   GLint ui_fbo;
+   bool ui_blend;
+   bool ui_scissor;
+   GLint max_texture_size; /* GL_MAX_TEXTURE_SIZE; 0 until asked */
    const shader_backend_t *shader;
    void *shader_data;
    void *renderchain_data;
    void *ctx_data;
    const gfx_ctx_driver_t *ctx_driver;
+#ifdef HAVE_THREADS
+   /* The context presets are built in on a task's thread, made for the
+    * first of them */
+   gfx_ctx_shared_context_t load_ctx;
+   bool load_ctx_ready;
+   bool load_ctx_refused;
+#endif
    void *empty_buf;
    void *conv_buffer;
    struct gl_capture *capture;
@@ -398,8 +412,6 @@ struct gl2
       void                 *main_shader_data;
       /* Screens' own presets: built and not yet taken, and each slot's */
       video_views_own_t     own;
-      /* Each slot's generation a frame may build from, held */
-      int                   own_named[RETRO_VIDEO_SCREENS_MAX];
       struct gl2_views_fbo  canvas;
       struct gl2_views_fbo  stack_canvas;
       struct gl2_views_fbo  member;

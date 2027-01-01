@@ -1140,7 +1140,7 @@ static void test_sort(void)
       5 * GFX_THUMBNAIL_MATCH_SORT_STEP + 1 };
    size_t n;
    {
-      static struct sort_el a[GFX_THUMBNAIL_MATCH_SORT_STEP + 3];
+      static struct sort_el a[GFX_THUMBNAIL_MATCH_SORT_STEP + 5];
       static struct sort_el tmp[GTM_COUNT(a)];
       gfx_thumbnail_match_sort_t s;
       size_t i;
@@ -1166,12 +1166,56 @@ static void test_sort(void)
          failures++;
       }
       a[GTM_COUNT(a) - 1].key = 0;
+      gfx_thumbnail_match_sort_begin(&s, a, NULL, GTM_COUNT(a), sizeof(*a),
+            ordered_cmp);
+      while (!s.width && gfx_thumbnail_match_sort_step(&s)) {}
+      if (s.width == 1)
+      {
+         printf("[FAIL] final entry requested merge storage\n");
+         failures++;
+         s.dst = (char*)tmp;
+      }
+      for (;;)
+      {
+         size_t before = s.moved;
+         if (!gfx_thumbnail_match_sort_step(&s))
+            break;
+         if (s.moved - before > GFX_THUMBNAIL_MATCH_SORT_STEP)
+         {
+            printf("[FAIL] final entry exceeded its step budget\n");
+            failures++;
+            break;
+         }
+      }
+      if (a[3].seq != GTM_COUNT(a) - 1 || s.moved > GTM_COUNT(a))
+      {
+         printf("[FAIL] final entry did not move stably in place\n");
+         failures++;
+      }
+
+      /* Thirteen passes, including a pair pass spanning two steps. */
+      for (i = 0; i < GTM_COUNT(a); i++)
+         a[i].key = (unsigned)(GTM_COUNT(a) - i);
       gfx_thumbnail_match_sort_begin(&s, a, tmp, GTM_COUNT(a), sizeof(*a),
             ordered_cmp);
       while (gfx_thumbnail_match_sort_step(&s)) {}
-      if (a[3].seq != GTM_COUNT(a) - 1 || !s.moved)
+      for (i = 0; i < GTM_COUNT(a) && a[i].key == i + 1; i++) {}
+      if (i != GTM_COUNT(a) || s.moved > 13 * GTM_COUNT(a))
       {
-         printf("[FAIL] late inversion missed after ordered scan\n");
+         printf("[FAIL] odd merge pass count required a copy back\n");
+         failures++;
+      }
+
+      /* Two ordered halves in reverse order. */
+      for (i = 0; i < 64; i++)
+         a[i].key = (unsigned)i ^ 32;
+      ordered_comparisons = 0;
+      gfx_thumbnail_match_sort_begin(&s, a, tmp, 64, sizeof(*a), ordered_cmp);
+      while (gfx_thumbnail_match_sort_step(&s)) {}
+      for (i = 0; i < 64 && a[i].key == i; i++) {}
+      if (i != 64 || ordered_comparisons >= 6 * 32)
+      {
+         printf("[FAIL] disjoint runs did not merge in blocks\n");
          failures++;
       }
    }

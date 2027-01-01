@@ -34,8 +34,14 @@
 #include <formats/data_transfer.h>
 #include <streams/data_transfer_file.h>
 #if defined(HAVE_FFMPEG) && defined(HAVE_NETWORKING)
+#ifdef __cplusplus
+extern "C" {
+#endif
 #include <libavformat/avio.h>
 #include <libavutil/dict.h>
+#ifdef __cplusplus
+}
+#endif
 #endif
 #include <formats/video_player.h>
 #include <retro_atomic.h>
@@ -207,6 +213,7 @@ enum image_type_enum gfx_anim_preview_path_type(const char *path)
 int gfx_anim_preview_probe(const char *path)
 {
    enum image_type_enum type;
+   uint8_t webp[32];
    uint8_t *head;
    int64_t got;
    int more = 0, result = 0;
@@ -222,17 +229,18 @@ int gfx_anim_preview_probe(const char *path)
    if (!(fp = filestream_open(path,
          RETRO_VFS_FILE_ACCESS_READ, RETRO_VFS_FILE_ACCESS_HINT_NONE)))
       return -1;
-   head = (uint8_t*)malloc(type == IMAGE_TYPE_PNG ? 4096 : 32);
+   head = type == IMAGE_TYPE_PNG ? (uint8_t*)malloc(4096) : webp;
    if (!head)
    {
       filestream_close(fp);
       return -1;
    }
-   got = filestream_read(fp, head, (type == IMAGE_TYPE_PNG) ? 4096 : 32);
+   got = filestream_read(fp, head, (type == IMAGE_TYPE_PNG) ? 4096 : sizeof(webp));
    if (got <= 0)
    {
       filestream_close(fp);
-      free(head);
+      if (head != webp)
+         free(head);
       return -1;
    }
 #ifdef HAVE_RPNG
@@ -241,11 +249,12 @@ int gfx_anim_preview_probe(const char *path)
 #endif
 #ifdef HAVE_RWEBP
    if (type == IMAGE_TYPE_WEBP)
-      result = rwebp_is_animated_ex(head, (size_t)got, &more) ? 1 : 0;
+      result = rwebp_is_animated_ex(head, (size_t)got, &more) ? 1 : (more ? -1 : 0);
 #endif
    filestream_close(fp);
    (void)more;
-   free(head);
+   if (head != webp)
+      free(head);
    return result;
 }
 

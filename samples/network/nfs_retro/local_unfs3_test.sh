@@ -12,6 +12,10 @@ make -s nfs_reply_bounds_test nfs_cfg_race_test
 ${RUNNER:-} ./nfs_reply_bounds_test${EXE:-}
 # settings handed over while threads resolve: needs no server
 ${RUNNER:-} ./nfs_cfg_race_test${EXE:-}
+# a save read once its folder has been moved: the server is in the test
+make -s nfs_moved_folder_test nfs_moved_folder_test_nothreads
+${RUNNER:-} ./nfs_moved_folder_test${EXE:-}
+${RUNNER:-} ./nfs_moved_folder_test_nothreads${EXE:-}
 UNFSD=$(command -v unfsd || true)
 if [ -z "$UNFSD" ]; then
    if command -v git >/dev/null 2>&1 && command -v flex >/dev/null 2>&1 && command -v bison >/dev/null 2>&1; then
@@ -57,6 +61,14 @@ fi
 # caller built the tools with it (CFLAGS=-fsanitize=thread)
 if make -s vfs_threads_test >/dev/null 2>&1 && $RUN ./vfs_threads_test$EXE 127.0.0.1 $D/export 20049 20048 > $D/out 2>&1; then
    echo "ok:   concurrent threads through the nfs:// backend"
+else
+   echo "FAIL: $(cat $D/out)"; exit 1
+fi
+rm -rf $D/export/*
+# a save replaced on the export, whole through every cut of the
+# connection; its relay listens on the port after the server's
+if make -s replace_test && $RUN ./replace_test$EXE 127.0.0.1 $D/export 20049 20048 > $D/out 2>&1; then
+   echo "ok:   a save replaced on the export, and across cut connections"
 else
    echo "FAIL: $(cat $D/out)"; exit 1
 fi

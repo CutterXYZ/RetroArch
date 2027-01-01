@@ -87,10 +87,17 @@ class Dav(http.server.BaseHTTPRequestHandler):
 
     def do_COPY(self):
         self.note()
-        self.reply(201)
+        dest = "/" + self.headers["Destination"].split("//", 1)[-1].split("/", 1)[1]
+        with Dav.lock:
+            there = self.path in Dav.files
+            if there:
+                Dav.files[dest] = Dav.files[self.path]
+        self.reply(201 if there else 404)
 
     def do_PROPFIND(self):
         self.note()
+        # the connection is kept: what is not read is taken for a request
+        self.rfile.read(int(self.headers.get("Content-Length", "0")))
         self.reply(207, b'<?xml version="1.0"?><d:multistatus xmlns:d="DAV:"/>',
                    (("Content-Type", "application/xml"),))
 

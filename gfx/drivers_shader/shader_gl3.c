@@ -25,6 +25,7 @@
 #include <string.h>
 
 #include <compat/strl.h>
+#include <retro_math.h>
 #include <string/stdstring.h>
 #include <formats/image.h>
 #include <streams/image_texture_file.h>
@@ -104,7 +105,7 @@ RETRO_BEGIN_DECLS
    void gl3_framebuffer_copy_partial(
          GLuint fb_id,
          GLuint quad_program,
-         GLuint vbo,
+         GLuint vbo, float *vbo_rect,
          unsigned size_width, unsigned size_height,
          GLuint image,
          float ox, float oy, float rx, float ry);
@@ -881,6 +882,8 @@ struct gl3_static_texture
 {
    char *id;        /* owned (strdup'd) */
    GLuint image;
+   unsigned *refs;  /* the chains that hold the image, once it is shared:
+                       NULL while it is this one's alone */
    gl3_texture_t texture;
 };
 
@@ -894,6 +897,7 @@ static void gl3_static_texture_init(struct gl3_static_texture *tex,
 
    tex->id                   = id_ ? strdup(id_) : NULL;
    tex->image                = image_;
+   tex->refs                 = NULL;
 
    texture->filter            = GLSLANG_FILTER_CHAIN_NEAREST;
    texture->mip_filter        = GLSLANG_FILTER_CHAIN_NEAREST;
@@ -936,9 +940,14 @@ static void gl3_static_texture_free(struct gl3_static_texture *tex)
 {
    if (!tex)
       return;
+   if (tex->refs && --*tex->refs)
+      tex->image = 0; /* another chain's still */
+   else
+      free(tex->refs);
    if (tex->image != 0)
       glDeleteTextures(1, &tex->image);
    tex->image = 0;
+   tex->refs  = NULL;
    free(tex->id);
    tex->id    = NULL;
 }
@@ -969,11 +978,24 @@ struct gl3_common_resources
     * does both. NULL otherwise. */
    struct gl3_pass **away_passes;
    unsigned away_count;
+   /* What such a build's first draws need to know of the driver:
+    * gl3_filter_chain_set_away_formats() */
+   GLenum away_frame_format;
+   bool away_frame_swapped;
+   bool away_own_surface;
+
+   /* While passes or LUTs are made beside a chain of the same preset
+    * that this thread made before: that one's passes and resources, for
+    * the programs and images the two have in common. NULL otherwise. */
+   struct gl3_pass **beside_passes;
+   unsigned beside_count;
+   gl3_common_resources *beside;
 
    GLuint quad_program;
    GLuint quad_vbo;
    /* The quad of a copy out of part of a texture, written each copy */
    GLuint partial_vbo;
+   float  partial_rect[4];       /* what it holds; none is all zeros */
    unsigned source_hdr;
    unsigned passthrough;
    unsigned hdr_mode;
@@ -987,6 +1009,9 @@ struct gl3_common_resources
     * them there, sampling as the first pass samples. */
    bool frame_rect;
    bool viewer_colour;
+   /* what a pass read again for its remap expands its includes through:
+    * the preset's, while its passes are compiled; NULL otherwise */
+   void *include_cache;
    float viewer_colour_rows[12];
    bool frame_linear;
    enum slang_rect_wrap frame_wrap;
@@ -1336,7 +1361,8 @@ struct gl3_pass
    const uint32_t *fragment_shader;
    size_t num_fragment_shader;
    /* GLSL the compiler printed for this driver (rslc), in place of
-    * crossing the SPIR-V; NULL when it did not */
+    * crossing the SPIR-V, where the stage's blob does not hold it: read
+    * through gl3_pass_text() */
    char *vertex_text;
    char *fragment_text;
    struct gl3_framebuffer *framebuffer;
@@ -1397,6 +1423,7 @@ struct gl3_pass
    /* Reads the frame in a way only a texture of its own serves. */
    bool frame_copy;
    bool colour_tried;
+   bool colour_missing; /* ... and these can't convert the viewer's */
 };
 
 static const struct gl3_framebuffer * gl3_pass_get_framebuffer(struct gl3_pass *pass);
@@ -1452,13 +1479,26 @@ static void gl3_pass_set_shader(struct gl3_pass *pass, GLenum stage,
       size_t spirv_words);
 static void gl3_pass_set_blob(struct gl3_pass *pass, GLenum stage,
       struct slang_blob *blob);
-/* The compiler's own GLSL for a stage; NULL clears it. */
+/* The compiler's own GLSL for a stage, malloc'd, which the pass takes;
+ * NULL leaves it to what the stage's blob holds. */
 static void gl3_pass_set_shader_text(struct gl3_pass *pass, GLenum stage,
-      const char *text)
+      char *text)
 {
    char **slot = stage == GL_VERTEX_SHADER ? &pass->vertex_text : &pass->fragment_text;
    free(*slot);
-   *slot = text ? strdup(text) : NULL;
+   *slot = text;
+}
+
+/* That GLSL, the pass's own or its blob's; NULL when the compiler did
+ * not print it and the SPIR-V crosses. */
+static const char *gl3_pass_text(const struct gl3_pass *pass, GLenum stage)
+{
+   bool vertex                   = stage == GL_VERTEX_SHADER;
+   const char *text              = vertex ? pass->vertex_text : pass->fragment_text;
+   const struct slang_blob *blob = vertex ? pass->vertex_blob : pass->fragment_blob;
+   if (!text && blob && blob->text && (blob->text_id & SLANG_TEXT_STAYS))
+      text = blob->text;
+   return text;
 }
 
 static void gl3_pass_add_parameter(struct gl3_pass *pass, unsigned index, const char *id);
@@ -1619,7 +1659,9 @@ static void gl3_pass_read_frame_in_place(struct gl3_pass *pass)
    struct slang_blob         *fb     = NULL;
    char                      *vt     = NULL;
    char                      *ft     = NULL;
-   bool                       print  = pass->vertex_text && pass->fragment_text;
+   bool                       print  =
+            gl3_pass_text(pass, GL_VERTEX_SHADER)
+         && gl3_pass_text(pass, GL_FRAGMENT_SHADER);
    const struct video_shader *preset = pass->common->shader_preset;
 
    gl3_text_target(&text);
@@ -1631,6 +1673,7 @@ static void gl3_pass_read_frame_in_place(struct gl3_pass *pass)
                pass->fragment_shader, pass->num_fragment_shader,
                pass->pass_number == 0, pass->common->frame_linear,
                pass->common->frame_wrap, print ? &text : NULL,
+               pass->common->include_cache,
                &res, &vb, &fb, &vt, &ft))
    {
       pass->frame_copy = res == SLANG_RECT_UNSUPPORTED;
@@ -1644,8 +1687,6 @@ static void gl3_pass_read_frame_in_place(struct gl3_pass *pass)
          gl3_pass_set_blob(pass, GL_FRAGMENT_SHADER, fb);
          gl3_pass_set_shader_text(pass, GL_FRAGMENT_SHADER, ft);
       }
-      free(vt);
-      free(ft);
       return;
    }
 #endif
@@ -1682,7 +1723,8 @@ static bool gl3_pass_colour_in_place(struct gl3_pass *pass)
    char *vt = NULL, *ft = NULL;
    enum slang_rect_result result;
    const struct video_shader *preset = pass->common->shader_preset;
-   bool print = pass->vertex_text && pass->fragment_text;
+   bool print = gl3_pass_text(pass, GL_VERTEX_SHADER)
+      && gl3_pass_text(pass, GL_FRAGMENT_SHADER);
    if (pass->colour_tried) return true;
    if (!preset) return false;
    if (pass->pass_number >= preset->passes) return true;
@@ -1691,6 +1733,7 @@ static bool gl3_pass_colour_in_place(struct gl3_pass *pass)
             pass->vertex_shader, pass->num_vertex_shader,
             pass->fragment_shader, pass->num_fragment_shader,
             pass->pass_number == 0, print ? &text : NULL,
+            pass->common->include_cache,
             &result, &vb, &fb, &vt, &ft)) return false;
    if (result == SLANG_RECT_UNSUPPORTED) return false;
    if (vb)
@@ -1703,8 +1746,6 @@ static bool gl3_pass_colour_in_place(struct gl3_pass *pass)
       gl3_pass_set_blob(pass, GL_FRAGMENT_SHADER, fb);
       gl3_pass_set_shader_text(pass, GL_FRAGMENT_SHADER, ft);
    }
-   free(vt);
-   free(ft);
    pass->colour_tried = true;
    return true;
 #else
@@ -1722,7 +1763,7 @@ static bool gl3_pass_build(struct gl3_pass *pass)
    if (pass->common->frame_rect)
       gl3_pass_read_frame_in_place(pass);
    if (pass->common->viewer_colour && !gl3_pass_colour_in_place(pass))
-      return false;
+      pass->colour_tried = pass->colour_missing = true;
 
    gl3_framebuffer_delete(pass->framebuffer);
    pass->framebuffer          = NULL;
@@ -2154,13 +2195,14 @@ static void gl3_program_unref(struct gl3_program *p)
    free(p);
 }
 
-/* As above, among the passes of the chain being built away */
-static struct gl3_program *gl3_program_find_away(const struct gl3_pass *pass)
+/* As above, among the first @count of @passes */
+static struct gl3_program *gl3_program_find_in(const struct gl3_pass *pass,
+      struct gl3_pass *const *passes, unsigned count)
 {
    unsigned i;
-   for (i = 0; i < pass->common->away_count; i++)
+   for (i = 0; i < count; i++)
    {
-      struct gl3_program *p = pass->common->away_passes[i]->program;
+      struct gl3_program *p = passes[i]->program;
       if (     !p || p->vertex != pass->vertex_blob
             || p->fragment != pass->fragment_blob)
          continue;
@@ -2170,11 +2212,23 @@ static struct gl3_program *gl3_program_find_away(const struct gl3_pass *pass)
    return NULL;
 }
 
+/* As above, among the passes of the chain being built away and of the
+ * one built before it */
+static struct gl3_program *gl3_program_find_away(const struct gl3_pass *pass)
+{
+   const gl3_common_resources *common = pass->common;
+   struct gl3_program *p              = gl3_program_find_in(pass,
+         common->away_passes, common->away_count);
+   return p ? p : gl3_program_find_in(pass,
+         common->beside_passes, common->beside_count);
+}
+
 /* Links the pass's two stages, or takes the program a pass that binds
  * the same two blobs already linked. */
 static bool gl3_pass_link(struct gl3_pass *pass)
 {
    struct gl3_program *p;
+   const char *vs_text, *fs_text;
    bool away = pass->common->away_passes != NULL;
 
    gl3_program_unref(pass->program);
@@ -2241,9 +2295,10 @@ static bool gl3_pass_link(struct gl3_pass *pass)
       }
    }
 
-   if (!p->id && pass->vertex_text && pass->fragment_text)
-      p->id = gl3_text_link_program(pass->vertex_text,
-            pass->fragment_text, &p->locations, false);
+   if (     !p->id
+         && (vs_text = gl3_pass_text(pass, GL_VERTEX_SHADER))
+         && (fs_text = gl3_pass_text(pass, GL_FRAGMENT_SHADER)))
+      p->id = gl3_text_link_program(vs_text, fs_text, &p->locations, false);
 
    if (!p->id)
       p->id = gl3_cross_compile_program(
@@ -2268,9 +2323,10 @@ static bool gl3_pass_link(struct gl3_pass *pass)
    return true;
 }
 
+static void gl3_pass_reflect(struct gl3_pass *pass);
+
 static bool gl3_pass_init_pipeline(struct gl3_pass *pass)
 {
-   size_t mi;
    if (!gl3_pass_link(pass))
       return false;
 
@@ -2309,6 +2365,14 @@ static bool gl3_pass_init_pipeline(struct gl3_pass *pass)
             (pass->reflection.push_constant_size + 15) & ~((size_t)15), true);
    }
 
+   gl3_pass_reflect(pass);
+   return true;
+}
+
+/* Where the pass's program has each of its uniforms */
+static void gl3_pass_reflect(struct gl3_pass *pass)
+{
+   size_t mi;
    gl3_pass_reflect_parameter(pass, "MVP", &pass->reflection.semantics[SLANG_SEMANTIC_MVP]);
    gl3_pass_reflect_parameter(pass, "OutputSize", &pass->reflection.semantics[SLANG_SEMANTIC_OUTPUT]);
    gl3_pass_reflect_parameter(pass, "FinalViewportSize", &pass->reflection.semantics[SLANG_SEMANTIC_FINAL_VIEWPORT]);
@@ -2386,8 +2450,33 @@ static bool gl3_pass_init_pipeline(struct gl3_pass *pass)
                   &pass->reflection.semantic_float_parameters[m->semantic_index]);
       }
    }
+}
 
-   return true;
+/* The pass's program was linked away: the thread that draws takes the
+ * one that a chain there has of the same blobs, which the driver knows
+ * from its draws, and else lists it */
+static void gl3_pass_take_program(struct gl3_pass *pass)
+{
+   struct gl3_program *have;
+   struct gl3_program *p = pass->program;
+   if (!p || p->listed)
+      return;
+   if (!(have = gl3_program_find(p->vertex, p->fragment)))
+   {
+      gl3_program_list(p);
+      return;
+   }
+   if (have->spirv_binary != p->spirv_binary)
+   {
+      /* the pass's buffers are for the other kind */
+      gl3_program_unref(have);
+      return;
+   }
+   pass->program   = have;
+   pass->pipeline  = have->id;
+   pass->locations = have->locations;
+   gl3_program_unref(p);
+   gl3_pass_reflect(pass);
 }
 
 static void gl3_pass_set_pass_info(struct gl3_pass *pass, const gl3_filter_chain_pass_info info)
@@ -2871,6 +2960,7 @@ static void gl3_pass_set_blob(struct gl3_pass *pass, GLenum stage,
       struct slang_blob *blob)
 {
    pass->colour_tried = false;
+   pass->colour_missing = false;
    switch (stage)
    {
       case GL_VERTEX_SHADER:
@@ -2927,19 +3017,24 @@ static void gl3_pass_add_parameter(struct gl3_pass *pass, unsigned index, const 
    pass->num_parameters++;
 }
 
+static void gl3_pass_bind_texture(unsigned binding,
+      const gl3_texture_t *texture)
+{
+   glActiveTexture(GL_TEXTURE0 + binding);
+   glBindTexture(GL_TEXTURE_2D, texture->texture.image);
+   glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, convert_filter_to_mag_gl(texture->filter));
+   glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, convert_filter_to_min_gl(texture->filter, texture->mip_filter));
+   glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_S, address_to_gl(texture->address));
+   glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_T, address_to_gl(texture->address));
+}
+
 static void gl3_pass_set_semantic_texture(struct gl3_pass *pass, enum slang_texture_semantic semantic,
       const gl3_texture_t *texture)
 {
    if (pass->reflection.semantic_textures[semantic].data[0].texture)
-   {
-      unsigned binding = pass->reflection.semantic_textures[semantic].data[0].binding;
-      glActiveTexture(GL_TEXTURE0 + binding);
-      glBindTexture(GL_TEXTURE_2D, texture->texture.image);
-      glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, convert_filter_to_mag_gl(texture->filter));
-      glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, convert_filter_to_min_gl(texture->filter, texture->mip_filter));
-      glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_S, address_to_gl(texture->address));
-      glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_T, address_to_gl(texture->address));
-   }
+      gl3_pass_bind_texture(
+            pass->reflection.semantic_textures[semantic].data[0].binding,
+            texture);
 }
 
 static void gl3_pass_build_semantic_texture_array(struct gl3_pass *pass, uint8_t *buffer,
@@ -2950,15 +3045,9 @@ static void gl3_pass_build_semantic_texture_array(struct gl3_pass *pass, uint8_t
 
    if (index < pass->reflection.semantic_textures[semantic].size &&
          pass->reflection.semantic_textures[semantic].data[index].texture)
-   {
-      unsigned binding = pass->reflection.semantic_textures[semantic].data[index].binding;
-      glActiveTexture(GL_TEXTURE0 + binding);
-      glBindTexture(GL_TEXTURE_2D, texture->texture.image);
-      glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, convert_filter_to_mag_gl(texture->filter));
-      glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, convert_filter_to_min_gl(texture->filter, texture->mip_filter));
-      glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_S, address_to_gl(texture->address));
-      glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_T, address_to_gl(texture->address));
-   }
+      gl3_pass_bind_texture(
+            pass->reflection.semantic_textures[semantic].data[index].binding,
+            texture);
 }
 
 static void gl3_pass_build_mvp(struct gl3_pass *pass, uint8_t *buffer,
@@ -3119,6 +3208,23 @@ static void gl3_pass_build_semantics(struct gl3_pass *pass, uint8_t *buffer,
       gl3_pass_build_semantic_texture_array(pass, buffer,
             SLANG_TEXTURE_SEMANTIC_USER, i,
             &pass->common->luts[i].texture);
+}
+
+static void gl3_pass_draw_quad(struct gl3_pass *pass)
+{
+   glEnableVertexAttribArray(0);
+   glEnableVertexAttribArray(1);
+   glBindBuffer(GL_ARRAY_BUFFER, pass->common->quad_vbo);
+   glVertexAttribPointer(0, 2, GL_FLOAT, GL_FALSE, 4 * sizeof(float),
+                         (void*)(uintptr_t)0);
+   glVertexAttribPointer(1, 2, GL_FLOAT, GL_FALSE, 4 * sizeof(float),
+                         (void*)(uintptr_t)(2 * sizeof(float)));
+   glDrawArrays(GL_TRIANGLE_STRIP, 0, 4);
+   gl3_ubo_ring_drawn(&pass->ubo_ring);
+   gl3_ubo_ring_drawn(&pass->push_ring);
+   glBindBuffer(GL_ARRAY_BUFFER, 0);
+   glDisableVertexAttribArray(0);
+   glDisableVertexAttribArray(1);
 }
 
 static void gl3_pass_build_commands(struct gl3_pass *pass,
@@ -3304,19 +3410,7 @@ static void gl3_pass_build_commands(struct gl3_pass *pass,
    glDisable(GL_CULL_FACE);
    glDisable(GL_BLEND);
    glDisable(GL_DEPTH_TEST);
-   glEnableVertexAttribArray(0);
-   glEnableVertexAttribArray(1);
-   glBindBuffer(GL_ARRAY_BUFFER, pass->common->quad_vbo);
-   glVertexAttribPointer(0, 2, GL_FLOAT, GL_FALSE, 4 * sizeof(float),
-                         (void*)(uintptr_t)0);
-   glVertexAttribPointer(1, 2, GL_FLOAT, GL_FALSE, 4 * sizeof(float),
-                         (void*)(uintptr_t)(2 * sizeof(float)));
-   glDrawArrays(GL_TRIANGLE_STRIP, 0, 4);
-   gl3_ubo_ring_drawn(&pass->ubo_ring);
-   gl3_ubo_ring_drawn(&pass->push_ring);
-   glBindBuffer(GL_ARRAY_BUFFER, 0);
-   glDisableVertexAttribArray(0);
-   glDisableVertexAttribArray(1);
+   gl3_pass_draw_quad(pass);
 #ifdef GL3_ROLLING_SCANLINE_SIMULATION
    if (pass->simulate_scanline)
    {
@@ -3419,7 +3513,7 @@ static bool gl3_chain_check_last_pass(struct gl3_filter_chain *chain,
 }
 
 static bool gl3_chain_compile_full_pass(struct gl3_filter_chain *chain, unsigned pass_idx,
-      glslang_filter_chain_filter default_filter);
+      glslang_filter_chain_filter default_filter, void *include_cache);
 static bool gl3_chain_init_alias_early(struct gl3_filter_chain *chain);
 static bool gl3_chain_finalize(struct gl3_filter_chain *chain);
 static bool gl3_chain_load_luts(struct gl3_filter_chain *chain);
@@ -3906,7 +4000,7 @@ static void gl3_chain_end_frame(struct gl3_filter_chain *chain)
             gl3_framebuffer_copy_partial(
                   tmp->framebuffer,
                   chain->common.quad_program,
-                  chain->common.partial_vbo,
+                  chain->common.partial_vbo, chain->common.partial_rect,
                   VIDEO_SCALE_W(tmp->size_dims), VIDEO_SCALE_H(tmp->size_dims),
                   in->image,
                   (float)VIDEO_SCALE_W(in->origin) / pw,
@@ -4310,7 +4404,6 @@ static void gl3_chain_set_shader(struct gl3_filter_chain *chain, unsigned pass, 
       {
          gl3_pass_set_blob(chain->passes[pass], stage, blob);
          gl3_pass_set_shader_text(chain->passes[pass], stage, printed);
-         free(printed);
          return;
       }
    }
@@ -4323,11 +4416,14 @@ static void gl3_chain_set_blob(struct gl3_filter_chain *chain, unsigned pass, GL
    gl3_pass_set_blob(chain->passes[pass], stage, blob);
 }
 
+/* What @output holds of the text beside its blobs, which moves */
 static void gl3_chain_set_shader_text(struct gl3_filter_chain *chain, unsigned pass,
-      const glslang_output *output)
+      glslang_output *output)
 {
    gl3_pass_set_shader_text(chain->passes[pass], GL_VERTEX_SHADER, output->vertex_text);
    gl3_pass_set_shader_text(chain->passes[pass], GL_FRAGMENT_SHADER, output->fragment_text);
+   output->vertex_text   = NULL;
+   output->fragment_text = NULL;
 }
 
 /* What this driver wants printed beside the SPIR-V: GLSL at the
@@ -4340,6 +4436,7 @@ static void gl3_text_target(struct slang_text_target *t)
 #if defined(HAVE_OPENGLES3) || defined(HAVE_OPENGLES)
    t->es             = true;
 #endif
+   t->stays          = true;
    t->attr_prefix    = "RARCH_ATTRIBUTE_";
    t->varying_prefix = "RARCH_VARYING_";
    t->sampler_prefix = "RARCH_TEXTURE_";
@@ -4413,7 +4510,7 @@ static bool gl3_chain_init_single_pass(struct gl3_filter_chain *chain, unsigned 
 }
 
 static bool gl3_chain_compile_full_pass(struct gl3_filter_chain *chain, unsigned pass_idx,
-      glslang_filter_chain_filter default_filter)
+      glslang_filter_chain_filter default_filter, void *include_cache)
 {
    size_t j;
    glslang_output output;
@@ -4439,6 +4536,10 @@ static bool gl3_chain_compile_full_pass(struct gl3_filter_chain *chain, unsigned
    if (pass_idx >= shader->passes)
       return gl3_chain_init_single_pass(chain, pass_idx);
 
+   /* the passes list their own from here, in the order the parse did */
+   if (!pass_idx && !chain->common.preset_lent)
+      shader->num_parameters = 0;
+
    pass      = &shader->pass[pass_idx];
    next_pass =
       pass_idx + 1 < shader->passes
@@ -4446,7 +4547,8 @@ static bool gl3_chain_compile_full_pass(struct gl3_filter_chain *chain, unsigned
 
    /* ---- SPIRV cross-compile (CPU) ---- */
    gl3_text_target(&text);
-   if (!glslang_compile_shader_text(pass->source.path, &output, NULL, &text))
+   if (!glslang_compile_shader_text(pass->source.path, &output, include_cache,
+            &text))
    {
       RARCH_ERR("[GLCore] Failed to compile shader: \"%s\".\n",
             pass->source.path);
@@ -4622,18 +4724,16 @@ static bool gl3_chain_compile_full_pass(struct gl3_filter_chain *chain, unsigned
                   " using swapchain format instead.\n");
       }
       else
+      {
+         output.meta.rt_format = glslang_preset_format(
+               shader, pass_idx, output.meta.rt_format);
          p_info.rt_format =
             convert_glslang_format(output.meta.rt_format);
+      }
    }
    else
    {
-      if (pass->fbo.flags & FBO_SCALE_FLAG_SRGB_FBO)
-         output.meta.rt_format = SLANG_FORMAT_R8G8B8A8_SRGB;
-      else if (pass->fbo.flags & FBO_SCALE_FLAG_FP_FBO)
-         output.meta.rt_format = SLANG_FORMAT_R16G16B16A16_SFLOAT;
-      else if (pass->fbo.flags & FBO_SCALE_FLAG_RGB10_FBO)
-         output.meta.rt_format = SLANG_FORMAT_A2B10G10R10_UNORM_PACK32;
-      output.meta.rt_format = glslang_hdr_output_format(
+      output.meta.rt_format = glslang_preset_format(
             shader, pass_idx, output.meta.rt_format);
 
       p_info.rt_format =
@@ -4703,11 +4803,7 @@ static bool gl3_chain_finalize(struct gl3_filter_chain *chain)
 
    /* What a build away left for this thread */
    for (i = 0; i < chain->num_passes; i++)
-   {
-      struct gl3_program *p = chain->passes[i]->program;
-      if (p && !p->listed)
-         gl3_program_list(p);
-   }
+      gl3_pass_take_program(chain->passes[i]);
 
    /* init_alias may have been called early for deferred loading;
     * skip it if already done. */
@@ -4796,7 +4892,7 @@ static void gl3_chain_set_input_texture(struct gl3_filter_chain *chain, const gl
          gl3_framebuffer_copy_partial(
                chain->copy_framebuffer->framebuffer,
                chain->common.quad_program,
-               chain->common.partial_vbo,
+               chain->common.partial_vbo, chain->common.partial_rect,
                VIDEO_SCALE_W(chain->copy_framebuffer->size_dims),
                VIDEO_SCALE_H(chain->copy_framebuffer->size_dims),
                chain->input_texture.image,
@@ -4812,6 +4908,14 @@ static void gl3_chain_set_input_texture(struct gl3_filter_chain *chain, const gl
       chain->input_texture.padded_dims = chain->input_texture.dims;
       chain->input_texture.origin      = 0;
    }
+}
+
+static void gl3_chain_set_beside(struct gl3_filter_chain *chain,
+      struct gl3_filter_chain *beside)
+{
+   chain->common.beside_passes = beside ? beside->passes     : NULL;
+   chain->common.beside_count  = beside ? beside->num_passes : 0;
+   chain->common.beside        = beside ? &beside->common    : NULL;
 }
 
 static bool gl3_chain_add_static_texture(struct gl3_filter_chain *chain, const struct gl3_static_texture *texture)
@@ -4961,6 +5065,39 @@ static bool gl3_filter_chain_load_lut(
    return true;
 }
 
+/* The same from @beside, where a LUT of its preset was loaded from the
+ * same file the same way: its image, held by both. */
+static bool gl3_common_share_lut(gl3_common_resources *beside,
+      const struct video_shader_lut *lut, struct gl3_static_texture *out)
+{
+   unsigned i;
+   const struct video_shader *preset = beside ? beside->shader_preset : NULL;
+   if (!preset)
+      return false;
+   for (i = 0; i < beside->num_luts && i < preset->luts; i++)
+   {
+      struct gl3_static_texture *have    = &beside->luts[i];
+      const struct video_shader_lut *its = &preset->lut[i];
+      if (     !have->image
+            || its->filter != lut->filter
+            || its->wrap   != lut->wrap
+            || its->mipmap != lut->mipmap
+            || strcmp(its->path, lut->path))
+         continue;
+      if (!have->refs)
+      {
+         if (!(have->refs = (unsigned*)malloc(sizeof(*have->refs))))
+            return false;
+         *have->refs = 1;
+      }
+      *out    = *have;
+      out->id = strdup(lut->id);
+      ++*out->refs;
+      return true;
+   }
+   return false;
+}
+
 /* The preset's LUTs, by name only: the semantic map is built from the
  * names, and each image is loaded once a pass is known to read it. */
 static bool gl3_filter_chain_load_luts(
@@ -5002,7 +5139,8 @@ static bool gl3_chain_load_luts(struct gl3_filter_chain *chain)
       struct gl3_static_texture image;
       if (!read[i] || chain->common.luts[i].image)
          continue;
-      if (!gl3_filter_chain_load_lut(chain, &shader->lut[i], &image))
+      if (     !gl3_common_share_lut(chain->common.beside, &shader->lut[i], &image)
+            && !gl3_filter_chain_load_lut(chain, &shader->lut[i], &image))
       {
          RARCH_ERR("[GLCore] Failed to load LUT \"%s\".\n", shader->lut[i].path);
          return false;
@@ -5097,7 +5235,8 @@ gl3_filter_chain_t *gl3_filter_chain_create_shrink(void)
 
 gl3_filter_chain_t *gl3_filter_chain_create_from_preset(
       const char *path, glslang_filter_chain_filter filter, bool frame_rect,
-      bool replay, bool viewer_colour)
+      bool replay, bool viewer_colour, gl3_filter_chain_t *beside,
+      void **files)
 {
    size_t j;
    unsigned i;
@@ -5107,22 +5246,26 @@ gl3_filter_chain_t *gl3_filter_chain_create_from_preset(
    struct video_shader_parameter *itr;
    struct gl3_filter_chain *chain;
    void *include_cache;
+   void *own                   = NULL;
    struct video_shader *shader = (struct video_shader*)calloc(1, sizeof(*shader));
    if (!shader)
       return NULL;
 
-   if (!video_shader_load_preset_into_shader(path, shader))
+   if (!files)
+      files = &own;
+   if (!video_shader_load_preset_beside(path, shader,
+            beside ? beside->common.shader_preset : NULL, files))
    {
+      video_shader_files_free(own);
       free(shader);
       return NULL;
    }
 
-   /* One include cache for every pass of this preset.  The passes share
-    * helper .inc files, so without this each pass re-reads them: a
-    * 24-pass preset over 8 shared helpers issues 216 reads for 32
-    * distinct files.  Each exit below frees it explicitly, next to the
-    * chain and preset it already releases. */
-   include_cache    = glslang_include_cache_new();
+   /* Every pass is compiled from what the parse read, each file once.
+    * Each exit below frees this reference, next to the chain and preset
+    * it already releases. */
+   include_cache    = glslang_include_cache_ref(*files);
+   glslang_include_cache_free(own);
 
    glslang_last_pass_init(shader, include_cache, &last_pass);
    last_pass_is_fbo = last_pass.needs_target || last_pass.inspect_feedback;
@@ -5347,6 +5490,8 @@ gl3_filter_chain_t *gl3_filter_chain_create_from_preset(
          }
          else
          {
+            output.meta.rt_format = glslang_preset_format(
+                  shader, i, output.meta.rt_format);
             pass_info.rt_format = convert_glslang_format(output.meta.rt_format);
             RARCH_LOG("[GLCore] Using render target format %s for pass output #%u.\n",
                   glslang_format_to_string(output.meta.rt_format), i);
@@ -5354,15 +5499,7 @@ gl3_filter_chain_t *gl3_filter_chain_create_from_preset(
       }
       else
       {
-         /* Preset overrides shader.
-          * Kinda ugly ... */
-         if (pass->fbo.flags & FBO_SCALE_FLAG_SRGB_FBO)
-            output.meta.rt_format = SLANG_FORMAT_R8G8B8A8_SRGB;
-         else if (pass->fbo.flags & FBO_SCALE_FLAG_FP_FBO)
-            output.meta.rt_format = SLANG_FORMAT_R16G16B16A16_SFLOAT;
-         else if (pass->fbo.flags & FBO_SCALE_FLAG_RGB10_FBO)
-            output.meta.rt_format = SLANG_FORMAT_A2B10G10R10_UNORM_PACK32;
-         output.meta.rt_format = glslang_hdr_output_format(
+         output.meta.rt_format = glslang_preset_format(
                shader, i, output.meta.rt_format);
 
          pass_info.rt_format = convert_glslang_format(output.meta.rt_format);
@@ -5419,8 +5556,7 @@ gl3_filter_chain_t *gl3_filter_chain_create_from_preset(
       gl3_chain_set_pass_info(chain, i, pass_info);
       glslang_output_free(&output);
    }
-   glslang_include_cache_free(include_cache);
-   }   /* include cache scope: freed here, and on any early return above */
+   }
 
    if (last_pass_is_fbo)
    {
@@ -5455,10 +5591,19 @@ gl3_filter_chain_t *gl3_filter_chain_create_from_preset(
    gl3_chain_set_shader_preset(chain, shader);
    shader = NULL;   /* the chain owns it now */
 
-   if (!gl3_chain_init(chain))
    {
-      gl3_chain_free(chain);
-      return NULL;
+      bool ok;
+      chain->common.include_cache = include_cache;
+      gl3_chain_set_beside(chain, beside);
+      ok = gl3_chain_init(chain);
+      gl3_chain_set_beside(chain, NULL);
+      chain->common.include_cache = NULL;
+      glslang_include_cache_free(include_cache);
+      if (!ok)
+      {
+         gl3_chain_free(chain);
+         return NULL;
+      }
    }
 
    return chain;
@@ -5466,9 +5611,11 @@ gl3_filter_chain_t *gl3_filter_chain_create_from_preset(
 
 /* ---- Deferred (per-frame) filter chain construction ---- */
 
-/* A chain from @shader, which with @lent it only reads and never frees */
+/* A chain from @shader, which with @lent it only reads and never frees;
+ * @its_last: what is known of its last pass, or NULL to read it */
 static gl3_filter_chain_t *gl3_chain_create_deferred(
       struct video_shader *shader, bool lent,
+      const struct glslang_last_pass *its_last,
       glslang_filter_chain_filter filter,
       bool frame_rect,
       unsigned *out_num_passes, bool viewer_colour)
@@ -5479,7 +5626,10 @@ static gl3_filter_chain_t *gl3_chain_create_deferred(
    struct glslang_last_pass last_pass;
    struct gl3_filter_chain *chain;
 
-   glslang_last_pass_init(shader, NULL, &last_pass);
+   if (its_last)
+      last_pass = *its_last;
+   else
+      glslang_last_pass_init(shader, NULL, &last_pass);
    last_pass_is_fbo = last_pass.needs_target || last_pass.inspect_feedback;
 
    total_passes = shader->passes + (last_pass_is_fbo ? 1 : 0);
@@ -5508,9 +5658,6 @@ static gl3_filter_chain_t *gl3_chain_create_deferred(
          gl3_chain_free(chain);
          return NULL;
       }
-
-   if (!lent)
-      shader->num_parameters = 0;
 
    /* Set pass names from preset aliases only (no SPIRV needed).
     * Names from #pragma in shader source will be set during
@@ -5578,65 +5725,289 @@ static gl3_filter_chain_t *gl3_chain_create_deferred(
 }
 
 gl3_filter_chain_t *gl3_filter_chain_create_deferred(
-      const char *path,
+      struct video_shader *shader,
+      const struct glslang_last_pass *last_pass,
       glslang_filter_chain_filter filter,
       bool frame_rect,
       unsigned *out_num_passes, bool viewer_colour)
 {
-   struct video_shader *shader = (struct video_shader*)calloc(1, sizeof(*shader));
    if (!shader)
       return NULL;
-
-   if (!video_shader_load_preset_into_shader(path, shader))
-   {
-      free(shader);
-      return NULL;
-   }
-
-   return gl3_chain_create_deferred(shader, false, filter, frame_rect,
+   return gl3_chain_create_deferred(shader, false, last_pass, filter,
+         frame_rect,
          out_num_passes, viewer_colour);
+}
+
+gl3_filter_chain_t *gl3_filter_chain_create_deferred_beside(
+      const gl3_filter_chain_t *from,
+      const struct glslang_last_pass *last_pass,
+      glslang_filter_chain_filter filter,
+      bool frame_rect,
+      unsigned *out_num_passes, bool viewer_colour)
+{
+   struct video_shader *shader = (struct video_shader*)malloc(sizeof(*shader));
+   if (!shader)
+      return NULL;
+   video_shader_copy(shader, from->common.shader_preset);
+   return gl3_chain_create_deferred(shader, false,
+         last_pass ? last_pass : &from->last_pass, filter,
+         frame_rect, out_num_passes, viewer_colour);
 }
 
 gl3_filter_chain_t *gl3_filter_chain_create_deferred_lent(
       const struct video_shader *lent,
+      const struct glslang_last_pass *last_pass,
       glslang_filter_chain_filter filter,
       bool frame_rect,
       unsigned *out_num_passes, bool viewer_colour)
 {
    return gl3_chain_create_deferred((struct video_shader*)lent, true,
-         filter, frame_rect, out_num_passes, viewer_colour);
+         last_pass, filter, frame_rect, out_num_passes, viewer_colour);
 }
 
 bool gl3_filter_chain_compile_pass(
       gl3_filter_chain_t *chain,
       unsigned pass_index,
-      glslang_filter_chain_filter filter)
+      glslang_filter_chain_filter filter, void *include_cache)
 {
-   return gl3_chain_compile_full_pass(chain, pass_index, filter);
+   bool ok;
+   chain->common.include_cache = include_cache;
+   ok = gl3_chain_compile_full_pass(chain, pass_index, filter,
+         include_cache);
+   chain->common.include_cache = NULL;
+   return ok;
+}
+
+/* A small texture in the place of what @writer draws, or of the frame
+ * where that is NULL: its format and whether it has mipmaps, and a size
+ * that is a power of two only where its own always is. It is @names' to
+ * delete. */
+static GLuint gl3_chain_first_texture(const gl3_common_resources *common,
+      GLuint *names, unsigned *count, const struct gl3_pass *writer,
+      bool swapped)
+{
+   GLuint *name   = &names[(*count)++];
+   GLenum format  = writer ? 0 : common->away_frame_format;
+   GLsizei levels = 1;
+   GLsizei width  = 5;
+   GLsizei height = 5;
+   if (writer && !writer->final_pass)
+   {
+      const gl3_filter_chain_pass_info *info = &writer->pass_info;
+      format      = info->rt_format;
+      if (info->max_levels > 1)
+         levels   = 3;
+      if (     info->scale_type_x == GLSLANG_FILTER_CHAIN_SCALE_ABSOLUTE
+            && next_pow2((uint32_t)info->scale_x) == (uint32_t)info->scale_x)
+         width    = 4;
+      if (     info->scale_type_y == GLSLANG_FILTER_CHAIN_SCALE_ABSOLUTE
+            && next_pow2((uint32_t)info->scale_y) == (uint32_t)info->scale_y)
+         height   = 4;
+   }
+   glGenTextures(1, name);
+   glBindTexture(GL_TEXTURE_2D, *name);
+   glTexStorage2D(GL_TEXTURE_2D, levels, format ? format : GL_RGBA8,
+         width, height);
+   if (swapped)
+   {
+      glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_SWIZZLE_R, GL_BLUE);
+      glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_SWIZZLE_B, GL_RED);
+   }
+   return *name;
+}
+
+/* A driver may leave the rest of a program's compile to the first draw
+ * with it, when it knows the formats and the samplers. Pass @index has
+ * that draw here, on the thread and in the context that built it, with
+ * those as a frame has them: known once every pass is built, since one
+ * can read a later one's last output. Its scissor is empty: no pixel is
+ * shaded. */
+static void gl3_chain_first_draw(struct gl3_filter_chain *chain,
+      unsigned index)
+{
+   unsigned i, s;
+   GLuint vao;
+   GLuint fbo             = 0;
+   GLuint names[SLANG_NUM_BINDINGS + 1];
+   unsigned count         = 0;
+   struct gl3_pass *pass  = chain->passes[index];
+
+   glGenVertexArrays(1, &vao);
+   glBindVertexArray(vao);
+   /* The final pass draws in the window's format, which a surface made
+    * for this context has */
+   if (     !pass->final_pass || !chain->common.away_own_surface
+         || glCheckFramebufferStatus(GL_FRAMEBUFFER) != GL_FRAMEBUFFER_COMPLETE)
+   {
+      GLuint target = gl3_chain_first_texture(&chain->common, names,
+            &count, pass, false);
+      glGenFramebuffers(1, &fbo);
+      glBindFramebuffer(GL_FRAMEBUFFER, fbo);
+      glFramebufferTexture2D(GL_FRAMEBUFFER, GL_COLOR_ATTACHMENT0,
+            GL_TEXTURE_2D, target, 0);
+   }
+   /* gl3_framebuffer_build() draws such a pass into another format */
+   if (glCheckFramebufferStatus(GL_FRAMEBUFFER) != GL_FRAMEBUFFER_COMPLETE)
+      goto end;
+   glUseProgram(pass->pipeline);
+
+   for (s = 0; s < SLANG_NUM_TEXTURE_SEMANTICS; s++)
+   {
+      const slang_texture_semantic_array *arr =
+         &pass->reflection.semantic_textures[s];
+      for (i = 0; i < arr->size; i++)
+      {
+         gl3_texture_t tex;
+         struct gl3_pass *reader = pass;   /* whose filter it is read with */
+         struct gl3_pass *writer = NULL;   /* what drew it */
+         bool swapped            = false;
+         if (!arr->data[i].texture || count == ARRAY_SIZE(names))
+            continue;
+         memset(&tex, 0, sizeof(tex));
+         switch (s)
+         {
+            case SLANG_TEXTURE_SEMANTIC_USER:
+               if (i < chain->common.num_luts)
+                  tex   = chain->common.luts[i].texture;
+               break;
+            case SLANG_TEXTURE_SEMANTIC_SOURCE:
+               if (index)
+                  writer  = chain->passes[index - 1];
+               else
+                  swapped = chain->common.away_frame_swapped;
+               break;
+            case SLANG_TEXTURE_SEMANTIC_PASS_OUTPUT:
+               if (i + 1 < chain->num_passes)
+               {
+                  writer  = chain->passes[i];
+                  reader  = chain->passes[i + 1];
+               }
+               break;
+            case SLANG_TEXTURE_SEMANTIC_PASS_FEEDBACK:
+               if (i + 1 < chain->num_passes)
+                  writer  = reader = chain->passes[i];
+               break;
+            default:
+               /* The frame, or a copy of an earlier one */
+               reader     = chain->passes[0];
+               swapped    = chain->common.away_frame_swapped
+                  && (s == SLANG_TEXTURE_SEMANTIC_ORIGINAL || !i);
+               break;
+         }
+         /* Before one is made: making it binds it */
+         glActiveTexture(GL_TEXTURE0 + arr->data[i].binding);
+         if (!tex.texture.image)
+         {
+            tex.texture.image = gl3_chain_first_texture(&chain->common,
+                  names, &count, writer, swapped);
+            tex.filter        = gl3_pass_get_source_filter(reader);
+            tex.mip_filter    = gl3_pass_get_mip_filter(reader);
+            tex.address       = gl3_pass_get_address_mode(reader);
+         }
+         gl3_pass_bind_texture(arr->data[i].binding, &tex);
+      }
+   }
+
+   if (     pass->locations.buffer_index_ubo_vertex   != GL_INVALID_INDEX
+         || pass->locations.buffer_index_ubo_fragment != GL_INVALID_INDEX)
+      gl3_ubo_ring_bind(&pass->ubo_ring, pass->uniforms,
+            pass->reflection.ubo_size,
+            pass->locations.buffer_index_ubo_vertex,
+            pass->locations.buffer_index_ubo_fragment);
+   if (     pass->locations.buffer_index_push_vertex   != GL_INVALID_INDEX
+         || pass->locations.buffer_index_push_fragment != GL_INVALID_INDEX)
+      gl3_ubo_ring_bind(&pass->push_ring, pass->push_constant_buffer,
+            pass->reflection.push_constant_size,
+            pass->locations.buffer_index_push_vertex,
+            pass->locations.buffer_index_push_fragment);
+
+#if !defined(HAVE_OPENGLES)
+   if (!pass->final_pass && pass->pass_info.rt_format == GL_SRGB8_ALPHA8)
+      glEnable(GL_FRAMEBUFFER_SRGB);
+#endif
+   glViewport(0, 0, 4, 4);
+   glEnable(GL_SCISSOR_TEST);
+   glScissor(0, 0, 0, 0);
+   gl3_pass_draw_quad(pass);
+   glDisable(GL_SCISSOR_TEST);
+#if !defined(HAVE_OPENGLES)
+   glDisable(GL_FRAMEBUFFER_SRGB);
+#endif
+   glUseProgram(0);
+
+end:
+   glBindFramebuffer(GL_FRAMEBUFFER, 0);
+   if (fbo)
+      glDeleteFramebuffers(1, &fbo);
+   glBindVertexArray(0);
+   glDeleteVertexArrays(1, &vao);
+   glDeleteTextures((GLsizei)count, names);
+}
+
+void gl3_filter_chain_set_away_formats(gl3_filter_chain_t *chain,
+      GLenum frame, bool swapped, bool own_surface)
+{
+   chain->common.away_frame_format  = frame;
+   chain->common.away_frame_swapped = swapped;
+   chain->common.away_own_surface   = own_surface;
 }
 
 bool gl3_filter_chain_compile_pass_away(
       gl3_filter_chain_t *chain,
       unsigned pass_index,
-      glslang_filter_chain_filter filter)
+      glslang_filter_chain_filter filter, void *include_cache,
+      gl3_filter_chain_t *beside)
 {
    bool ok;
    chain->common.away_passes = chain->passes;
    chain->common.away_count  = pass_index;
-   ok = gl3_chain_compile_full_pass(chain, pass_index, filter);
+   gl3_chain_set_beside(chain, beside);
+   ok = gl3_filter_chain_compile_pass(chain, pass_index, filter,
+         include_cache);
    chain->common.away_passes = NULL;
    chain->common.away_count  = 0;
+   ok = ok && gl3_chain_load_luts(chain);
+   gl3_chain_set_beside(chain, NULL);
    return ok;
 }
 
-bool gl3_filter_chain_load_luts_away(gl3_filter_chain_t *chain)
+void gl3_filter_chain_share_luts(gl3_filter_chain_t *chain,
+      gl3_filter_chain_t *from)
 {
-   return gl3_chain_load_luts(chain);
+   unsigned i;
+   const struct video_shader *shader = chain->common.shader_preset;
+   for (i = 0; i < chain->common.num_luts; i++)
+   {
+      struct gl3_static_texture image;
+      if (     chain->common.luts[i].image
+            || !gl3_common_share_lut(&from->common, &shader->lut[i], &image))
+         continue;
+      gl3_static_texture_free(&chain->common.luts[i]);
+      chain->common.luts[i] = image;
+   }
 }
 
-bool gl3_filter_chain_finalize(gl3_filter_chain_t *chain)
+void gl3_filter_chain_text_target(struct slang_text_target *text)
 {
-   return gl3_chain_finalize(chain);
+   gl3_text_target(text);
+}
+
+void gl3_filter_chain_first_draw_away(gl3_filter_chain_t *chain,
+      unsigned pass_index)
+{
+   /* A copy pass that was pruned still has its step */
+   if (pass_index < chain->num_passes)
+      gl3_chain_first_draw(chain, pass_index);
+}
+
+bool gl3_filter_chain_finalize(gl3_filter_chain_t *chain,
+      gl3_filter_chain_t *beside)
+{
+   bool ok;
+   gl3_chain_set_beside(chain, beside);
+   ok = gl3_chain_finalize(chain);
+   gl3_chain_set_beside(chain, NULL);
+   return ok;
 }
 
 struct video_shader *gl3_filter_chain_get_preset(
@@ -5678,6 +6049,17 @@ void gl3_filter_chain_set_passthrough(
       gl3_filter_chain_t *chain, unsigned passthrough)
 {
    chain->common.passthrough = passthrough ? 1 : 0;
+}
+
+bool gl3_filter_chain_converts_viewer(const gl3_filter_chain_t *chain)
+{
+   unsigned i;
+   if (!chain->common.viewer_colour)
+      return false;
+   for (i = 0; i < chain->num_passes; i++)
+      if (chain->passes[i]->colour_missing)
+         return false;
+   return true;
 }
 
 void gl3_filter_chain_set_viewer_colour(

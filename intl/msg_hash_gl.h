@@ -2771,12 +2771,10 @@ static const struct
    char s_a49df80f[76];
    char s_986d445e[63];
    char s_680226fd[45];
-   char s_6ecd34ee[182];
    char s_6fb18a2a[52];
    char s_d912d227[166];
    char s_e26409ef[57];
    char s_91852041[65];
-   char s_01555620[158];
    char s_2ae9d7ef[54];
    char s_16a53432[74];
    char s_d774fd60[36];
@@ -4134,8 +4132,6 @@ static const struct
    char s_d62ed5dc[495];
    char s_2e69508b[409];
    char s_7e96b5ce[57];
-   MSG_HASH_CHUNK(s_1c796a6e_0, 500);
-   char s_1c796a6e_1[167];
    MSG_HASH_CHUNK(s_5233fa60_0, 500);
    char s_5233fa60_1[90];
    MSG_HASH_CHUNK(s_ec60d5b6_0, 500);
@@ -4506,7 +4502,6 @@ static const struct
    char s_e9eb2822[63];
    char s_ed159cd6[20];
    char s_fa458d88[41];
-   char s_f2f8ca3f[263];
    char s_7ccec78e[55];
    char s_308c47e4[41];
    char s_525bf430[28];
@@ -8026,18 +8021,12 @@ static const struct
    "URL para o directorio de actualizaci\303\263n de activos no buildbot de libretro.",
    "O contido arquivado extrairase temporalmente neste directorio.",
    "Permitir que os n\303\272cleos accedan \303\241 c\303\241mara.",
-   "Permite substitu\303\255r o dispositivo de c\303\241mara predeterminado que utiliza o controlado"
-   "r da c\303\241mara. Depende do controlador; d\303\251ixao baleiro para utilizar o dispositivo pr"
-   "edeterminado.",
    "Controlador de c\303\241mara a usar. (Reinicio necesario)",
    "Mostra a imaxe en directo da c\303\241mara nunha esquina da pantalla mentres se executa o contid"
    "o. A c\303\241mara propia dun n\303\272cleo m\303\263strase tal e como a utiliza ese n\303\272cl"
    "eo.",
    "Esquina da pantalla na que se mostra a imaxe da c\303\241mara.",
    "Altura da imaxe da c\303\241mara en proporci\303\263n \303\241 altura da pantalla.",
-   "Mostra a imaxe en directo da c\303\241mara mentres esta opci\303\263n est\303\241 seleccionada. "
-   "A c\303\241mara dun n\303\272cleo en execuci\303\263n m\303\263strase tal e como a utiliza ese n"
-   "\303\272cleo.",
    "Cambia os axustes da c\303\241mara e comproba a s\303\272a imaxe.",
    "Endereza a m\303\241scara de bits cando o tama\303\261o da busca de memoria < 8 bits.",
    "Engadir un truco ao final da lista.",
@@ -10425,14 +10414,6 @@ static const struct
    "mo de fotogramas mellorado cando se executa, por exemplo. Contido de 30 fps nunha pantalla de 60"
    " Hz ou contido de 60 fps nunha pantalla de 120 Hz.",
    "Cambiar as configuraci\303\263ns de sincronizaci\303\263n de v\303\255deo.",
-   "Ampl\303\255a o contido renderizado por soporte f\303\255sico mediante un ampliador temporal nos"
-   " controladores Vulkan e Direct3D 12, utilizando os vectores de profundidade e movemento que expo"
-   "rta o n\303\272cleo. Os n\303\272cleos que non exportan estes datos m\303\263stranse tal como es"
-   "t\303\241n. Cada ampliador utiliza a biblioteca do seu fabricante, que non se incl\303\272e co p"
-   "rograma: DLSS require o tempo de execuci\303\263n de DLSS no directorio DLSS e un controlador NV"
-   "IDIA; FSR require a biblioteca do SDK FidelityFX no directorio FSR (",
-   "FSR 4 nas GPU compatibles e, noutro caso, FSR 3.1); XeSS require libxess no directorio XeSS e fu"
-   "nciona con calquera GPU. Consulta o estado en Informaci\303\263n do sistema.",
    "Modelo de DLSS que utiliza o ampliador (s\303\263 DLSS; con OptiScaler, o que utilice o ampliado"
    "r substituto). \302\253Default\302\273 permite que o tempo de execuci\303\263n escolla. De A a G"
    " son os modelos CNN de DLSS 2 e 3; K \303\251 o modelo Transformer de DLSS 4, que ofrece a mello"
@@ -10957,10 +10938,6 @@ static const struct
    "O ficheiro xa existe. Gardando no b\303\272fer de copia de seguranza",
    "Arquivo non atopado",
    "Faltan un ou m\303\241is ficheiros de firmware",
-   "Faltan alg\303\272ns ficheiros descargables de RetroArch (recursos do men\303\272, perf\303\255s"
-   " de mandos, informaci\303\263n dos n\303\272cleos e bases de datos).\n\nQueres descargalos agora"
-   "? C\303\263mpre unha conexi\303\263n a Internet.\n\nPoder\303\241s actualizalos m\303\241is tard"
-   "e desde o Actualizador en li\303\261a.",
    "Opci\303\263ns b\303\241sicas espec\303\255ficas do cartafol atopadas en",
    "Atopouse o estado de gardado autom\303\241tico",
    "Atopada a etiqueta do disco",
@@ -11424,7 +11401,7 @@ static const struct
  * compiler that pads this struct fails here instead of
  * misindexing at runtime. */
 typedef char msg_hash_gl_blob_check[
-      (sizeof(msg_hash_gl_blob) == (272808u
+      (sizeof(msg_hash_gl_blob) == (271538u
 #ifdef ANDROID
        + 365u
 #endif
@@ -12661,6 +12638,7 @@ static const msg_hash_id_t msg_hash_gl_ids[] =
 #endif
    (msg_hash_id_t)MENU_ENUM_LABEL_VALUE_CORE_OPTIONS,
    MSG_HASH_ALIAS(MENU_ENUM_LABEL_VALUE_QT_CORE_OPTIONS),
+   MSG_HASH_ALIAS(MSG_PROFILE_QR_OPTIONS),
    (msg_hash_id_t)MENU_ENUM_LABEL_VALUE_CORE_OPTIONS_FLUSH,
    (msg_hash_id_t)MENU_ENUM_LABEL_VALUE_CORE_OPTIONS_RESET,
    (msg_hash_id_t)MENU_ENUM_LABEL_VALUE_CORE_OPTION_CATEGORY_ENABLE,
@@ -12840,6 +12818,7 @@ static const msg_hash_id_t msg_hash_gl_ids[] =
    MSG_HASH_ALIAS(MENU_ENUM_LABEL_VALUE_VIDEO_DLSS_NR_PRESET_DEFAULT),
    MSG_HASH_ALIAS(MENU_ENUM_LABEL_VALUE_VIDEO_DLSS_NR_STYLE_DEFAULT),
    MSG_HASH_ALIAS(MENU_ENUM_LABEL_VALUE_VIDEO_HDR_DISPLAY_DEFAULT),
+   MSG_HASH_ALIAS(MENU_ENUM_LABEL_VALUE_VIDEO_LAYOUT_DISPLAY_DEFAULT),
    MSG_HASH_ALIAS(MENU_ENUM_LABEL_VALUE_VIDEO_TEMPORAL_UPSCALER_PRESET_DEFAULT),
    MSG_HASH_ALIAS(MSG_MEDIA_LAYOUT_DEFAULT),
    (msg_hash_id_t)MENU_ENUM_LABEL_VALUE_DOWNLOAD_CORE,
@@ -13980,6 +13959,7 @@ static const msg_hash_id_t msg_hash_gl_ids[] =
    (msg_hash_id_t)MENU_ENUM_LABEL_VALUE_QT_DOWNLOAD_THUMBNAIL,
    (msg_hash_id_t)MENU_ENUM_LABEL_VALUE_QT_DROP_IMAGE_HERE,
    (msg_hash_id_t)MENU_ENUM_LABEL_VALUE_QT_EDIT,
+   MSG_HASH_ALIAS(MSG_REMOTE_PAD_EDIT),
    (msg_hash_id_t)MENU_ENUM_LABEL_VALUE_QT_ENTER_NEW_PLAYLIST_NAME,
    (msg_hash_id_t)MENU_ENUM_LABEL_VALUE_QT_ERROR,
    MSG_HASH_ALIAS(MSG_ERROR),
@@ -14035,6 +14015,7 @@ static const msg_hash_id_t msg_hash_gl_ids[] =
    (msg_hash_id_t)MENU_ENUM_LABEL_VALUE_QT_MENU_VIEW_OPTIONS_THUMBNAIL_TYPE,
    (msg_hash_id_t)MENU_ENUM_LABEL_VALUE_QT_MENU_VIEW_SHADER_PARAMS,
    MSG_HASH_ALIAS(MENU_ENUM_LABEL_VALUE_VIDEO_SHADER_PARAMETERS),
+   MSG_HASH_ALIAS(MSG_PROFILE_QR_PARAMS),
    (msg_hash_id_t)MENU_ENUM_LABEL_VALUE_QT_MOVE_DOWN,
    (msg_hash_id_t)MENU_ENUM_LABEL_VALUE_QT_MOVE_UP,
    MSG_HASH_ALIAS(MENU_ENUM_LABEL_VALUE_QT_TAB_FILE_BROWSER_UP),
@@ -14963,6 +14944,7 @@ static const msg_hash_id_t msg_hash_gl_ids[] =
    (msg_hash_id_t)MENU_ENUM_LABEL_VALUE_WASAPI_SH_BUFFER_CLIENT_BUFFER,
    (msg_hash_id_t)MENU_ENUM_LABEL_VALUE_WASAPI_SH_BUFFER_DEVICE_PERIOD,
    (msg_hash_id_t)MENU_ENUM_LABEL_VALUE_WIFI_DISCONNECT,
+   MSG_HASH_ALIAS(MSG_REMOTE_PAD_EXIT),
    (msg_hash_id_t)MENU_ENUM_LABEL_VALUE_WIFI_ENABLED,
    (msg_hash_id_t)MENU_ENUM_LABEL_VALUE_WIFI_NETWORKS,
    MSG_HASH_ALIAS(MENU_ENUM_LABEL_VALUE_WIFI_NETWORK_SCAN),
@@ -15116,12 +15098,10 @@ static const msg_hash_id_t msg_hash_gl_ids[] =
    (msg_hash_id_t)MENU_ENUM_SUBLABEL_BUILDBOT_ASSETS_URL,
    (msg_hash_id_t)MENU_ENUM_SUBLABEL_CACHE_DIRECTORY,
    (msg_hash_id_t)MENU_ENUM_SUBLABEL_CAMERA_ALLOW,
-   (msg_hash_id_t)MENU_ENUM_SUBLABEL_CAMERA_DEVICE,
    (msg_hash_id_t)MENU_ENUM_SUBLABEL_CAMERA_DRIVER,
    (msg_hash_id_t)MENU_ENUM_SUBLABEL_CAMERA_PIP,
    (msg_hash_id_t)MENU_ENUM_SUBLABEL_CAMERA_PIP_CORNER,
    (msg_hash_id_t)MENU_ENUM_SUBLABEL_CAMERA_PIP_SIZE,
-   (msg_hash_id_t)MENU_ENUM_SUBLABEL_CAMERA_PREVIEW,
    (msg_hash_id_t)MENU_ENUM_SUBLABEL_CAMERA_SETTINGS,
    (msg_hash_id_t)MENU_ENUM_SUBLABEL_CHEAT_ADDRESS_BIT_POSITION,
    (msg_hash_id_t)MENU_ENUM_SUBLABEL_CHEAT_ADD_NEW_BOTTOM,
@@ -16492,7 +16472,6 @@ static const msg_hash_id_t msg_hash_gl_ids[] =
    (msg_hash_id_t)MENU_ENUM_SUBLABEL_VIDEO_SWAPCHAIN_BIT_DEPTH,
    (msg_hash_id_t)MENU_ENUM_SUBLABEL_VIDEO_SWAP_INTERVAL,
    (msg_hash_id_t)MENU_ENUM_SUBLABEL_VIDEO_SYNCHRONIZATION_SETTINGS,
-   (msg_hash_id_t)MENU_ENUM_SUBLABEL_VIDEO_TEMPORAL_UPSCALER,
    (msg_hash_id_t)MENU_ENUM_SUBLABEL_VIDEO_TEMPORAL_UPSCALER_PRESET,
    (msg_hash_id_t)MENU_ENUM_SUBLABEL_VIDEO_TEMPORAL_UPSCALER_QUALITY,
    (msg_hash_id_t)MENU_ENUM_SUBLABEL_VIDEO_TEMPORAL_UPSCALER_SHARPNESS,
@@ -16857,7 +16836,6 @@ static const msg_hash_id_t msg_hash_gl_ids[] =
    (msg_hash_id_t)MSG_FILE_ALREADY_EXISTS_SAVING_TO_BACKUP_BUFFER,
    (msg_hash_id_t)MSG_FILE_NOT_FOUND,
    (msg_hash_id_t)MSG_FIRMWARE,
-   (msg_hash_id_t)MSG_FIRST_RUN_DOWNLOAD_PROMPT,
    (msg_hash_id_t)MSG_FOLDER_SPECIFIC_CORE_OPTIONS_FOUND_AT,
    (msg_hash_id_t)MSG_FOUND_AUTO_SAVESTATE_IN,
    (msg_hash_id_t)MSG_FOUND_DISK_LABEL,

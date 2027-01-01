@@ -61,6 +61,7 @@
 #include <gfx/scaler/pixconv.h>
 #include <d3d10.h>
 #include "../common/d3dcompiler_common.h"
+#include "../common/d3d_pass_code.h"
 #include <queues/task_queue.h>
 #include <retro_atomic.h>
 #include "../common/d3d_builtin.h"
@@ -169,6 +170,9 @@ typedef struct
    D3D10ShaderResourceView view;
    D3D10SamplerStateRef    sampler;
    float4_t                size_data;
+   /* An update converted while the GPU still reads staging */
+   void                   *upload_data;
+   size_t                  upload_size;
 } d3d10_texture_t;
 
 typedef struct
@@ -623,6 +627,9 @@ static INLINE void d3d10_release_texture(d3d10_texture_t* texture)
    Release(texture->staging);
    Release(texture->view);
    Release(texture->rt_view);
+   free(texture->upload_data);
+   texture->upload_data = NULL;
+   texture->upload_size = 0;
 }
 
 static INLINE void d3d10_release_shader(d3d10_shader_t* shader)
@@ -661,7 +668,9 @@ static void d3d10_init_texture(D3D10Device device, d3d10_texture_t* texture)
    bool is_render_target   = texture->desc.BindFlags
                            & D3D10_BIND_RENDER_TARGET;
    UINT format_support     = D3D10_FORMAT_SUPPORT_TEXTURE2D
-                           | D3D10_FORMAT_SUPPORT_SHADER_SAMPLE;
+                           | (dxgi_format_is_integer(texture->desc.Format)
+                                 ? D3D10_FORMAT_SUPPORT_SHADER_LOAD
+                                 : D3D10_FORMAT_SUPPORT_SHADER_SAMPLE);
 
    texture->desc.MipLevels          = 1;
    texture->desc.ArraySize          = 1;
@@ -680,7 +689,7 @@ static void d3d10_init_texture(D3D10Device device, d3d10_texture_t* texture)
       unsigned span;
 
       texture->desc.BindFlags |= D3D10_BIND_RENDER_TARGET;
-      span = (texture->desc.Width | texture->desc.Height) >> 5;
+      span = texture->desc.Width | texture->desc.Height;
 
       while (span > 1)
       {
@@ -737,35 +746,51 @@ static void d3d10_init_texture(D3D10Device device, d3d10_texture_t* texture)
 
 static void d3d10_update_texture(
       D3D10Device      ctx,
-      int              width,
-      int              height,
-      int              pitch,
+      unsigned         width,
+      unsigned         height,
+      unsigned         pitch,
       DXGI_FORMAT      format,
       const void*      data,
       d3d10_texture_t* texture)
 {
    D3D10_MAPPED_TEXTURE2D mapped_texture;
-   D3D10_BOX                frame_box;
+   D3D10_BOX              frame_box;
+   HRESULT                hr;
 
-   if (FAILED(texture->staging->lpVtbl->Map(texture->staging,
-               0, D3D10_MAP_WRITE, 0, &mapped_texture)))
+   if (!texture->staging)
       return;
 
-   dxgi_copy(
-         width, height, format, pitch, data, texture->desc.Format,
-         mapped_texture.RowPitch,
-         mapped_texture.pData);
-
-   texture->staging->lpVtbl->Unmap(texture->staging, 0);
    frame_box.left   = 0;
    frame_box.top    = 0;
    frame_box.front  = 0;
-   frame_box.right  = (UINT)width;
-   frame_box.bottom = (UINT)height;
+   frame_box.right  = width;
+   frame_box.bottom = height;
    frame_box.back   = 1;
-   ctx->lpVtbl->CopySubresourceRegion(
-         ctx, (D3D10Resource)texture->handle, 0, 0, 0, 0,
-         (D3D10Resource)texture->staging, 0, &frame_box);
+
+   /* The GPU may still read what the last update left in staging: then
+    * this one goes in through the driver, which never waits */
+   hr = texture->staging->lpVtbl->Map(texture->staging, 0,
+         D3D10_MAP_WRITE, D3D10_MAP_FLAG_DO_NOT_WAIT, &mapped_texture);
+   if (hr == DXGI_ERROR_WAS_STILL_DRAWING)
+   {
+      if (!(data = dxgi_upload_rows(width, height, &pitch, format, data,
+                  texture->desc.Format, &texture->upload_data,
+                  &texture->upload_size)))
+         return;
+      ctx->lpVtbl->UpdateSubresource(ctx, (D3D10Resource)texture->handle,
+            0, &frame_box, data, pitch, 0);
+   }
+   else if (FAILED(hr))
+      return;
+   else
+   {
+      dxgi_copy(width, height, format, pitch, data, texture->desc.Format,
+            mapped_texture.RowPitch, mapped_texture.pData);
+      texture->staging->lpVtbl->Unmap(texture->staging, 0);
+      ctx->lpVtbl->CopySubresourceRegion(
+            ctx, (D3D10Resource)texture->handle, 0, 0, 0, 0,
+            (D3D10Resource)texture->staging, 0, &frame_box);
+   }
 
    if (texture->desc.MiscFlags & D3D10_RESOURCE_MISC_GENERATE_MIPS)
       ctx->lpVtbl->GenerateMips(ctx, texture->view);
@@ -2347,9 +2372,7 @@ static void d3d10_font_free(void* data, bool is_threaded)
    if (font->font_driver && font->font_data)
       font->font_driver->free(font->font_data);
 
-   Release(font->texture.handle);
-   Release(font->texture.staging);
-   Release(font->texture.view);
+   d3d10_release_texture(&font->texture);
    free(font);
 }
 
@@ -2373,6 +2396,7 @@ static void d3d10_font_update_atlas_rects(D3D10Device ctx,
    unsigned i, y, kept = 0;
    D3D10_BOX box[FONT_ATLAS_DIRTY_MAX];
    D3D10_MAPPED_TEXTURE2D mapped;
+   HRESULT hr;
 
    if (n > FONT_ATLAS_DIRTY_MAX)
       n = FONT_ATLAS_DIRTY_MAX;
@@ -2397,8 +2421,20 @@ static void d3d10_font_update_atlas_rects(D3D10Device ctx,
    if (!kept)
       return;
 
-   if (FAILED(font->texture.staging->lpVtbl->Map(
-         font->texture.staging, 0, D3D10_MAP_WRITE, 0, &mapped)))
+   /* As d3d10_update_texture(): never waited for */
+   hr = font->texture.staging->lpVtbl->Map(font->texture.staging, 0,
+         D3D10_MAP_WRITE, D3D10_MAP_FLAG_DO_NOT_WAIT, &mapped);
+   if (hr == DXGI_ERROR_WAS_STILL_DRAWING)
+   {
+      for (i = 0; i < kept; i++)
+         ctx->lpVtbl->UpdateSubresource(ctx,
+               (D3D10Resource)font->texture.handle, 0, &box[i],
+               font->atlas->buffer
+                  + (size_t)box[i].top * font->atlas->width + box[i].left,
+               font->atlas->width, 0);
+      return;
+   }
+   if (FAILED(hr))
       return;
 
    for (i = 0; i < kept; i++)
@@ -3204,67 +3240,119 @@ typedef struct d3d10_deferred_state
    retro_atomic_int_t        failed;   /* a build failed: the load ends */
    struct video_shader      *shader_preset;
    d3d10_deferred_pass_t     passes[GFX_MAX_SHADERS];
+   struct slang_text_target  text;     /* what the steps want of a pass */
    /* A screen's load: the template its passes go into, its lent preset
-    * read through shader_preset, and the LUTs they read, decoded on
-    * the task thread for the finalize to upload */
+    * read through shader_preset, and the LUTs they read, made on
+    * the task thread for the finalize to install */
    d3d10_chain_t            *tpl;
-   struct texture_image      luts[GFX_MAX_TEXTURES];
+   d3d10_texture_t           luts[GFX_MAX_TEXTURES];
+   d3d_pass_codes_t          codes;    /* what the builds compiled */
 } d3d10_deferred_state_t;
 
 #if defined(HAVE_SLANG) && (defined(HAVE_SPIRV_CROSS) || defined(HAVE_RSLC))
-/* LUT @i of @c's preset made from @image */
-static void d3d10_lut_upload(d3d10_video_t *d3d10, d3d10_chain_t *c,
-      unsigned i, const struct texture_image *image)
+/* @lut's file made into the texture @t, all but its smaller levels: on
+ * any thread. False when the file can't be read; a texture the device
+ * won't make is left without a view. */
+static bool d3d10_lut_read(D3D10Device device, d3d10_texture_t *t,
+      const struct video_shader_lut *lut)
 {
-   d3d10_texture_t *t = &c->luts[i];
-   t->desc.Width      = image->width;
-   t->desc.Height     = image->height;
-   t->desc.Format     = DXGI_FORMAT_R8G8B8A8_UNORM;
-   if (c->shader_preset->lut[i].mipmap)
-      t->desc.MiscFlags = D3D10_RESOURCE_MISC_GENERATE_MIPS;
-   d3d10_release_texture(t);
-   d3d10_init_texture(d3d10->device, t);
-   if (t->staging)
-      d3d10_update_texture(d3d10->device, image->width, image->height,
-            0, DXGI_FORMAT_R8G8B8A8_UNORM, image->pixels, t);
+   struct texture_image image;
+   D3D10_SUBRESOURCE_DATA data[16];
+   unsigned i;
+
+   memset(&image, 0, sizeof(image));
+   image.supports_rgba = true;
+   if (!image_texture_load(&image, lut->path))
+   {
+      RARCH_ERR("[D3D10] Failed to load LUT: \"%s\".\n", lut->path);
+      return false;
+   }
+
+   memset(t, 0, sizeof(*t));
+   t->desc.Width            = image.width;
+   t->desc.Height           = image.height;
+   t->desc.MipLevels        = 1;
+   t->desc.ArraySize        = 1;
+   /* sampled, drawn to and mipmapped at every feature level */
+   t->desc.Format           = DXGI_FORMAT_R8G8B8A8_UNORM;
+   t->desc.SampleDesc.Count = 1;
+   t->desc.Usage            = D3D10_USAGE_IMMUTABLE;
+   t->desc.BindFlags        = D3D10_BIND_SHADER_RESOURCE;
+   if (lut->mipmap)
+   {
+      unsigned span       = image.width | image.height;
+      t->desc.Usage       = D3D10_USAGE_DEFAULT;
+      t->desc.BindFlags  |= D3D10_BIND_RENDER_TARGET;
+      t->desc.MiscFlags   = D3D10_RESOURCE_MISC_GENERATE_MIPS;
+      while (span > 1)
+      {
+         span >>= 1;
+         t->desc.MipLevels++;
+      }
+   }
+
+   /* Each level is given something to read: the ones below the first are
+    * generated over it. */
+   for (i = 0; i < countof(data); i++)
+   {
+      data[i].pSysMem          = image.pixels;
+      data[i].SysMemPitch      = image.width * sizeof(uint32_t);
+      data[i].SysMemSlicePitch = 0;
+   }
+
+   if (     t->desc.MipLevels > countof(data)
+         || FAILED(device->lpVtbl->CreateTexture2D(device, &t->desc, data,
+               &t->handle)))
+   {
+      RARCH_ERR("[D3D10] Failed to create LUT texture (%ux%u).\n",
+            image.width, image.height);
+      t->handle = NULL;
+   }
+   else
+   {
+      D3D10_SHADER_RESOURCE_VIEW_DESC view_desc;
+      view_desc.Format                    = t->desc.Format;
+      view_desc.ViewDimension             = D3D_SRV_DIMENSION_TEXTURE2D;
+      view_desc.Texture2D.MostDetailedMip = 0;
+      view_desc.Texture2D.MipLevels       = -1;
+      device->lpVtbl->CreateShaderResourceView(device,
+            (D3D10Resource)t->handle, &view_desc, &t->view);
+      t->size_data.x = image.width;
+      t->size_data.y = image.height;
+      t->size_data.z = 1.0f / image.width;
+      t->size_data.w = 1.0f / image.height;
+   }
+   image_texture_free(&image);
+   return true;
+}
+
+/* @c's new LUTs' smaller levels */
+static void d3d10_luts_mipmap(d3d10_video_t *d3d10, d3d10_chain_t *c)
+{
+   unsigned i;
+   for (i = 0; i < c->shader_preset->luts; i++)
+      if (c->luts[i].view && c->luts[i].desc.MipLevels > 1)
+         d3d10->device->lpVtbl->GenerateMips(d3d10->device, c->luts[i].view);
 }
 
 /* The preset's LUTs some pass samples or takes the size of, loaded
- * once every pass is processed; one no pass reads is never decoded.
- * @decoded: those a deferred load has read already, or NULL. */
-static bool d3d10_load_luts(d3d10_video_t *d3d10,
-      const struct texture_image *decoded)
+ * once every pass is processed; one no pass reads is never decoded. */
+static bool d3d10_load_luts(d3d10_video_t *d3d10)
 {
    unsigned i;
    uint8_t read[GFX_MAX_TEXTURES];
-   const struct video_shader *preset = d3d10->chain.shader_preset;
+   d3d10_chain_t *c                  = &d3d10->chain;
+   const struct video_shader *preset = c->shader_preset;
    memset(read, 0, sizeof(read));
    for (i = 0; i < preset->passes; i++)
-      slang_semantics_luts_read(&d3d10->chain.pass[i].semantics,
-            &d3d10->chain.luts[0].view, &d3d10->chain.luts[0].size_data,
-            sizeof(*d3d10->chain.luts), preset->luts, read);
+      slang_semantics_luts_read(&c->pass[i].semantics,
+            &c->luts[0].view, &c->luts[0].size_data,
+            sizeof(*c->luts), preset->luts, read);
    for (i = 0; i < preset->luts; i++)
-   {
-      struct texture_image image;
-      if (!read[i])
-         continue;
-      if (decoded && decoded[i].pixels)
-      {
-         d3d10_lut_upload(d3d10, &d3d10->chain, i, &decoded[i]);
-         continue;
-      }
-      memset(&image, 0, sizeof(image));
-      image.supports_rgba        = true;
-
-      if (!image_texture_load(&image, preset->lut[i].path))
-      {
-         RARCH_ERR("[D3D10] Failed to load LUT: \"%s\".\n", preset->lut[i].path);
+      if (     read[i]
+            && !d3d10_lut_read(d3d10->device, &c->luts[i], &preset->lut[i]))
          return false;
-      }
-
-      d3d10_lut_upload(d3d10, &d3d10->chain, i, &image);
-      image_texture_free(&image);
-   }
+   d3d10_luts_mipmap(d3d10, c);
    return true;
 }
 
@@ -3304,16 +3392,8 @@ static bool d3d10_shader_load_begin(void *data,
    }
    else
    {
-      ds->shader_preset = (struct video_shader*)calloc(
-            1, sizeof(*ds->shader_preset));
-      if (!ds->shader_preset)
-      {
-         free(ds);
-         return false;
-      }
-
-      if (!video_shader_load_preset_into_shader(
-               deferred->preset_path, ds->shader_preset)
+      ds->shader_preset = video_shader_deferred_preset(deferred);
+      if (     !ds->shader_preset
             || !video_shader_check_hdr_output(ds->shader_preset, 0))
       {
          free(ds->shader_preset);
@@ -3331,6 +3411,11 @@ static bool d3d10_shader_load_begin(void *data,
     * thread-safe - the device is not made single-threaded; the drawing
     * is left to the finalizing step. */
    deferred->step_any_thread = d3d_compiler_load();
+   ds->text.hlsl             = true;
+   ds->text.version          = 40;
+   deferred->text            = &ds->text;
+   deferred->preset          = ds->shader_preset;
+   d3d_pass_codes_init(&ds->codes);
    deferred->driver_data     = ds;
    return true;
 #else
@@ -3339,6 +3424,35 @@ static bool d3d10_shader_load_begin(void *data,
 }
 
 #if defined(HAVE_SLANG) && (defined(HAVE_SPIRV_CROSS) || defined(HAVE_RSLC))
+/* A pass's two stages in @out, compiled or taken from @codes, and the
+ * layout of what it draws. On any thread. */
+static bool d3d10_pass_stages(D3D10Device device, d3d_pass_codes_t *codes,
+      const char *vs, const char *ps, const char *path,
+      d3d10_shader_t *out)
+{
+   static const D3D10_INPUT_ELEMENT_DESC desc[] = {
+      { "TEXCOORD", 0, DXGI_FORMAT_R32G32_FLOAT, 0,
+         offsetof(d3d10_vertex_t, position),
+         D3D10_INPUT_PER_VERTEX_DATA, 0 },
+      { "TEXCOORD", 1, DXGI_FORMAT_R32G32_FLOAT, 0,
+         offsetof(d3d10_vertex_t, texcoord),
+         D3D10_INPUT_PER_VERTEX_DATA, 0 },
+   };
+   d3d_pass_code_t code;
+
+   if (d3d_pass_code_get(codes, vs, path, "vs_4_0", &code))
+   {
+      device->lpVtbl->CreateVertexShader(device, code.data, code.len,
+            &out->vs);
+      device->lpVtbl->CreateInputLayout(device, desc, countof(desc),
+            code.data, code.len, &out->layout);
+   }
+   if (d3d_pass_code_get(codes, ps, path, "ps_4_0", &code))
+      device->lpVtbl->CreatePixelShader(device, code.data, code.len,
+            &out->ps);
+   return out->vs && out->ps && out->layout;
+}
+
 static void d3d10_deferred_state_unref(d3d10_deferred_state_t *ds)
 {
    unsigned i;
@@ -3360,6 +3474,7 @@ static void d3d10_deferred_state_unref(d3d10_deferred_state_t *ds)
       free(ds->passes[i].ps_src);
       free(ds->passes[i].path);
    }
+   d3d_pass_codes_free(&ds->codes);
    free(ds);
 }
 
@@ -3374,6 +3489,7 @@ static void d3d10_deferred_state_free(d3d10_deferred_state_t *ds)
 
    /* to the builds not begun: there is no load to build for */
    retro_atomic_store_release_int(&ds->failed, 1);
+   d3d_pass_codes_drop(&ds->codes);
 
    if (ds->tpl)
    {
@@ -3382,7 +3498,7 @@ static void d3d10_deferred_state_free(d3d10_deferred_state_t *ds)
       ds->shader_preset = NULL;
    }
    for (i = 0; i < GFX_MAX_TEXTURES; i++)
-      image_texture_free(&ds->luts[i]);
+      d3d10_release_texture(&ds->luts[i]);
 
    if (ds->shader_preset)
    {
@@ -3404,27 +3520,10 @@ static void d3d10_deferred_state_free(d3d10_deferred_state_t *ds)
 static void d3d10_deferred_build_pass(D3D10Device device,
       d3d10_deferred_state_t *ds, unsigned i)
 {
-   static const D3D10_INPUT_ELEMENT_DESC desc[] = {
-      { "TEXCOORD", 0, DXGI_FORMAT_R32G32_FLOAT, 0,
-         offsetof(d3d10_vertex_t, position),
-         D3D10_INPUT_PER_VERTEX_DATA, 0 },
-      { "TEXCOORD", 1, DXGI_FORMAT_R32G32_FLOAT, 0,
-         offsetof(d3d10_vertex_t, texcoord),
-         D3D10_INPUT_PER_VERTEX_DATA, 0 },
-   };
    d3d10_deferred_pass_t *p = &ds->passes[i];
-   char _path[PATH_MAX_LENGTH];
-   size_t _len = strlcpy(_path, p->path ? p->path : "", sizeof(_path));
    unsigned j;
 
-   strlcpy_lit(_path + _len, ".vs.hlsl", sizeof(_path) - _len);
-   d3d10_init_shader(device, p->vs_src, 0,
-         _path, "main", NULL, NULL, desc, countof(desc),
-         &p->shader);
-
-   strlcpy_lit(_path + _len, ".ps.hlsl", sizeof(_path) - _len);
-   d3d10_init_shader(device, p->ps_src, 0, _path,
-         NULL, "main", NULL, NULL, 0,
+   d3d10_pass_stages(device, &ds->codes, p->vs_src, p->ps_src, p->path,
          &p->shader);
 
    free(p->vs_src);
@@ -3436,7 +3535,8 @@ static void d3d10_deferred_build_pass(D3D10Device device,
 
    if (!p->shader.vs || !p->shader.ps)
    {
-      RARCH_ERR("[D3D10] Deferred: failed to compile shader for pass %u.\n", i);
+      if (!retro_atomic_load_acquire_int(&ds->codes.dropped))
+         RARCH_ERR("[D3D10] Deferred: failed to compile shader for pass %u.\n", i);
       retro_atomic_store_release_int(&ds->failed, 1);
       return;
    }
@@ -3471,6 +3571,9 @@ struct d3d10_build_task
 static void d3d10_build_task_handler(retro_task_t *task)
 {
    struct d3d10_build_task *b = (struct d3d10_build_task*)task->state;
+   /* nor is one still queued as the program ends begun */
+   if (task_get_flags(task) & RETRO_TASK_FLG_CANCELLED)
+      retro_atomic_store_release_int(&b->ds->failed, 1);
    /* a load that ended needs none of what is still queued */
    if (!retro_atomic_load_acquire_int(&b->ds->failed))
       d3d10_deferred_build_pass(b->device, b->ds, b->pass);
@@ -3504,7 +3607,10 @@ static void d3d10_deferred_build(d3d10_video_t *d3d10,
          retro_atomic_fetch_add_int(&ds->building, 1);
          task->handler = d3d10_build_task_handler;
          task->state   = b;
-         task->flags  |= RETRO_TASK_FLG_MUTE | RETRO_TASK_FLG_PARALLEL;
+         /* a compile may take many seconds and holds all that it uses:
+          * the end of the program does not wait for it */
+         task->flags  |= RETRO_TASK_FLG_MUTE | RETRO_TASK_FLG_PARALLEL
+            | RETRO_TASK_FLG_DETACHABLE;
          if (task_queue_push(task))
             return;
          /* refused: the task is still ours, and the build is too */
@@ -3541,9 +3647,10 @@ static void d3d10_deferred_install(d3d10_deferred_state_t *ds,
    }
 }
 
-/* The LUTs the passes made for @c read, decoded into @ds for its finalize to
- * upload; false if one can't be */
-static bool d3d10_deferred_luts_read(d3d10_deferred_state_t *ds,
+/* The LUTs the passes made for @c read, made into @ds for its finalize to
+ * install; false if one can't be read */
+static bool d3d10_deferred_luts_read(D3D10Device device,
+      d3d10_deferred_state_t *ds,
       const d3d10_chain_t *c)
 {
    unsigned i;
@@ -3555,15 +3662,24 @@ static bool d3d10_deferred_luts_read(d3d10_deferred_state_t *ds,
             &c->luts[0].view, &c->luts[0].size_data,
             sizeof(*c->luts), preset->luts, read);
    for (i = 0; i < preset->luts; i++)
-   {
-      ds->luts[i].supports_rgba = true;
-      if (read[i] && !image_texture_load(&ds->luts[i], preset->lut[i].path))
-      {
-         RARCH_ERR("[D3D10] Failed to load LUT: \"%s\".\n", preset->lut[i].path);
+      if (read[i] && !d3d10_lut_read(device, &ds->luts[i], &preset->lut[i]))
          return false;
-      }
-   }
    return true;
+}
+
+/* The LUTs @ds made, moved into @c's, on the video thread */
+static void d3d10_deferred_luts_install(d3d10_video_t *d3d10,
+      d3d10_deferred_state_t *ds, d3d10_chain_t *c)
+{
+   unsigned i;
+   for (i = 0; i < c->shader_preset->luts; i++)
+   {
+      if (!ds->luts[i].handle)
+         continue;
+      c->luts[i] = ds->luts[i];
+      memset(&ds->luts[i], 0, sizeof(ds->luts[i]));
+   }
+   d3d10_luts_mipmap(d3d10, c);
 }
 
 static void d3d10_own_finalize(d3d10_video_t *d3d10,
@@ -3651,6 +3767,7 @@ static bool d3d10_shader_load_step(void *data,
 
          semantics_map.uniforms[SLANG_SEMANTIC_SWAP_COUNT] =
                &c->pass[i].swap_count;
+         semantics_map.include_cache = deferred->include_cache;
          if (!(ds->tpl
                   ? slang_process_lent(ds->shader_preset, c->lent, i,
                      RARCH_SHADER_HLSL, 40, &semantics_map,
@@ -3686,7 +3803,7 @@ static bool d3d10_shader_load_step(void *data,
          /* the LUTs read here, off the video thread, once every pass has
           * said which it reads */
          if (     i == ds->shader_preset->passes - 1
-               && !d3d10_deferred_luts_read(ds, c))
+               && !d3d10_deferred_luts_read(d3d10->device, ds, c))
          {
             d3d10_deferred_state_free(ds);
             deferred->state       = SHADER_LOAD_FAILED;
@@ -3742,15 +3859,7 @@ static bool d3d10_shader_load_step(void *data,
    d3d10_deferred_install(ds, &d3d10->chain, deferred->total_passes);
    d3d10_sensor_readers_sync(&d3d10->chain, &d3d10->sensor_readers);
 
-   /* The LUTs the installed passes read */
-   if (!d3d10_load_luts(d3d10, ds->luts))
-   {
-      d3d10_free_shader_preset(d3d10);
-      d3d10_deferred_state_free(ds);
-      deferred->state       = SHADER_LOAD_FAILED;
-      deferred->driver_data = NULL;
-      return false;
-   }
+   d3d10_deferred_luts_install(d3d10, ds, &d3d10->chain);
 
    d3d10->flags |= D3D10_ST_FLAG_INIT_HISTORY | D3D10_ST_FLAG_RESIZE_RTS;
 
@@ -3771,6 +3880,8 @@ static bool d3d10_gfx_set_shader(void* data,
 {
 #if defined(HAVE_SLANG) && (defined(HAVE_SPIRV_CROSS) || defined(HAVE_RSLC))
    unsigned         i;
+   void*            include_cache = NULL;
+   d3d_pass_codes_t codes;
    d3d10_texture_t* source = NULL;
    d3d10_video_t*   d3d10  = (d3d10_video_t*)data;
 
@@ -3789,9 +3900,11 @@ static bool d3d10_gfx_set_shader(void* data,
       return false;
    }
 
+   d3d_pass_codes_init(&codes);
    d3d10->chain.shader_preset = (struct video_shader*)calloc(1, sizeof(*d3d10->chain.shader_preset));
 
-   if (!video_shader_load_preset_into_shader(path, d3d10->chain.shader_preset)
+   if (!video_shader_load_preset_beside(path, d3d10->chain.shader_preset, NULL,
+            &include_cache)
          || !video_shader_check_hdr_output(d3d10->chain.shader_preset, 0))
       goto error;
 
@@ -3845,6 +3958,7 @@ static bool d3d10_gfx_set_shader(void* data,
 
       semantics_map.uniforms[SLANG_SEMANTIC_SWAP_COUNT] =
             &d3d10->chain.pass[i].swap_count;
+      semantics_map.include_cache = include_cache;
       if (!slang_process(
                d3d10->chain.shader_preset, i, RARCH_SHADER_HLSL,
                40, &semantics_map,
@@ -3852,28 +3966,10 @@ static bool d3d10_gfx_set_shader(void* data,
          goto error;
 
       {
-         static const D3D10_INPUT_ELEMENT_DESC desc[] = {
-            { "TEXCOORD", 0, DXGI_FORMAT_R32G32_FLOAT, 0, offsetof(d3d10_vertex_t, position),
-               D3D10_INPUT_PER_VERTEX_DATA, 0 },
-            { "TEXCOORD", 1, DXGI_FORMAT_R32G32_FLOAT, 0, offsetof(d3d10_vertex_t, texcoord),
-               D3D10_INPUT_PER_VERTEX_DATA, 0 },
-         };
-         char _path[PATH_MAX_LENGTH];
-         const char *slang_path = d3d10->chain.shader_preset->pass[i].source.path;
-         const char *vs_src     = d3d10->chain.shader_preset->pass[i].source.string.vertex;
-         const char *ps_src     = d3d10->chain.shader_preset->pass[i].source.string.fragment;
-         size_t _len            = strlcpy(_path, slang_path, sizeof(_path));
-         strlcpy_lit(_path + _len, ".vs.hlsl", sizeof(_path) - _len);
-
-         d3d10_init_shader(d3d10->device, vs_src, 0,
-               _path, "main", NULL, NULL, desc,
-               countof(desc), &d3d10->chain.pass[i].shader);
-
-         strlcpy_lit(_path + _len, ".ps.hlsl", sizeof(_path) - _len);
-
-         d3d10_init_shader(d3d10->device, ps_src,
-               0, _path, NULL, "main",
-               NULL, NULL, 0,
+         d3d10_pass_stages(d3d10->device, &codes,
+               d3d10->chain.shader_preset->pass[i].source.string.vertex,
+               d3d10->chain.shader_preset->pass[i].source.string.fragment,
+               d3d10->chain.shader_preset->pass[i].source.path,
                &d3d10->chain.pass[i].shader);
 
          free(d3d10->chain.shader_preset->pass[i].source.string.vertex);
@@ -3902,8 +3998,11 @@ static bool d3d10_gfx_set_shader(void* data,
                NULL, &d3d10->chain.pass[i].buffers[j]);
       }
    }
+   glslang_include_cache_free(include_cache);
+   d3d_pass_codes_free(&codes);
+   include_cache = NULL;
 
-   if (!d3d10_load_luts(d3d10, NULL))
+   if (!d3d10_load_luts(d3d10))
       goto error;
 
    d3d10->flags                |=  (D3D10_ST_FLAG_INIT_HISTORY
@@ -3913,6 +4012,8 @@ static bool d3d10_gfx_set_shader(void* data,
    return true;
 
 error:
+   glslang_include_cache_free(include_cache);
+   d3d_pass_codes_free(&codes);
    d3d10_free_shader_preset(d3d10);
 #endif
 
@@ -4671,6 +4772,12 @@ static void d3d10_chain_init_render_targets(d3d10_video_t* d3d10,
          c->pass[i].rt.desc.BindFlags = D3D10_BIND_RENDER_TARGET;
          c->pass[i].rt.desc.Format    = glslang_format_to_dxgi(
                c->pass[i].semantics.format);
+         /* mipmap_input is about the pass that reads this one */
+         c->pass[i].rt.desc.MiscFlags =
+                  i + 1 < c->shader_preset->passes
+               && c->shader_preset->pass[i + 1].mipmap
+               && !dxgi_format_is_integer(c->pass[i].rt.desc.Format)
+            ? D3D10_RESOURCE_MISC_GENERATE_MIPS : 0;
          d3d10_release_texture(&c->pass[i].rt);
          d3d10_init_texture(d3d10->device, &c->pass[i].rt);
 
@@ -4884,6 +4991,8 @@ static d3d10_texture_t *d3d10_chain_render(d3d10_video_t *d3d10,
       (void)rolling;
 #endif
       context->lpVtbl->Draw(context, 4, 0);
+      if (pass->rt.desc.MiscFlags & D3D10_RESOURCE_MISC_GENERATE_MIPS)
+         context->lpVtbl->GenerateMips(context, pass->rt.view);
       texture = &pass->rt;
    }
    return texture;
@@ -5283,7 +5392,6 @@ static d3d10_chain_t *d3d10_chain_clone(d3d10_video_t *d3d10,
    {
       c->luts[i] = src->luts[i];
       d3d10_add_ref(c->luts[i].handle);
-      d3d10_add_ref(c->luts[i].staging);
       d3d10_add_ref(c->luts[i].view);
       d3d10_add_ref(c->luts[i].rt_view);
    }
@@ -5407,21 +5515,6 @@ static bool d3d10_own_writes_hdr(const d3d10_chain_t *c)
       || format == SLANG_FORMAT_A2B10G10R10_UNORM_PACK32;
 }
 
-/* The LUTs @ds decoded, uploaded into @c's and freed */
-static void d3d10_own_luts_upload(d3d10_video_t *d3d10,
-      d3d10_deferred_state_t *ds, d3d10_chain_t *c)
-{
-   unsigned i;
-   for (i = 0; i < c->shader_preset->luts; i++)
-   {
-      struct texture_image *image = &ds->luts[i];
-      if (!image->pixels)
-         continue;
-      d3d10_lut_upload(d3d10, c, i, image);
-      image_texture_free(image);
-   }
-}
-
 /* Screen load @deferred's last step, on the video thread: its passes
  * into the template its slot's views are cloned from, the first clone
  * waiting for the view that wants it; or the generation failed */
@@ -5432,7 +5525,7 @@ static void d3d10_own_finalize(d3d10_video_t *d3d10,
    ds->tpl            = NULL;
    ds->shader_preset  = NULL;
    d3d10_deferred_install(ds, tpl, deferred->total_passes);
-   d3d10_own_luts_upload(d3d10, ds, tpl);
+   d3d10_deferred_luts_install(d3d10, ds, tpl);
    deferred->state    = d3d10_vv_own_finalize(d3d10, &d3d10->views.own, tpl,
          deferred->screen_slot, deferred->screen_gen,
          !d3d10_own_writes_hdr(tpl)) ? SHADER_LOAD_DONE : SHADER_LOAD_FAILED;
@@ -5810,6 +5903,16 @@ static void d3d10_set_view_count(void *data, unsigned count)
    for (i = d3d10->views.chains.count; i < RETRO_VIDEO_VIEWS_MAX; i++)
       d3d10->views.chains.stock[i] = NULL;
    d3d10_views_free_chains(d3d10, d3d10->views.chains.count);
+}
+
+/* The frame that first draws a view copies its chain: nothing to load */
+static bool d3d10_grow_view_count(void *data, unsigned count)
+{
+   d3d10_video_t *d3d10 = (d3d10_video_t*)data;
+   if (!d3d10)
+      return false;
+   d3d10->views.chains.count = MIN(count, RETRO_VIDEO_VIEWS_MAX);
+   return true;
 }
 
 /* Software frame @frame, for history[0]'s readers: copied there from
@@ -7469,8 +7572,7 @@ static bool d3d10_load_menu_masks(void *data, const struct texture_image *images
    desc.BindFlags        = D3D10_BIND_SHADER_RESOURCE;
    if (mip)
    {
-      /* Match d3d10_init_texture, which stops at the 32-pixel level. */
-      for (j = size >> 5; j > 1; j >>= 1)
+      for (j = size; j > 1; j >>= 1)
          desc.MipLevels++;
       desc.BindFlags |= D3D10_BIND_RENDER_TARGET;
       desc.MiscFlags  = D3D10_RESOURCE_MISC_GENERATE_MIPS;
@@ -7609,7 +7711,10 @@ static const video_poke_interface_t d3d10_poke_interface = {
    NULL, /* hw_context_destroyed */
    NULL, /* get_last_present_frame */
    d3d10_gfx_read_viewport_begin,
-   d3d10_load_menu_masks
+   d3d10_load_menu_masks,
+   NULL, /* record_acquire */
+   d3d10_grow_view_count,
+   true  /* shader_off_posts */
 };
 
 static void d3d10_gfx_get_poke_interface(void* data, const video_poke_interface_t** iface)

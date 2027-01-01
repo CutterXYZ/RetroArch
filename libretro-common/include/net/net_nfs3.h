@@ -25,6 +25,7 @@
 
 #include <stdint.h>
 #include <stddef.h>
+#include <boolean.h>
 
 #include <retro_common_api.h>
 
@@ -137,6 +138,16 @@ int rnfs_close_stat(struct rnfs_ctx *c, struct rnfs_file *f,
 struct rnfs_file *rnfs_open_read(struct rnfs_ctx *c, const char *path,
       struct rnfs_stat *st, const uint8_t **data, size_t *len);
 /**
+ * rnfs_dup:
+ * @f       : a file opened to be read
+ *
+ * The same file once more, from its start, to be read over any connection
+ * to its export. No request is made: its name may be another file's by
+ * now. Closed on its own. NULL when out of memory, or when @f is open to
+ * be written over NFSv4.
+ **/
+struct rnfs_file *rnfs_dup(const struct rnfs_file *f);
+/**
  * rnfs_put_begin:
  * @path    : the file, made or replaced
  * @len     : its size, up to RNFS_PUT_MAX
@@ -180,6 +191,12 @@ int rnfs_replace_same(struct rnfs_ctx *c, const char *from, const char *to,
       const char *keep, const char *lock, const struct rnfs_stat *was);
 int rnfs_remove_same(struct rnfs_ctx *c, const char *path,
       const char *aside, const char *lock, const struct rnfs_stat *was);
+/* As rnfs_rename() of @from to @to in the same directory, but never
+ * replaces a file: rnfs_link() and rnfs_unlink() in one request (NFSv4).
+ * Returns: 0; 2 when @from could not be removed, and the file has both
+ * names; -1, with a status of RNFS_STATUS_EXIST when @to is taken; or 1
+ * when it is to be done with those two, nothing having been done. */
+int rnfs_place_new(struct rnfs_ctx *c, const char *from, const char *to);
 
 struct rnfs_dir *rnfs_opendir(struct rnfs_ctx *c, const char *path);
 const struct rnfs_dirent *rnfs_readdir(struct rnfs_ctx *c, struct rnfs_dir *d);
@@ -220,6 +237,19 @@ uint32_t rnfs_get_status(const struct rnfs_ctx *c);
  * connected to again: whether that was so in between two looks. */
 unsigned rnfs_get_unanswered(const struct rnfs_ctx *c);
 int rnfs_get_fd(const struct rnfs_ctx *c);
+/* The last dial or call had no answer in time. */
+int rnfs_timed_out(const struct rnfs_ctx *c);
+/* While it waits, @c asks @cancelled whether to give the call up, which
+ * then fails. NULL: it waits out its timeout. */
+void rnfs_set_cancel(struct rnfs_ctx *c, bool (*cancelled)(void *),
+      void *userdata);
+/* The directories known so far are looked up again when next needed, as
+ * another computer may have moved them. */
+void rnfs_forget_dirs(struct rnfs_ctx *c);
+/* Around a create, rename or delete, on and off again: they are forgotten
+ * as well, and one whose lookup had no answer in time is not looked up
+ * again over a new connection. */
+void rnfs_set_change(struct rnfs_ctx *c, int on);
 /* The export as rnfs_connect() was given it. */
 const char *rnfs_get_export(const struct rnfs_ctx *c);
 
