@@ -14508,7 +14508,11 @@ static int pix16_find_last_state(const struct playlist_entry *e)
       const char *state_dir = dir_get_ptr(RARCH_DIR_SAVESTATE);
       if (     string_is_empty(state_dir)
             || settings->bools.savestates_in_content_dir)
+      {
          fill_pathname_basedir(base_dir, content, PATH_MAX_LENGTH);
+         path_append_subdir(base_dir, PATH_MAX_LENGTH,
+               settings->arrays.savestate_content_subdir);
+      }
       else
          strlcpy(base_dir, state_dir, PATH_MAX_LENGTH);
    }
